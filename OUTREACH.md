@@ -18,3 +18,4 @@ tests and spec gray areas are documented on the results page, not filed as bugs.
 
 - cql-tests: the three tests that every engine fails are already disputed upstream or allowed by the spec (TestMeetsAfterNull: #181 / PR #188; TestYearEquivalentDays, TestMonthEquivalentDays: #51).
 - Most other divergences already have upstream reports: Java overflow #1912, calendar-vs-UCUM units #1763, Interval[null,null] #1850, and cql-execution's 3.3.2 gaps, which are fixed in 4.0.0-beta.1. The ledger is in `results/verify_results.json`.
+| 2026-12-10 | octofhir/cql-rs#1 FIXED: all four issues in octofhir-cql 0.2.6 (Ceiling/Floor/Truncate overflow gives null; calendar vs UCUM durations; Round; overflow handling); closed | fixed upstream |
