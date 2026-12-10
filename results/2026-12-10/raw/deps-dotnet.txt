@@ -1,0 +1,46 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+Project 'firely-runner' has the following package references
+   [net10.0]: 
+   Top-level Package         Requested   Resolved
+   > Hl7.Cql.Fhir            2.19.0      2.19.0  
+   > Hl7.Cql.Invocation      2.19.0      2.19.0  
+
+   Transitive Package                                           Resolved       
+   > Antlr4.Runtime.Standard                                    4.13.1         
+   > Fhir.Metrics                                               1.4.1          
+   > HL7.Cql.Abstractions                                       2.19.0         
+   > Hl7.Cql.CodeGeneration.NET                                 2.19.0         
+   > Hl7.Cql.Compiler                                           2.19.0         
+   > Hl7.Cql.CqlToElm                                           2.19.0         
+   > Hl7.Cql.CqlToElm.Grammar                                   2.19.0         
+   > Hl7.Cql.Elm                                                2.19.0         
+   > Hl7.Cql.Iso8601                                            2.19.0         
+   > Hl7.Cql.Model                                              2.19.0         
+   > Hl7.Cql.Packaging                                          2.19.0         
+   > Hl7.Cql.Runtime                                            2.19.0         
+   > Hl7.Fhir.Base                                              6.9.0          
+   > Hl7.Fhir.Conformance                                       6.9.0          
+   > Hl7.Fhir.R4                                                6.9.0          
+   > JetBrains.Annotations                                      2024.3.0       
+   > Microsoft.CodeAnalysis.Analyzers                           5.3.0-2.25625.1
+   > Microsoft.CodeAnalysis.Common                              5.3.0          
+   > Microsoft.CodeAnalysis.CSharp                              5.3.0          
+   > Microsoft.Extensions.Caching.Abstractions                  10.0.9         
+   > Microsoft.Extensions.Caching.Memory                        10.0.9         
+   > Microsoft.Extensions.Configuration                         10.0.9         
+   > Microsoft.Extensions.Configuration.Abstractions            10.0.9         
+   > Microsoft.Extensions.Configuration.Binder                  10.0.9         
+   > Microsoft.Extensions.DependencyInjection                   10.0.9         
+   > Microsoft.Extensions.DependencyInjection.Abstractions      10.0.9         
+   > Microsoft.Extensions.Logging                               10.0.9         
+   > Microsoft.Extensions.Logging.Abstractions                  10.0.9         
+   > Microsoft.Extensions.Logging.Configuration                 10.0.9         
+   > Microsoft.Extensions.Logging.Console                       10.0.9         
+   > Microsoft.Extensions.Logging.Debug                         10.0.9         
+   > Microsoft.Extensions.Options                               10.0.9         
+   > Microsoft.Extensions.Options.ConfigurationExtensions       10.0.9         
+   > Microsoft.Extensions.Primitives                            10.0.9         
+   > Newtonsoft.Json                                            13.0.4         
+   > System.ComponentModel.Annotations                          5.0.0          
+

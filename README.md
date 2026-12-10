@@ -10,7 +10,62 @@ result is written as a CQL literal and compared with the expected output by the 
 > per-test output in `results/`; please check a result there before relying on it, and open an issue if a runner
 > calls an engine the wrong way.
 
-Pass rates: [`results/SUMMARY.md`](results/SUMMARY.md)
+Pass rates: [`results/SUMMARY.md`](results/SUMMARY.md) · per-test matrix: [`results/matrix.csv`](results/matrix.csv) ·
+every non-pass with expected and actual values: [`results/2026-12-10/details.csv`](results/2026-12-10/details.csv)
+
+## Results (2026-12-10, [run 48498051545](https://github.com/Frostbyrne/cql-conformance/actions/runs/48498051545))
+
+Core = the 2201 tests that apply to CQL 1.5 (28 `version="2.0"` tests and 1 retired test are reported separately).
+Stable subset = the 1761 core tests unchanged in cql-tests for at least three months. Rules: `COMPARE.md`.
+
+| run | strict | lenient | stable subset | pass / fail / error (core) |
+|---|---:|---:|---:|---|
+| `firely-cql` (Firely CQL SDK 2.19.0, own translator) | 96.7% | 97.5% | 96.6% | 2129 / 35 / 20 |
+| `cqf-java-harness` (org.cqframework 5.8.0) | 95.8% | 96.0% | 97.1% | 2109 / 81 / 7 |
+| `cqf-java-exec` (same, other translator options) | 95.8% | 96.0% | 97.1% | 2109 / 81 / 7 |
+| `firely-elm` (Firely 2.19.0 on reference ELM) | 93.7% | 94.2% | 94.6% | 2062 / 61 / 66 |
+| `octofhir-cql` (0.2.5) | 93.1% | 93.1% | 96.2% | 2049 / 68 / 84 |
+| `cql-execution` (3.3.2 on reference ELM) | 90.7% | 91.0% | 91.4% | 1997 / 183 / 14 |
+
+Where the engines part ways (details and every value in `results/2026-12-10/details.csv`):
+
+* **Integer/Long overflow** (the suite expects null): the reference engine wraps around (`Abs(minimum Integer)` =
+  `-2147483648`, `MultiplyIntegerOverflow` = `-2`), cql-execution returns out-of-range JavaScript numbers
+  (`Abs(minimum Integer)` = `2147483648`), octofhir raises an error; Firely returns null as expected.
+* **Calendar durations vs UCUM units** (`Unit Comparison`, 38 tests): octofhir raises `IncompatibleUnits` when a
+  calendar word meets a UCUM code (`1 day = 1 'd'`, 30 tests); the reference engine returns null for definite
+  conversions (`1 week = 7 days`, `1 second = 1000 milliseconds`; expected true); Firely calls `1 year = 1 'a'` true and
+  cql-execution calls it false (the suite expects null: years and months are not definite durations).
+* **Uncertainty intervals from durations between imprecise date/times**: the suite expects e.g. `Interval[4, 16]`;
+  the reference engine gives `Interval[5, 16]`, Firely a single integer (`16`). Most of these are in the reference
+  engine's own skip list.
+* **Decimal range and rounding**: `maximum Decimal` is `79228162514264337593543950335.0` in Firely (.NET `decimal`) and
+  `100000000000000000000.0` in cql-execution (a float); results are not rounded to 8 places (`PopulationStdDev` =
+  `1.4142135623730951` in cql-execution, `1.4142135623731` in Firely); the reference engine accepts decimal literals the
+  suite says must be rejected (`10^28` with 8 decimals).
+* **Null handling in list and interval operators**: cql-execution returns null for all 28 list
+  `properly includes` / `properly included in` element tests; octofhir returns `{}` instead of null for `distinct`/`except`/`intersect`/`flatten` of null;
+  an interval with closed null bounds (`Interval[null, null]`, which the suite treats as unbounded)
+  makes `overlaps`/`starts`/`ends`/`union` return null in the reference engine and octofhir (expected true/false).
+* **Syntax not parsed**: octofhir does not parse ratio literals (`1'cm':2'cm'`), the tuple shorthand `{ x: 1 }`, or
+  `~in`/`~contains`; Firely's own translator has no `SplitOnMatches` or `ToChars`; the reference translator rejects
+  `null = null` as ambiguous (4 tests).
+* **Firely on reference ELM**: the Firely SDK compiles its own ELM better than the reference translator's: on the same
+  expressions, 65 libraries from the reference translator fail to compile, 47 of them tests Firely passes from its own ELM (`All operand types should match when using Coalesce`, `Exception
+  occurred during expression building`, C# overload ambiguities), so `firely-elm` is 3 points below `firely-cql`.
+* **Every engine disagrees with the suite** on 3 tests that no upstream harness flags:
+  `Interval(null, 5] meets after Interval[11, null)` (all say false, suite says null), `1 year ~ 365 days` and
+  `1 month ~ 30 days` (all say false or raise an error, suite says true).
+
+### Caveats
+
+* cql-execution has one JavaScript number type for Integer, Long and Decimal; its runner takes the type from the ELM
+  (as cql-execution's own test server does). Decimal scale is not compared anywhere (CQL equality ignores it).
+* The two translator profiles of the reference engine (its own test harness's options, and cql-execution's test
+  server's options) gave identical results on every test.
+* Quantities are compared by value and unit text without UCUM conversion, so the reference engine's
+  `1.0 'cm' * 2.0 'cm'` = `0.00020 'm2'` counts as a failure against `2.0 'cm2'` although CQL `=` would call them equal.
+* The JavaScript build of the reference engine (`@cqframework/cql`) is not included: it ships without a UCUM service.
 
 ## Engines
 

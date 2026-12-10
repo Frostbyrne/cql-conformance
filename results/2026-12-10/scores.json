@@ -1,0 +1,94 @@
+{
+ "engines": {
+  "cqf-java-exec": {
+   "core": {
+    "error": 7,
+    "fail": 81,
+    "lenient": 4,
+    "pass": 2109
+   },
+   "disputed_nonpass": 8,
+   "lenient": 96.0,
+   "stable": 97.1,
+   "strict": 95.8,
+   "v2_pass": 0,
+   "version": "org.cqframework engine + cql-to-elm 5.8.0"
+  },
+  "cqf-java-harness": {
+   "core": {
+    "error": 7,
+    "fail": 81,
+    "lenient": 4,
+    "pass": 2109
+   },
+   "disputed_nonpass": 8,
+   "lenient": 96.0,
+   "stable": 97.1,
+   "strict": 95.8,
+   "v2_pass": 0,
+   "version": "org.cqframework engine + cql-to-elm 5.8.0"
+  },
+  "cql-execution": {
+   "core": {
+    "error": 14,
+    "fail": 183,
+    "lenient": 7,
+    "pass": 1997
+   },
+   "disputed_nonpass": 17,
+   "lenient": 91.0,
+   "stable": 91.4,
+   "strict": 90.7,
+   "v2_pass": 0,
+   "version": "cql-execution 3.3.2 (ELM: org.cqframework cql-to-elm, exec profile)"
+  },
+  "firely-cql": {
+   "core": {
+    "error": 20,
+    "fail": 35,
+    "lenient": 17,
+    "pass": 2129
+   },
+   "disputed_nonpass": 9,
+   "lenient": 97.5,
+   "stable": 96.6,
+   "strict": 96.7,
+   "v2_pass": 0,
+   "version": "Firely CQL SDK (Hl7.Cql.*) 2.19.0, own translator"
+  },
+  "firely-elm": {
+   "core": {
+    "error": 66,
+    "fail": 61,
+    "lenient": 12,
+    "pass": 2062
+   },
+   "disputed_nonpass": 14,
+   "lenient": 94.2,
+   "stable": 94.6,
+   "strict": 93.7,
+   "v2_pass": 0,
+   "version": "Firely CQL SDK (Hl7.Cql.*) 2.19.0 on ELM from org.cqframework cql-to-elm (exec profile)"
+  },
+  "octofhir-cql": {
+   "core": {
+    "error": 84,
+    "fail": 68,
+    "pass": 2049
+   },
+   "disputed_nonpass": 10,
+   "lenient": 93.1,
+   "stable": 96.2,
+   "strict": 93.1,
+   "v2_pass": 4,
+   "version": "octofhir-cql 0.2.5"
+  }
+ },
+ "suite": {
+  "core": 2201,
+  "retired": 1,
+  "stable_core": 1761,
+  "tests": 2230,
+  "v2": 28
+ }
+}

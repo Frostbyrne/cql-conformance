@@ -1,0 +1,27 @@
+The following files have been resolved:
+   org.cqframework:engine-jvm:jar:5.8.0:compile -- module engine.jvm (auto)
+   org.jetbrains.kotlinx:kotlinx-io-core-jvm:jar:0.8.0:compile -- module kotlinx.io.core
+   org.jetbrains.kotlinx:kotlinx-io-bytestring-jvm:jar:0.8.0:compile -- module kotlinx.io.bytestring
+   org.apache.commons:commons-text:jar:1.10.0:compile -- module org.apache.commons.text [auto]
+   org.apache.commons:commons-lang3:jar:3.12.0:compile -- module org.apache.commons.lang3 [auto]
+   org.jetbrains.kotlinx:kotlinx-serialization-json-io-jvm:jar:1.9.0:runtime -- module kotlinx.serialization.json.io.jvm (auto)
+   io.github.oshai:kotlin-logging-jvm:jar:8.0.01:runtime -- module io.github.oshai.kotlinlogging
+   org.jetbrains.kotlinx:kotlinx-datetime-jvm:jar:0.7.1:runtime -- module kotlinx.datetime
+   org.cqframework:cql-to-elm-jvm:jar:5.8.0:compile -- module cql.to.elm.jvm (auto)
+   org.cqframework:cql-jvm:jar:5.8.0:compile -- module cql.jvm (auto)
+   com.strumenta:antlr-kotlin-runtime-jvm:jar:1.0.12:compile -- module antlr.kotlin.runtime.jvm (auto)
+   org.cqframework:shared-jvm:jar:5.8.0:compile -- module shared.jvm (auto)
+   com.ionspin.kotlin:bignum-jvm:jar:0.3.10:runtime -- module bignum.jvm (auto)
+   org.jetbrains.kotlin:kotlin-stdlib-jdk8:jar:2.0.0:runtime -- module kotlin.stdlib.jdk8
+   org.jetbrains.kotlin:kotlin-stdlib-jdk7:jar:2.0.0:runtime -- module kotlin.stdlib.jdk7
+   org.jetbrains.kotlin:kotlin-stdlib-common:jar:2.0.0:runtime -- module kotlin.stdlib.common (auto)
+   org.cqframework:elm-jvm:jar:5.8.0:compile -- module elm.jvm (auto)
+   org.cqframework:ucum:jar:5.8.0:compile -- module ucum (auto)
+   org.fhir:ucum:jar:1.0.8:compile -- module ucum (auto)
+   org.slf4j:slf4j-api:jar:2.0.13:compile -- module org.slf4j
+   org.jetbrains.kotlin:kotlin-stdlib:jar:2.3.10:compile -- module kotlin.stdlib
+   org.jetbrains:annotations:jar:13.0:compile -- module annotations (auto)
+   org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:jar:1.9.0:compile -- module kotlinx.serialization.json
+   org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:jar:1.9.0:compile -- module kotlinx.serialization.core
+   org.slf4j:slf4j-nop:jar:2.0.17:compile -- module org.slf4j.nop
+

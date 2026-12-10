@@ -1,0 +1,1342 @@
+engine,id,status,applies,stable,disputed,expression,expected,actual,note
+cql-execution,CqlAggregateFunctionsTest/Median/MedianAllNull,error,core,False,,"Median({ null as Quantity, null as Quantity, null as Quantity })",null,,"eval: Encountered unexpected error during execution.
+
+	Error Message:	Cannot read properties of undefined (reading 'unit')
+	CQL Library:	CqlTest|1.0.0
+	Expression:	Median
+"
+cql-execution,CqlAggregateFunctionsTest/Mode/ModeAllNull,error,core,False,,"Mode({ null as Quantity, null as Quantity, null as Quantity })",null,,"eval: Encountered unexpected error during execution.
+
+	Error Message:	Cannot read properties of null (reading 'unit')
+	CQL Library:	CqlTest|1.0.0
+	Expression:	Mode
+"
+cql-execution,CqlAggregateFunctionsTest/PopulationStdDev/PopStdDevTest1,fail,core,True,,"PopulationStdDev({ 1.0, 2.0, 3.0, 4.0, 5.0 })",1.41421356,1.4142135623730951,
+firely-cql,CqlAggregateFunctionsTest/PopulationStdDev/PopStdDevTest1,fail,core,True,,"PopulationStdDev({ 1.0, 2.0, 3.0, 4.0, 5.0 })",1.41421356,1.4142135623731,
+firely-elm,CqlAggregateFunctionsTest/PopulationStdDev/PopStdDevTest1,fail,core,True,,"PopulationStdDev({ 1.0, 2.0, 3.0, 4.0, 5.0 })",1.41421356,1.4142135623731,
+cql-execution,CqlAggregateFunctionsTest/StdDev/StdDevTest1,fail,core,True,,"StdDev({ 1.0, 2.0, 3.0, 4.0, 5.0 })",1.58113883,1.5811388300841898,
+firely-cql,CqlAggregateFunctionsTest/StdDev/StdDevTest1,fail,core,True,,"StdDev({ 1.0, 2.0, 3.0, 4.0, 5.0 })",1.58113883,1.58113883008419,
+firely-elm,CqlAggregateFunctionsTest/StdDev/StdDevTest1,fail,core,True,,"StdDev({ 1.0, 2.0, 3.0, 4.0, 5.0 })",1.58113883,1.58113883008419,
+cql-execution,CqlAggregateFunctionsTest/Sum/SumTestLong,fail,core,True,,"Sum({ 6L, 2L, 3L, 4L, 5L })",20L,62345L,
+octofhir-cql,CqlAggregateTest/AggregateTests/RolledOutIntervals,error,core,False,disputed-expected;engine-skip,"({
+				  Interval[@2012-01-01, @2012-02-28],
+				  Interval[@2012-02-01, @2012-03-31],
+				  Interval[@2012-03-01, @2012-04-30]
+				}) M
+				  aggregate R starting (null as List<Interval<Date>>): R union ({
+				    M X
+				      let S: Max({ end of Last(R) + 1 day, start of X }),
+				        E: S + Quantity{ value: duration in days of X, unit: 'days' }
+				      return Interval[S, E]
+				  })","{
+				  Interval[@2012-01-01, @2012-02-28],
+				  Interval[@2012-02-29, @2012-04-28],
+				  Interval[@2012-04-29, @2012-06-28]
+				}",,"translate: CQL0001: expected the end of the definition, found `M` (line 10, column 8)"
+firely-elm,CqlAggregateTest/AggregateTests/AggregateSumWithNull,error,core,True,,"({ 1, 2, 3, 4, 5 }) Num
+				  aggregate Result: Coalesce(Result, 0) + Num",15,,"compile: CqlException`1: All operand types should match when using Coalesce
+	Expression Path #DdKOVVZd:
+	* LibrarySet
+	* Library named 'T0088-1.0.0'"
+firely-elm,CqlAggregateTest/AggregateTests/AggregateSumAll,error,core,True,,"({ 1, 1, 2, 2, 2, 3, 4, 4, 5 }) Num
+				  aggregate all Result: Coalesce(Result, 0) + Num",24,,"compile: CqlException`1: All operand types should match when using Coalesce
+	Expression Path #FHIPGXVe:
+	* LibrarySet
+	* Library named 'T0089-1.0.0'"
+firely-elm,CqlAggregateTest/AggregateTests/AggregateSumDistinct,error,core,True,,"({ 1, 1, 2, 2, 2, 3, 4, 4, 5 }) Num
+				  aggregate distinct Result: Coalesce(Result, 0) + Num",15,,"compile: CqlException`1: All operand types should match when using Coalesce
+	Expression Path #BRGbiaia:
+	* LibrarySet
+	* Library named 'T0090-1.0.0'"
+firely-elm,CqlAggregateTest/AggregateTests/Multi,error,core,True,,"from ({1}) X, ({2}) Y, ({3}) Z
+				  aggregate Agg: Coalesce(Agg, 0) + X + Y + Z",6,,"compile: CqlException`1: All operand types should match when using Coalesce
+	Expression Path #DGAbgTcP:
+	* LibrarySet
+	* Library named 'T0091-1.0.0'"
+firely-elm,CqlAggregateTest/AggregateTests/AggregateEmptySourceNoStart,error,core,False,,"({ } as List<Integer>) Num aggregate Result: Coalesce(Result, 0) + Num",null,,"compile: CqlException`1: All operand types should match when using Coalesce
+	Expression Path #HSNUaVMf:
+	* LibrarySet
+	* Library named 'T0095-1.0.0'"
+cqf-java-exec,CqlArithmeticFunctionsTest/Abs/AbsMinIntegerOverflow,fail,core,False,,Abs(minimum Integer),null,-2147483648,
+cqf-java-harness,CqlArithmeticFunctionsTest/Abs/AbsMinIntegerOverflow,fail,core,False,,Abs(minimum Integer),null,-2147483648,
+cql-execution,CqlArithmeticFunctionsTest/Abs/AbsMinIntegerOverflow,fail,core,False,,Abs(minimum Integer),null,2147483648,
+octofhir-cql,CqlArithmeticFunctionsTest/Abs/AbsMinIntegerOverflow,error,core,False,,Abs(minimum Integer),null,,"eval: Overflow { operation: ""Abs"" }"
+cqf-java-exec,CqlArithmeticFunctionsTest/Abs/AbsMinLongOverflow,fail,core,False,,Abs(minimum Long),null,-9223372036854775808L,
+cqf-java-harness,CqlArithmeticFunctionsTest/Abs/AbsMinLongOverflow,fail,core,False,,Abs(minimum Long),null,-9223372036854775808L,
+cql-execution,CqlArithmeticFunctionsTest/Abs/AbsMinLongOverflow,error,core,False,,Abs(minimum Long),null,,"eval: Encountered unexpected error during execution.
+
+	Error Message:	Minimum not supported for {urn:hl7-org:elm-types:r1}Long
+	CQL Library:	CqlTest|1.0.0
+	Expression:	MinValue
+"
+octofhir-cql,CqlArithmeticFunctionsTest/Abs/AbsMinLongOverflow,error,core,False,,Abs(minimum Long),null,,"eval: Overflow { operation: ""Abs"" }"
+cql-execution,CqlArithmeticFunctionsTest/Add/Add1L2L,fail,core,True,,1L + 2L,3L,12L,
+cql-execution,CqlArithmeticFunctionsTest/Add/Add1L1L,fail,core,True,,1L + 1L,2L,11L,
+cqf-java-exec,CqlArithmeticFunctionsTest/Add/AddIntegerOverflow,fail,core,False,,(maximum Integer) + 1,null,-2147483648,
+cqf-java-harness,CqlArithmeticFunctionsTest/Add/AddIntegerOverflow,fail,core,False,,(maximum Integer) + 1,null,-2147483648,
+octofhir-cql,CqlArithmeticFunctionsTest/Add/AddIntegerOverflow,error,core,False,,(maximum Integer) + 1,null,,"eval: Overflow { operation: ""Add"" }"
+cql-execution,CqlArithmeticFunctionsTest/Add/AddLongAndInteger,error,core,False,,25L + 5,30L,,"eval: Encountered unexpected error during execution.
+
+	Error Message:	Cannot read properties of null (reading 'execute')
+	CQL Library:	CqlTest|1.0.0
+	Expression:	Add
+"
+octofhir-cql,CqlArithmeticFunctionsTest/Add/AddQuantityInvalidDimension,error,core,False,,5.5'cm' + 2'cm2',null,,"eval: IncompatibleUnits { unit1: ""cm"", unit2: ""cm2"" }"
+cql-execution,CqlArithmeticFunctionsTest/Add/AddDecimalExact,fail,core,False,,0.1 + 0.2 = 0.3,true,false,
+cql-execution,CqlArithmeticFunctionsTest/Ceiling/CeilingMaxIntegerAsDecimalWhereDecimalIsNonZero,fail,core,True,,Ceiling(2147483647.2),null,2147483648,
+octofhir-cql,CqlArithmeticFunctionsTest/Ceiling/CeilingMaxIntegerAsDecimalWhereDecimalIsNonZero,fail,core,True,,Ceiling(2147483647.2),null,2147483647,
+cql-execution,CqlArithmeticFunctionsTest/Ceiling/CeilingIntegerGreaterThanMaxInteger,fail,core,False,,Ceiling(2147483648),error (invalid=semantic),2147483648,"expected an error (invalid=semantic), got a value"
+firely-elm,CqlArithmeticFunctionsTest/Ceiling/CeilingIntegerGreaterThanMaxInteger,fail,core,False,,Ceiling(2147483648),error (invalid=semantic),null,"expected an error (invalid=semantic), got a value"
+cql-execution,CqlArithmeticFunctionsTest/Ceiling/CeilingDecimalGreaterThanMaxInteger,fail,core,True,,Ceiling(2147483648.2),null,2147483649,
+octofhir-cql,CqlArithmeticFunctionsTest/Ceiling/CeilingDecimalGreaterThanMaxInteger,fail,core,True,,Ceiling(2147483648.2),null,2147483647,
+octofhir-cql,CqlArithmeticFunctionsTest/Ceiling/CeilingMinInteger,error,core,True,,Ceiling(-2147483648),-2147483648,,"translate: CQL0012: an expression, found `Ceiling` (line 6, column 1)"
+cql-execution,CqlArithmeticFunctionsTest/Ceiling/CeilingIntegerLessThanMinInteger,fail,core,False,,Ceiling(-2147483649),error (invalid=semantic),-2147483649,"expected an error (invalid=semantic), got a value"
+cql-execution,CqlArithmeticFunctionsTest/Ceiling/CeilingDecimalLessThanMinInteger,fail,core,True,,Ceiling(-2147483649.2),null,-2147483649,
+octofhir-cql,CqlArithmeticFunctionsTest/Ceiling/CeilingDecimalLessThanMinInteger,fail,core,True,,Ceiling(-2147483649.2),null,2147483647,
+cql-execution,CqlArithmeticFunctionsTest/Floor/FloorIntegerGreaterThanMaxInteger,fail,core,False,,Floor(2147483648),error (invalid=semantic),2147483648,"expected an error (invalid=semantic), got a value"
+firely-elm,CqlArithmeticFunctionsTest/Floor/FloorIntegerGreaterThanMaxInteger,fail,core,False,,Floor(2147483648),error (invalid=semantic),null,"expected an error (invalid=semantic), got a value"
+cql-execution,CqlArithmeticFunctionsTest/Floor/FloorDecimalGreaterThanMaxInteger,fail,core,True,,Floor(2147483648.2),null,2147483648,
+octofhir-cql,CqlArithmeticFunctionsTest/Floor/FloorDecimalGreaterThanMaxInteger,fail,core,True,,Floor(2147483648.2),null,-2147483648,
+octofhir-cql,CqlArithmeticFunctionsTest/Floor/FloorMinInteger,error,core,True,,Floor(-2147483648),-2147483648,,"translate: CQL0012: an expression, found `Floor` (line 6, column 1)"
+cql-execution,CqlArithmeticFunctionsTest/Floor/FloorMinIntegerAsDecimalWhereDecimalIsNonZero,fail,core,True,,Floor(-2147483648.2),null,-2147483649,
+octofhir-cql,CqlArithmeticFunctionsTest/Floor/FloorMinIntegerAsDecimalWhereDecimalIsNonZero,fail,core,True,,Floor(-2147483648.2),null,-2147483648,
+cql-execution,CqlArithmeticFunctionsTest/Floor/FloorIntegerLessThanMinInteger,fail,core,False,,Floor(-2147483649),error (invalid=semantic),-2147483649,"expected an error (invalid=semantic), got a value"
+cql-execution,CqlArithmeticFunctionsTest/Floor/FloorDecimalLessThanMinInteger,fail,core,True,,Floor(-2147483649.2),null,-2147483650,
+octofhir-cql,CqlArithmeticFunctionsTest/Floor/FloorDecimalLessThanMinInteger,fail,core,True,,Floor(-2147483649.2),null,-2147483648,
+octofhir-cql,CqlArithmeticFunctionsTest/Exp/Exp1000,error,core,False,disputed-expected,Exp(1000),null,,"eval: Overflow { operation: ""Exp: result overflow for argument 1000"" }"
+octofhir-cql,CqlArithmeticFunctionsTest/Exp/Exp1000D,error,core,False,disputed-expected,Exp(1000.0),null,,"eval: Overflow { operation: ""Exp: result overflow for argument 1000"" }"
+cql-execution,CqlArithmeticFunctionsTest/HighBoundary/HighBoundaryDecimal,fail,core,True,,"HighBoundary(1.587, 8)",1.58799999,null,
+cql-execution,CqlArithmeticFunctionsTest/HighBoundary/HighBoundaryDateMonth,fail,core,True,,"HighBoundary(@2014, 6)",@2014-12,null,
+cql-execution,CqlArithmeticFunctionsTest/HighBoundary/HighBoundaryDateTimeMillisecond,fail,core,True,,"HighBoundary(@2014-01-01T08, 17)",@2014-01-01T08:59:59.999,null,
+cql-execution,CqlArithmeticFunctionsTest/HighBoundary/HighBoundaryTimeMillisecond,fail,core,True,,"HighBoundary(@T10:30, 9)",@T10:30:59.999,null,
+cql-execution,CqlArithmeticFunctionsTest/HighBoundary/HighBoundaryNullPrecision,fail,core,True,,"HighBoundary(1.58888, null)",1.58888999,null,
+cql-execution,CqlArithmeticFunctionsTest/LowBoundary/LowBoundaryDecimal,fail,core,True,,"LowBoundary(1.587, 8)",1.58700000,null,
+cql-execution,CqlArithmeticFunctionsTest/LowBoundary/LowBoundaryDateMonth,fail,core,True,,"LowBoundary(@2014, 6)",@2014-01,null,
+cql-execution,CqlArithmeticFunctionsTest/LowBoundary/LowBoundaryDateTimeMillisecond,fail,core,True,,"LowBoundary(@2014-01-01T08, 17)",@2014-01-01T08:00:00.000,null,
+cql-execution,CqlArithmeticFunctionsTest/LowBoundary/LowBoundaryTimeMillisecond,fail,core,True,,"LowBoundary(@T10:30, 9)",@T10:30:00.000,null,
+cql-execution,CqlArithmeticFunctionsTest/LowBoundary/LowBoundaryNullPrecision,fail,core,True,,"LowBoundary(1.58888, null)",1.58888000,null,
+octofhir-cql,CqlArithmeticFunctionsTest/Ln/Ln0,error,core,False,disputed-expected,Ln(0),null,,"eval: InvalidOperand { operator: ""Ln"", message: ""log of zero is undefined"" }"
+octofhir-cql,CqlArithmeticFunctionsTest/Ln/LnNeg0,error,core,False,disputed-expected,Ln(-0),null,,"eval: InvalidOperand { operator: ""Ln"", message: ""log of zero is undefined"" }"
+cqf-java-exec,CqlArithmeticFunctionsTest/Ln/Ln1000,fail,core,True,engine-skip,"Round(Ln(1000), 8)",6.90775528,6.90775527,
+cqf-java-harness,CqlArithmeticFunctionsTest/Ln/Ln1000,fail,core,True,engine-skip,"Round(Ln(1000), 8)",6.90775528,6.90775527,
+cqf-java-exec,CqlArithmeticFunctionsTest/Ln/Ln1000D,fail,core,True,engine-skip,"Round(Ln(1000.0), 8)",6.90775528,6.90775527,
+cqf-java-harness,CqlArithmeticFunctionsTest/Ln/Ln1000D,fail,core,True,engine-skip,"Round(Ln(1000.0), 8)",6.90775528,6.90775527,
+cql-execution,CqlArithmeticFunctionsTest/MinValue/LongMinValue,error,core,True,,minimum Long,-9223372036854775808L,,"eval: Encountered unexpected error during execution.
+
+	Error Message:	Minimum not supported for {urn:hl7-org:elm-types:r1}Long
+	CQL Library:	CqlTest|1.0.0
+	Expression:	MinValue
+"
+cql-execution,CqlArithmeticFunctionsTest/MinValue/DecimalMinValue,fail,core,True,,minimum Decimal,-99999999999999999999.99999999,-100000000000000000000.0,
+firely-cql,CqlArithmeticFunctionsTest/MinValue/DecimalMinValue,fail,core,True,,minimum Decimal,-99999999999999999999.99999999,-79228162514264337593543950335.0,
+firely-elm,CqlArithmeticFunctionsTest/MinValue/DecimalMinValue,fail,core,True,,minimum Decimal,-99999999999999999999.99999999,-79228162514264337593543950335.0,
+cql-execution,CqlArithmeticFunctionsTest/MaxValue/LongMaxValue,error,core,True,,maximum Long,9223372036854775807L,,"eval: Encountered unexpected error during execution.
+
+	Error Message:	Maximum not supported for {urn:hl7-org:elm-types:r1}Long
+	CQL Library:	CqlTest|1.0.0
+	Expression:	MaxValue
+"
+cql-execution,CqlArithmeticFunctionsTest/MaxValue/DecimalMaxValue,fail,core,True,,maximum Decimal,99999999999999999999.99999999,100000000000000000000.0,
+firely-cql,CqlArithmeticFunctionsTest/MaxValue/DecimalMaxValue,fail,core,True,,maximum Decimal,99999999999999999999.99999999,79228162514264337593543950335.0,
+firely-elm,CqlArithmeticFunctionsTest/MaxValue/DecimalMaxValue,fail,core,True,,maximum Decimal,99999999999999999999.99999999,79228162514264337593543950335.0,
+cql-execution,CqlArithmeticFunctionsTest/Modulo/ModuloQuantity,fail,core,True,,3.5 'cm' mod 3 'cm',0.5 'cm',null,
+cql-execution,CqlArithmeticFunctionsTest/Modulo/Modulo10By3Quantity,fail,core,True,,10.0 'g' mod 3.0 'g',1.0 'g',null,
+cql-execution,CqlArithmeticFunctionsTest/Multiply/Multiply1By1L,error,core,True,,1 * 1L,1L,,"eval: Encountered unexpected error during execution.
+
+	Error Message:	Cannot read properties of null (reading 'execute')
+	CQL Library:	CqlTest|1.0.0
+	Expression:	Multiply
+"
+cqf-java-exec,CqlArithmeticFunctionsTest/Multiply/Multiply1CMBy2CM,fail,core,True,,1.0 'cm' * 2.0 'cm',2.0'cm2',0.00020 'm2',
+cqf-java-harness,CqlArithmeticFunctionsTest/Multiply/Multiply1CMBy2CM,fail,core,True,,1.0 'cm' * 2.0 'cm',2.0'cm2',0.00020 'm2',
+firely-cql,CqlArithmeticFunctionsTest/Multiply/Multiply1CMBy2CM,fail,core,True,,1.0 'cm' * 2.0 'cm',2.0'cm2',0.0002000000 'm2',
+firely-elm,CqlArithmeticFunctionsTest/Multiply/Multiply1CMBy2CM,fail,core,True,,1.0 'cm' * 2.0 'cm',2.0'cm2',0.0002000000 'm2',
+cqf-java-exec,CqlArithmeticFunctionsTest/Multiply/MultiplyIntegerOverflow,fail,core,False,,(maximum Integer) * 2,null,-2,
+cqf-java-harness,CqlArithmeticFunctionsTest/Multiply/MultiplyIntegerOverflow,fail,core,False,,(maximum Integer) * 2,null,-2,
+octofhir-cql,CqlArithmeticFunctionsTest/Multiply/MultiplyIntegerOverflow,error,core,False,,(maximum Integer) * 2,null,,"eval: Overflow { operation: ""Multiply"" }"
+cql-execution,CqlArithmeticFunctionsTest/Negate/NegateMaxLong,fail,core,True,,-9223372036854775807L,-9223372036854775807L,-9223372036854776000L,
+cqf-java-exec,CqlArithmeticFunctionsTest/Negate/NegateMinIntegerOverflow,fail,core,False,,-(minimum Integer),null,-2147483648,
+cqf-java-harness,CqlArithmeticFunctionsTest/Negate/NegateMinIntegerOverflow,fail,core,False,,-(minimum Integer),null,-2147483648,
+cql-execution,CqlArithmeticFunctionsTest/Negate/NegateMinIntegerOverflow,fail,core,False,,-(minimum Integer),null,2147483648,
+octofhir-cql,CqlArithmeticFunctionsTest/Negate/NegateMinIntegerOverflow,error,core,False,,-(minimum Integer),null,,"eval: Overflow { operation: ""Negate"" }"
+cqf-java-exec,CqlArithmeticFunctionsTest/Negate/NegateMinLongOverflow,fail,core,False,,-(minimum Long),null,-9223372036854775808L,
+cqf-java-harness,CqlArithmeticFunctionsTest/Negate/NegateMinLongOverflow,fail,core,False,,-(minimum Long),null,-9223372036854775808L,
+cql-execution,CqlArithmeticFunctionsTest/Negate/NegateMinLongOverflow,error,core,False,,-(minimum Long),null,,"eval: Encountered unexpected error during execution.
+
+	Error Message:	Minimum not supported for {urn:hl7-org:elm-types:r1}Long
+	CQL Library:	CqlTest|1.0.0
+	Expression:	MinValue
+"
+octofhir-cql,CqlArithmeticFunctionsTest/Negate/NegateMinLongOverflow,error,core,False,,-(minimum Long),null,,"eval: Overflow { operation: ""Negate"" }"
+cql-execution,CqlArithmeticFunctionsTest/Precision/PrecisionDecimal,error,core,True,,Precision(1.58700),5,,"eval: Encountered unexpected error during execution.
+
+	Error Message:	Unimplemented Expression: Precision
+	CQL Library:	CqlTest|1.0.0
+	Expression:	Precision
+"
+cql-execution,CqlArithmeticFunctionsTest/Predecessor/PredecessorOf1L,fail,core,True,,predecessor of 1L,0L,null,
+cql-execution,CqlArithmeticFunctionsTest/Predecessor/PredecessorOf1D,fail,core,True,,predecessor of 1.0,0.99999999,0.0,
+cqf-java-exec,CqlArithmeticFunctionsTest/Predecessor/PredecessorOf1DPrecision,fail,v2,False,,predecessor of 1.0,0.9,0.99999999,
+cqf-java-harness,CqlArithmeticFunctionsTest/Predecessor/PredecessorOf1DPrecision,fail,v2,False,,predecessor of 1.0,0.9,0.99999999,
+cql-execution,CqlArithmeticFunctionsTest/Predecessor/PredecessorOf1DPrecision,fail,v2,False,,predecessor of 1.0,0.9,0.0,
+firely-cql,CqlArithmeticFunctionsTest/Predecessor/PredecessorOf1DPrecision,fail,v2,False,,predecessor of 1.0,0.9,0.99999999,
+firely-elm,CqlArithmeticFunctionsTest/Predecessor/PredecessorOf1DPrecision,fail,v2,False,,predecessor of 1.0,0.9,0.99999999,
+octofhir-cql,CqlArithmeticFunctionsTest/Predecessor/PredecessorOf1DPrecision,fail,v2,False,,predecessor of 1.0,0.9,0.99999999,
+cqf-java-exec,CqlArithmeticFunctionsTest/Predecessor/PredecessorOf101DPrecision,fail,v2,False,,predecessor of 1.01,1.00,1.00999999,
+cqf-java-harness,CqlArithmeticFunctionsTest/Predecessor/PredecessorOf101DPrecision,fail,v2,False,,predecessor of 1.01,1.00,1.00999999,
+cql-execution,CqlArithmeticFunctionsTest/Predecessor/PredecessorOf101DPrecision,fail,v2,False,,predecessor of 1.01,1.00,1.00999999,
+firely-cql,CqlArithmeticFunctionsTest/Predecessor/PredecessorOf101DPrecision,fail,v2,False,,predecessor of 1.01,1.00,1.00999999,
+firely-elm,CqlArithmeticFunctionsTest/Predecessor/PredecessorOf101DPrecision,fail,v2,False,,predecessor of 1.01,1.00,1.00999999,
+octofhir-cql,CqlArithmeticFunctionsTest/Predecessor/PredecessorOf101DPrecision,fail,v2,False,,predecessor of 1.01,1.00,1.00999999,
+cql-execution,CqlArithmeticFunctionsTest/Predecessor/PredecessorOf1QCM,fail,core,True,,predecessor of 1.0 'cm',0.99999999'cm',0.0 'cm',
+cqf-java-exec,CqlArithmeticFunctionsTest/Predecessor/PredecessorOf1QCMPrecision,fail,v2,False,,predecessor of 1.0 'cm',0.9'cm',0.99999999 'cm',
+cqf-java-harness,CqlArithmeticFunctionsTest/Predecessor/PredecessorOf1QCMPrecision,fail,v2,False,,predecessor of 1.0 'cm',0.9'cm',0.99999999 'cm',
+cql-execution,CqlArithmeticFunctionsTest/Predecessor/PredecessorOf1QCMPrecision,fail,v2,False,,predecessor of 1.0 'cm',0.9'cm',0.0 'cm',
+firely-cql,CqlArithmeticFunctionsTest/Predecessor/PredecessorOf1QCMPrecision,fail,v2,False,,predecessor of 1.0 'cm',0.9'cm',0.99999999 'cm',
+firely-elm,CqlArithmeticFunctionsTest/Predecessor/PredecessorOf1QCMPrecision,fail,v2,False,,predecessor of 1.0 'cm',0.9'cm',0.99999999 'cm',
+octofhir-cql,CqlArithmeticFunctionsTest/Predecessor/PredecessorOf1QCMPrecision,fail,v2,False,,predecessor of 1.0 'cm',0.9'cm',0.99999999 'cm',
+octofhir-cql,CqlArithmeticFunctionsTest/Predecessor/PredecessorUnderflowDt,error,core,False,disputed-expected,"predecessor of DateTime(0001, 1, 1, 0, 0, 0, 0)",null,,"eval: Overflow { operation: ""Predecessor: DateTime year below minimum (1)"" }"
+octofhir-cql,CqlArithmeticFunctionsTest/Predecessor/PredecessorUnderflowT,error,core,False,disputed-expected,predecessor of @T00:00:00.000,null,,"eval: Overflow { operation: ""Predecessor: Time below minimum (00:00:00.000)"" }"
+firely-cql,CqlArithmeticFunctionsTest/Power/Power0To0,lenient,core,True,,"Power(0, 0)",1,1.0,numeric-type
+firely-elm,CqlArithmeticFunctionsTest/Power/Power0To0,lenient,core,True,,"Power(0, 0)",1,1.0,numeric-type
+firely-cql,CqlArithmeticFunctionsTest/Power/Power2To2,lenient,core,True,,"Power(2, 2)",4,4.0,numeric-type
+firely-elm,CqlArithmeticFunctionsTest/Power/Power2To2,lenient,core,True,,"Power(2, 2)",4,4.0,numeric-type
+firely-cql,CqlArithmeticFunctionsTest/Power/PowerNeg2To2,lenient,core,True,,"Power(-2, 2)",4,4.0,numeric-type
+firely-elm,CqlArithmeticFunctionsTest/Power/PowerNeg2To2,lenient,core,True,,"Power(-2, 2)",4,4.0,numeric-type
+firely-cql,CqlArithmeticFunctionsTest/Power/Power2LTo2L,lenient,core,True,disputed-expected,"Power(2L, 2L)",4L,4.0,numeric-type
+firely-elm,CqlArithmeticFunctionsTest/Power/Power2LTo2L,lenient,core,True,disputed-expected,"Power(2L, 2L)",4L,4.0,numeric-type
+firely-cql,CqlArithmeticFunctionsTest/Power/Power2To4,lenient,core,True,,2^4,16,16.0,numeric-type
+firely-elm,CqlArithmeticFunctionsTest/Power/Power2To4,lenient,core,True,,2^4,16,16.0,numeric-type
+firely-cql,CqlArithmeticFunctionsTest/Power/Power2LTo3L,lenient,core,True,disputed-expected,2L^3L,8L,8.0,numeric-type
+firely-elm,CqlArithmeticFunctionsTest/Power/Power2LTo3L,lenient,core,True,disputed-expected,2L^3L,8L,8.0,numeric-type
+cql-execution,CqlArithmeticFunctionsTest/Round/RoundNeg0D5,fail,core,True,,Round(-0.5),-1.0,0.0,
+octofhir-cql,CqlArithmeticFunctionsTest/Round/RoundNeg0D5,fail,core,True,,Round(-0.5),-1.0,0.0,
+cql-execution,CqlArithmeticFunctionsTest/Round/RoundNeg1D5,fail,core,True,,Round(-1.5),-2.0,-1.0,
+octofhir-cql,CqlArithmeticFunctionsTest/Round/RoundNeg1D5,fail,core,True,,Round(-1.5),-2.0,-1.0,
+octofhir-cql,CqlArithmeticFunctionsTest/Round/RoundNullPrecision,fail,core,False,,"Round(3.14159, null)",3.0,null,
+cql-execution,CqlArithmeticFunctionsTest/Subtract/Subtract2And11D,fail,core,True,,2 - 1.1,0.9,0.8999999999999999,
+cqf-java-exec,CqlArithmeticFunctionsTest/Subtract/SubtractIntegerOverflow,fail,core,False,,(minimum Integer) - 1,null,2147483647,
+cqf-java-harness,CqlArithmeticFunctionsTest/Subtract/SubtractIntegerOverflow,fail,core,False,,(minimum Integer) - 1,null,2147483647,
+octofhir-cql,CqlArithmeticFunctionsTest/Subtract/SubtractIntegerOverflow,error,core,False,,(minimum Integer) - 1,null,,"eval: Overflow { operation: ""Subtract"" }"
+octofhir-cql,CqlArithmeticFunctionsTest/Subtract/SubtractQuantityInvalidDimension,error,core,False,,3.14 'cm' - 3.12 'cm2',null,,"eval: IncompatibleUnits { unit1: ""cm"", unit2: ""cm2"" }"
+cql-execution,CqlArithmeticFunctionsTest/Successor/SuccessorOf1L,fail,core,True,,successor of 1L,2L,null,
+cql-execution,CqlArithmeticFunctionsTest/Successor/SuccessorOf1D,fail,core,True,,successor of 1.0,1.00000001,2.0,
+cqf-java-exec,CqlArithmeticFunctionsTest/Successor/SuccessorOf1DPrecision,fail,v2,False,,successor of 1.0,1.1,1.00000001,
+cqf-java-harness,CqlArithmeticFunctionsTest/Successor/SuccessorOf1DPrecision,fail,v2,False,,successor of 1.0,1.1,1.00000001,
+cql-execution,CqlArithmeticFunctionsTest/Successor/SuccessorOf1DPrecision,fail,v2,False,,successor of 1.0,1.1,2.0,
+firely-cql,CqlArithmeticFunctionsTest/Successor/SuccessorOf1DPrecision,fail,v2,False,,successor of 1.0,1.1,1.00000001,
+firely-elm,CqlArithmeticFunctionsTest/Successor/SuccessorOf1DPrecision,fail,v2,False,,successor of 1.0,1.1,1.00000001,
+octofhir-cql,CqlArithmeticFunctionsTest/Successor/SuccessorOf1DPrecision,fail,v2,False,,successor of 1.0,1.1,1.00000001,
+cqf-java-exec,CqlArithmeticFunctionsTest/Successor/SuccessorOf101DPrecision,fail,v2,False,,successor of 1.01,1.02,1.01000001,
+cqf-java-harness,CqlArithmeticFunctionsTest/Successor/SuccessorOf101DPrecision,fail,v2,False,,successor of 1.01,1.02,1.01000001,
+cql-execution,CqlArithmeticFunctionsTest/Successor/SuccessorOf101DPrecision,fail,v2,False,,successor of 1.01,1.02,1.01000001,
+firely-cql,CqlArithmeticFunctionsTest/Successor/SuccessorOf101DPrecision,fail,v2,False,,successor of 1.01,1.02,1.01000001,
+firely-elm,CqlArithmeticFunctionsTest/Successor/SuccessorOf101DPrecision,fail,v2,False,,successor of 1.01,1.02,1.01000001,
+octofhir-cql,CqlArithmeticFunctionsTest/Successor/SuccessorOf101DPrecision,fail,v2,False,,successor of 1.01,1.02,1.01000001,
+cql-execution,CqlArithmeticFunctionsTest/Successor/SuccessorOf1QCM,fail,core,False,,successor of 1.0 'cm',1.00000001'cm',2.0 'cm',
+cqf-java-exec,CqlArithmeticFunctionsTest/Successor/SuccessorOf1QCMPrecision,fail,v2,False,,successor of 1.0 'cm',1.1'cm',1.00000001 'cm',
+cqf-java-harness,CqlArithmeticFunctionsTest/Successor/SuccessorOf1QCMPrecision,fail,v2,False,,successor of 1.0 'cm',1.1'cm',1.00000001 'cm',
+cql-execution,CqlArithmeticFunctionsTest/Successor/SuccessorOf1QCMPrecision,fail,v2,False,,successor of 1.0 'cm',1.1'cm',2.0 'cm',
+firely-cql,CqlArithmeticFunctionsTest/Successor/SuccessorOf1QCMPrecision,fail,v2,False,,successor of 1.0 'cm',1.1'cm',1.00000001 'cm',
+firely-elm,CqlArithmeticFunctionsTest/Successor/SuccessorOf1QCMPrecision,fail,v2,False,,successor of 1.0 'cm',1.1'cm',1.00000001 'cm',
+octofhir-cql,CqlArithmeticFunctionsTest/Successor/SuccessorOf1QCMPrecision,fail,v2,False,,successor of 1.0 'cm',1.1'cm',1.00000001 'cm',
+octofhir-cql,CqlArithmeticFunctionsTest/Successor/SuccessorOverflowDt,error,core,False,disputed-expected,"successor of DateTime(9999, 12, 31, 23, 59, 59, 999)",null,,"eval: Overflow { operation: ""Successor: DateTime year exceeds maximum (9999)"" }"
+octofhir-cql,CqlArithmeticFunctionsTest/Successor/SuccessorOverflowT,error,core,False,disputed-expected,successor of @T23:59:59.999,null,,"eval: Overflow { operation: ""Successor: Time exceeds maximum (23:59:59.999)"" }"
+cql-execution,CqlArithmeticFunctionsTest/Truncate/TruncateDecimalGreaterThanMaxInteger,fail,core,False,,Truncate(2147483648.2),null,2147483648,
+octofhir-cql,CqlArithmeticFunctionsTest/Truncate/TruncateDecimalGreaterThanMaxInteger,fail,core,False,,Truncate(2147483648.2),null,0,
+cql-execution,CqlArithmeticFunctionsTest/Truncate/TruncateDecimalLessThanMinInteger,fail,core,False,,Truncate(-2147483649.2),null,-2147483649,
+octofhir-cql,CqlArithmeticFunctionsTest/Truncate/TruncateDecimalLessThanMinInteger,fail,core,False,,Truncate(-2147483649.2),null,0,
+cqf-java-exec,CqlArithmeticFunctionsTest/Truncated Divide/TruncatedDivide10d1ByNeg3D1Quantity,fail,core,False,,10.1 'cm' div -3.1 'cm',-3.0 '1',-3.0 'cm',
+cqf-java-harness,CqlArithmeticFunctionsTest/Truncated Divide/TruncatedDivide10d1ByNeg3D1Quantity,fail,core,False,,10.1 'cm' div -3.1 'cm',-3.0 '1',-3.0 'cm',
+cql-execution,CqlArithmeticFunctionsTest/Truncated Divide/TruncatedDivide10d1ByNeg3D1Quantity,fail,core,False,,10.1 'cm' div -3.1 'cm',-3.0 '1',null,
+octofhir-cql,CqlArithmeticFunctionsTest/Truncated Divide/TruncatedDivide10d1ByNeg3D1Quantity,fail,core,False,,10.1 'cm' div -3.1 'cm',-3.0 '1',-3.0 'cm',
+cqf-java-exec,CqlArithmeticFunctionsTest/Truncated Divide/TruncatedDivide10By5DQuantity,fail,core,False,,10.0 'g' div 5.0 'g',2.0 '1',2.0 'g',
+cqf-java-harness,CqlArithmeticFunctionsTest/Truncated Divide/TruncatedDivide10By5DQuantity,fail,core,False,,10.0 'g' div 5.0 'g',2.0 '1',2.0 'g',
+cql-execution,CqlArithmeticFunctionsTest/Truncated Divide/TruncatedDivide10By5DQuantity,fail,core,False,,10.0 'g' div 5.0 'g',2.0 '1',null,
+octofhir-cql,CqlArithmeticFunctionsTest/Truncated Divide/TruncatedDivide10By5DQuantity,fail,core,False,,10.0 'g' div 5.0 'g',2.0 '1',2.0 'g',
+cqf-java-exec,CqlArithmeticFunctionsTest/Truncated Divide/TruncatedDivide414By206DQuantity,fail,core,False,,4.14 'm' div 2.06 'm',2.0 '1',2.0 'm',
+cqf-java-harness,CqlArithmeticFunctionsTest/Truncated Divide/TruncatedDivide414By206DQuantity,fail,core,False,,4.14 'm' div 2.06 'm',2.0 '1',2.0 'm',
+cql-execution,CqlArithmeticFunctionsTest/Truncated Divide/TruncatedDivide414By206DQuantity,fail,core,False,,4.14 'm' div 2.06 'm',2.0 '1',null,
+octofhir-cql,CqlArithmeticFunctionsTest/Truncated Divide/TruncatedDivide414By206DQuantity,fail,core,False,,4.14 'm' div 2.06 'm',2.0 '1',2.0 'm',
+octofhir-cql,CqlComparisonOperatorsTest/Between/BetweenQuantityDimensionMismatchNull,error,core,False,,3.5 'cm2' between 3.0 'cm' and 4.8 'cm',null,,"eval: IncompatibleUnits { unit1: ""cm2"", unit2: ""cm"" }"
+octofhir-cql,CqlComparisonOperatorsTest/Between/DateTimeBetweenIsNull,error,core,False,,@2012-01-01 between @2012-01-01T12 and @2012-01-02T12,null,,"eval: UnsupportedOperator { operator: ""Compare"", types: ""Date, DateTime"" }"
+cqf-java-exec,CqlComparisonOperatorsTest/Equal/SimpleEqUntypedNullNull,error,core,False,,null = null,null,,"translate: Call to operator Equal(System.Any, System.Any) is ambiguous with: 
+  - Equal(System.Time, System.Time)
+  - Equal(System.Decimal, System.Decimal)
+  - Equal(System.Long, System.Long)
+  - Equal(System.String, System.String)
+  - Equal(System.Boolean, System.Boolean)
+  - Equal(System.Integer, System.Integer)
+  - Equal(System.Date, System.Date)
+  - Equal(System.DateTime, System.DateTime)"
+cqf-java-harness,CqlComparisonOperatorsTest/Equal/SimpleEqUntypedNullNull,error,core,False,,null = null,null,,"translate: Call to operator Equal(System.Any, System.Any) is ambiguous with: 
+  - Equal(System.Time, System.Time)
+  - Equal(System.Decimal, System.Decimal)
+  - Equal(System.Long, System.Long)
+  - Equal(System.String, System.String)
+  - Equal(System.Boolean, System.Boolean)
+  - Equal(System.Integer, System.Integer)
+  - Equal(System.Date, System.Date)
+  - Equal(System.DateTime, System.DateTime)"
+cql-execution,CqlComparisonOperatorsTest/Equal/SimpleEqUntypedNullNull,error,core,False,,null = null,null,,"translate: translator: Call to operator Equal(System.Any, System.Any) is ambiguous with: 
+  - Equal(System.Time, System.Time)
+  - Equal(System.Decimal, System.Decimal)
+  - Equal(System.Long, System.Long)
+  - Equal(System.String, System.String)
+  - Equal(System.Boolean, System.Boolean)
+  - Equal(System.Integer, System.Integer)
+  - Equal(System.Date, System.Date)
+  - Equal(System.DateTime, System.DateTime)"
+firely-elm,CqlComparisonOperatorsTest/Equal/SimpleEqUntypedNullNull,error,core,False,,null = null,null,,"translate: translator: Call to operator Equal(System.Any, System.Any) is ambiguous with: 
+  - Equal(System.Time, System.Time)
+  - Equal(System.Decimal, System.Decimal)
+  - Equal(System.Long, System.Long)
+  - Equal(System.String, System.String)
+  - Equal(System.Boolean, System.Boolean)
+  - Equal(System.Integer, System.Integer)
+  - Equal(System.Date, System.Date)
+  - Equal(System.DateTime, System.DateTime)"
+octofhir-cql,CqlComparisonOperatorsTest/Equal/RatioEqual,error,core,True,,1'cm':2'cm' = 1'cm':2'cm',true,,"translate: CQL0001: expected the end of the definition, found `:` (line 6, column 6)"
+octofhir-cql,CqlComparisonOperatorsTest/Equal/RatioNotEqualDiffNumerator,error,core,True,,1'cm':2'cm' = 1.1'cm':2'cm',false,,"translate: CQL0001: expected the end of the definition, found `:` (line 6, column 6)"
+octofhir-cql,CqlComparisonOperatorsTest/Equal/RatioNotEqualDiffDenominator,error,core,True,,1'cm':2'cm' = 1'cm':2.1'cm',false,,"translate: CQL0001: expected the end of the definition, found `:` (line 6, column 6)"
+firely-elm,CqlComparisonOperatorsTest/Equal/TupleEqJohn1John2WithNullName,fail,core,True,,"Tuple { Id : 1, Name : 'John' } = Tuple { Id : 2, Name : null }",false,null,
+cqf-java-exec,CqlComparisonOperatorsTest/Equal/TupleEqDifferentNamesWithOneNullId,fail,core,False,disputed-expected,"Tuple { Id : null, Name : 'John' } = Tuple { Id : 1, Name : 'James' }",false,null,
+cqf-java-harness,CqlComparisonOperatorsTest/Equal/TupleEqDifferentNamesWithOneNullId,fail,core,False,disputed-expected,"Tuple { Id : null, Name : 'John' } = Tuple { Id : 1, Name : 'James' }",false,null,
+firely-elm,CqlComparisonOperatorsTest/Equal/TupleEqDifferentNamesWithOneNullId,fail,core,False,disputed-expected,"Tuple { Id : null, Name : 'John' } = Tuple { Id : 1, Name : 'James' }",false,null,
+octofhir-cql,CqlComparisonOperatorsTest/Equal/TupleEqualBothNullTrue,error,core,False,,"{ x: 1, y: null } = { x: 1, y: null }",true,,"translate: CQL0012: an expression, found `{` (line 6, column 1)"
+octofhir-cql,CqlComparisonOperatorsTest/Equal/TupleEqualBothNullFalse,error,core,False,,"{ x: 1, y: null } = { x: 2, y: null }",false,,"translate: CQL0012: an expression, found `{` (line 6, column 1)"
+octofhir-cql,CqlComparisonOperatorsTest/Equal/TupleEqualMixedNullNull,error,core,False,,"{ x: 1, y: 1 } = { x: null, y: 1 }",null,,"translate: CQL0012: an expression, found `{` (line 6, column 1)"
+cqf-java-exec,CqlComparisonOperatorsTest/Equal/TupleEqualMixedNullFalse,fail,core,False,,"{ x: 1, y: 1 } = { x: null, y: 2 }",false,null,
+cqf-java-harness,CqlComparisonOperatorsTest/Equal/TupleEqualMixedNullFalse,fail,core,False,,"{ x: 1, y: 1 } = { x: null, y: 2 }",false,null,
+firely-elm,CqlComparisonOperatorsTest/Equal/TupleEqualMixedNullFalse,fail,core,False,,"{ x: 1, y: 1 } = { x: null, y: 2 }",false,null,
+octofhir-cql,CqlComparisonOperatorsTest/Equal/TupleEqualMixedNullFalse,error,core,False,,"{ x: 1, y: 1 } = { x: null, y: 2 }",false,,"translate: CQL0012: an expression, found `{` (line 6, column 1)"
+firely-elm,CqlComparisonOperatorsTest/Equal/TupleEqualMixedNullFalseReversed,fail,core,False,,"{ y: 1, x: 1 } = { y: 2, x: null }",false,null,
+octofhir-cql,CqlComparisonOperatorsTest/Equal/TupleEqualMixedNullFalseReversed,error,core,False,,"{ y: 1, x: 1 } = { y: 2, x: null }",false,,"translate: CQL0012: an expression, found `{` (line 6, column 1)"
+cql-execution,CqlComparisonOperatorsTest/Equal/DateTimeEqNull,fail,core,True,,DateTime(null) = DateTime(null),null,true,
+cql-execution,CqlComparisonOperatorsTest/Equal/RatioNotEqual2,fail,core,False,,1'cm':2'cm' = 2'cm':4'cm',false,true,
+octofhir-cql,CqlComparisonOperatorsTest/Equal/RatioNotEqual2,error,core,False,,1'cm':2'cm' = 2'cm':4'cm',false,,"translate: CQL0001: expected the end of the definition, found `:` (line 6, column 6)"
+cql-execution,CqlComparisonOperatorsTest/Equal/LongEqualIsTrue,fail,core,False,,4L = (2L + 2L),true,false,
+octofhir-cql,CqlComparisonOperatorsTest/Equal/QuantityEqualIsNull,error,core,False,,3.5 'cm2' = 3.5 'cm',null,,"eval: IncompatibleUnits { unit1: ""cm2"", unit2: ""cm"" }"
+octofhir-cql,CqlComparisonOperatorsTest/Equal/RatioEqualIsTrue,error,core,False,,1:8 = 1:8,true,,"translate: CQL0001: expected the end of the definition, found `:` (line 6, column 2)"
+octofhir-cql,CqlComparisonOperatorsTest/Equal/DateTimeEqualIsNull,fail,core,False,,@2012-01-01 = @2012-01-01T12,null,false,
+octofhir-cql,CqlComparisonOperatorsTest/Greater/DateTimeGreaterIsNull,error,core,False,,@2012-01-01 > @2012-01-01T12,null,,"eval: UnsupportedOperator { operator: ""Compare"", types: ""Date, DateTime"" }"
+octofhir-cql,CqlComparisonOperatorsTest/Greater/QuantityGreaterIsNull,error,core,False,,3.6 'cm2' > 3.5 'cm',null,,"eval: IncompatibleUnits { unit1: ""cm2"", unit2: ""cm"" }"
+octofhir-cql,CqlComparisonOperatorsTest/Greater Or Equal/DateTimeGreaterOrEqualIsNull,error,core,False,,@2012-01-01 >= @2012-01-01T12,null,,"eval: UnsupportedOperator { operator: ""Compare"", types: ""Date, DateTime"" }"
+octofhir-cql,CqlComparisonOperatorsTest/Greater Or Equal/QuantityGreaterOrEqualIsNull,error,core,False,,3.6 'cm2' >= 3.5 'cm',null,,"eval: IncompatibleUnits { unit1: ""cm2"", unit2: ""cm"" }"
+octofhir-cql,CqlComparisonOperatorsTest/Less/DateTimeLessIsNull,error,core,False,,@2012-01-01 < @2012-01-01T12,null,,"eval: UnsupportedOperator { operator: ""Compare"", types: ""Date, DateTime"" }"
+cql-execution,CqlComparisonOperatorsTest/Less/LongLessIsTrue,fail,core,False,,4L < (2L + 2L + 2L),true,false,
+octofhir-cql,CqlComparisonOperatorsTest/Less/QuantityLessIsNull,error,core,False,,3.6 'cm2' < 3.5 'cm',null,,"eval: IncompatibleUnits { unit1: ""cm2"", unit2: ""cm"" }"
+octofhir-cql,CqlComparisonOperatorsTest/Less Or Equal/DateTimeLessOrEqualIsNull,error,core,False,,@2012-01-01 <= @2012-01-01T12,null,,"eval: UnsupportedOperator { operator: ""Compare"", types: ""Date, DateTime"" }"
+cql-execution,CqlComparisonOperatorsTest/Less Or Equal/LongLessOrEqualIsTrue,fail,core,False,,4L <= (2L + 2L),true,false,
+octofhir-cql,CqlComparisonOperatorsTest/Less Or Equal/QuantityLessOrEqualIsNull,error,core,False,,3.6 'cm2' <= 3.6 'cm',null,,"eval: IncompatibleUnits { unit1: ""cm2"", unit2: ""cm"" }"
+cqf-java-exec,CqlComparisonOperatorsTest/Equivalent/EquivUntypedNullNull,error,core,False,,null ~ null,true,,"translate: Call to operator Equivalent(System.Any, System.Any) is ambiguous with: 
+  - Equivalent(System.Time, System.Time)
+  - Equivalent(System.Decimal, System.Decimal)
+  - Equivalent(System.Long, System.Long)
+  - Equivalent(System.String, System.String)
+  - Equivalent(System.Boolean, System.Boolean)
+  - Equivalent(System.Integer, System.Integer)
+  - Equivalent(System.Date, System.Date)
+  - Equivalent(System.DateTime, System.DateTime)"
+cqf-java-harness,CqlComparisonOperatorsTest/Equivalent/EquivUntypedNullNull,error,core,False,,null ~ null,true,,"translate: Call to operator Equivalent(System.Any, System.Any) is ambiguous with: 
+  - Equivalent(System.Time, System.Time)
+  - Equivalent(System.Decimal, System.Decimal)
+  - Equivalent(System.Long, System.Long)
+  - Equivalent(System.String, System.String)
+  - Equivalent(System.Boolean, System.Boolean)
+  - Equivalent(System.Integer, System.Integer)
+  - Equivalent(System.Date, System.Date)
+  - Equivalent(System.DateTime, System.DateTime)"
+cql-execution,CqlComparisonOperatorsTest/Equivalent/EquivUntypedNullNull,error,core,False,,null ~ null,true,,"translate: translator: Call to operator Equivalent(System.Any, System.Any) is ambiguous with: 
+  - Equivalent(System.Time, System.Time)
+  - Equivalent(System.Decimal, System.Decimal)
+  - Equivalent(System.Long, System.Long)
+  - Equivalent(System.String, System.String)
+  - Equivalent(System.Boolean, System.Boolean)
+  - Equivalent(System.Integer, System.Integer)
+  - Equivalent(System.Date, System.Date)
+  - Equivalent(System.DateTime, System.DateTime)"
+firely-elm,CqlComparisonOperatorsTest/Equivalent/EquivUntypedNullNull,error,core,False,,null ~ null,true,,"translate: translator: Call to operator Equivalent(System.Any, System.Any) is ambiguous with: 
+  - Equivalent(System.Time, System.Time)
+  - Equivalent(System.Decimal, System.Decimal)
+  - Equivalent(System.Long, System.Long)
+  - Equivalent(System.String, System.String)
+  - Equivalent(System.Boolean, System.Boolean)
+  - Equivalent(System.Integer, System.Integer)
+  - Equivalent(System.Date, System.Date)
+  - Equivalent(System.DateTime, System.DateTime)"
+cql-execution,CqlComparisonOperatorsTest/Equivalent/EquivFloatTrailingZero,fail,core,True,,1.001 ~ 1.000,true,false,
+octofhir-cql,CqlComparisonOperatorsTest/Equivalent/EquivFloatTrailingZero,fail,core,True,,1.001 ~ 1.000,true,false,
+octofhir-cql,CqlComparisonOperatorsTest/Equivalent/RatioEquivalent,error,core,True,,1'cm':2'cm' ~ 1'cm':2'cm',true,,"translate: CQL0001: expected the end of the definition, found `:` (line 6, column 6)"
+octofhir-cql,CqlComparisonOperatorsTest/Equivalent/RatioNotEquivalentDiffNumerator,error,core,True,,1'cm':2'cm' ~ 3'cm':2'cm',false,,"translate: CQL0001: expected the end of the definition, found `:` (line 6, column 6)"
+octofhir-cql,CqlComparisonOperatorsTest/Equivalent/RatioNotEquivalentDiffDenominator,error,core,True,,1'cm':2'cm' ~ 1'cm':3'cm',false,,"translate: CQL0001: expected the end of the definition, found `:` (line 6, column 6)"
+octofhir-cql,CqlComparisonOperatorsTest/Equivalent/EquivTupleJohnJohnFalse,fail,core,True,,"Tuple { Id : 1, Name : 'John', Position: 'Shift Manager' } ~ Tuple { Id : 1, Name : 'John' }",error (invalid=true),false,"expected an error (invalid=true), got a value"
+octofhir-cql,CqlComparisonOperatorsTest/Equivalent/EquivTupleJohnJohnFalse2,fail,core,True,,"Tuple { Id : 1, Name : 'John' } ~ Tuple { Id : 1, Name : 'John', Position: 'Shift Manager' }",error (invalid=true),false,"expected an error (invalid=true), got a value"
+cql-execution,CqlComparisonOperatorsTest/Equivalent/EquivQuantityDimensionMismatch,fail,core,False,,1'cm2' ~ 1'cm',false,null,
+octofhir-cql,CqlComparisonOperatorsTest/Equivalent/EquivQuantityDimensionMismatch,error,core,False,,1'cm2' ~ 1'cm',false,,"eval: IncompatibleUnits { unit1: ""cm2"", unit2: ""cm"" }"
+octofhir-cql,CqlComparisonOperatorsTest/Equivalent/RatioEquivalent2,error,core,False,,1'cm':2'cm' ~ 2'cm':4'cm',true,,"translate: CQL0001: expected the end of the definition, found `:` (line 6, column 6)"
+cql-execution,CqlComparisonOperatorsTest/Equivalent/LongEquivalentIsTrue,fail,core,False,,4L ~ (2L + 2L),true,false,
+octofhir-cql,CqlComparisonOperatorsTest/Equivalent/RatioEquivalentIsTrue,error,core,False,,1:8 ~ 2:16,true,,"translate: CQL0001: expected the end of the definition, found `:` (line 6, column 2)"
+cqf-java-exec,CqlComparisonOperatorsTest/Not Equal/SimpleNotEqUntypedNullNull,error,core,False,,null != null,null,,"translate: Call to operator Equal(System.Any, System.Any) is ambiguous with: 
+  - Equal(System.Time, System.Time)
+  - Equal(System.Decimal, System.Decimal)
+  - Equal(System.Long, System.Long)
+  - Equal(System.String, System.String)
+  - Equal(System.Boolean, System.Boolean)
+  - Equal(System.Integer, System.Integer)
+  - Equal(System.Date, System.Date)
+  - Equal(System.DateTime, System.DateTime)"
+cqf-java-harness,CqlComparisonOperatorsTest/Not Equal/SimpleNotEqUntypedNullNull,error,core,False,,null != null,null,,"translate: Call to operator Equal(System.Any, System.Any) is ambiguous with: 
+  - Equal(System.Time, System.Time)
+  - Equal(System.Decimal, System.Decimal)
+  - Equal(System.Long, System.Long)
+  - Equal(System.String, System.String)
+  - Equal(System.Boolean, System.Boolean)
+  - Equal(System.Integer, System.Integer)
+  - Equal(System.Date, System.Date)
+  - Equal(System.DateTime, System.DateTime)"
+cql-execution,CqlComparisonOperatorsTest/Not Equal/SimpleNotEqUntypedNullNull,error,core,False,,null != null,null,,"translate: translator: Call to operator Equal(System.Any, System.Any) is ambiguous with: 
+  - Equal(System.Time, System.Time)
+  - Equal(System.Decimal, System.Decimal)
+  - Equal(System.Long, System.Long)
+  - Equal(System.String, System.String)
+  - Equal(System.Boolean, System.Boolean)
+  - Equal(System.Integer, System.Integer)
+  - Equal(System.Date, System.Date)
+  - Equal(System.DateTime, System.DateTime)"
+firely-elm,CqlComparisonOperatorsTest/Not Equal/SimpleNotEqUntypedNullNull,error,core,False,,null != null,null,,"translate: translator: Call to operator Equal(System.Any, System.Any) is ambiguous with: 
+  - Equal(System.Time, System.Time)
+  - Equal(System.Decimal, System.Decimal)
+  - Equal(System.Long, System.Long)
+  - Equal(System.String, System.String)
+  - Equal(System.Boolean, System.Boolean)
+  - Equal(System.Integer, System.Integer)
+  - Equal(System.Date, System.Date)
+  - Equal(System.DateTime, System.DateTime)"
+firely-elm,CqlComparisonOperatorsTest/Not Equal/TupleNotEqJohn1John2WithNullName,fail,core,True,,"Tuple{ Id : 1, Name : 'John' } != Tuple{ Id : 2, Name : null }",true,null,
+cqf-java-exec,CqlComparisonOperatorsTest/Not Equal/TupleNotEqDifferingNamesWithOneNullId,fail,core,False,disputed-expected,"Tuple{ Id : null, Name : 'John' } != Tuple{ Id : 1, Name : 'Joe' }",true,null,
+cqf-java-harness,CqlComparisonOperatorsTest/Not Equal/TupleNotEqDifferingNamesWithOneNullId,fail,core,False,disputed-expected,"Tuple{ Id : null, Name : 'John' } != Tuple{ Id : 1, Name : 'Joe' }",true,null,
+firely-elm,CqlComparisonOperatorsTest/Not Equal/TupleNotEqDifferingNamesWithOneNullId,fail,core,False,disputed-expected,"Tuple{ Id : null, Name : 'John' } != Tuple{ Id : 1, Name : 'Joe' }",true,null,
+cqf-java-exec,CqlComparisonOperatorsTest/Not Equal/TupleNotEqualMixedNullFalse,fail,core,False,,"{ x: 1, y: 1 } != { x: null, y: 2 }",true,null,
+cqf-java-harness,CqlComparisonOperatorsTest/Not Equal/TupleNotEqualMixedNullFalse,fail,core,False,,"{ x: 1, y: 1 } != { x: null, y: 2 }",true,null,
+firely-elm,CqlComparisonOperatorsTest/Not Equal/TupleNotEqualMixedNullFalse,fail,core,False,,"{ x: 1, y: 1 } != { x: null, y: 2 }",true,null,
+octofhir-cql,CqlComparisonOperatorsTest/Not Equal/TupleNotEqualMixedNullFalse,error,core,False,,"{ x: 1, y: 1 } != { x: null, y: 2 }",true,,"translate: CQL0012: an expression, found `{` (line 6, column 1)"
+firely-elm,CqlComparisonOperatorsTest/Not Equal/TupleNotEqualMixedNullFalseReversed,fail,core,False,,"{ y: 1, x: 1 } != { y: 2, x: null }",true,null,
+octofhir-cql,CqlComparisonOperatorsTest/Not Equal/TupleNotEqualMixedNullFalseReversed,error,core,False,,"{ y: 1, x: 1 } != { y: 2, x: null }",true,,"translate: CQL0012: an expression, found `{` (line 6, column 1)"
+cql-execution,CqlComparisonOperatorsTest/Not Equal/LongNotEqualIsFalse,fail,core,False,,4L != (2L + 2L),false,true,
+octofhir-cql,CqlComparisonOperatorsTest/Not Equal/QuantityNotEqualIsNull,error,core,False,,3.5 'cm2' != 3.5 'cm',null,,"eval: IncompatibleUnits { unit1: ""cm2"", unit2: ""cm"" }"
+octofhir-cql,CqlComparisonOperatorsTest/Not Equal/DateTimeNotEqualIsNull,fail,core,False,,@2012-01-01 != @2012-01-01T12,null,true,
+cql-execution,CqlComparisonOperatorsTest/NotEquivalent/LongNotEquivalentIsFalse,fail,core,False,,4L !~ (2L + 2L),false,true,
+cql-execution,CqlComparisonOperatorsTest/NotEquivalent/QuantityNotEquivalentDimensionMismatchIsTrue,fail,core,False,,3.5 'cm2' !~ 3.5 'cm',true,null,
+octofhir-cql,CqlComparisonOperatorsTest/NotEquivalent/QuantityNotEquivalentDimensionMismatchIsTrue,error,core,False,,3.5 'cm2' !~ 3.5 'cm',true,,"eval: IncompatibleUnits { unit1: ""cm2"", unit2: ""cm"" }"
+cqf-java-exec,CqlComparisonOperatorsTest/NotEquivalent/NotEquivalentNullNull,error,core,False,,null !~ null,false,,"translate: Call to operator Equivalent(System.Any, System.Any) is ambiguous with: 
+  - Equivalent(System.Time, System.Time)
+  - Equivalent(System.Decimal, System.Decimal)
+  - Equivalent(System.Long, System.Long)
+  - Equivalent(System.String, System.String)
+  - Equivalent(System.Boolean, System.Boolean)
+  - Equivalent(System.Integer, System.Integer)
+  - Equivalent(System.Date, System.Date)
+  - Equivalent(System.DateTime, System.DateTime)"
+cqf-java-harness,CqlComparisonOperatorsTest/NotEquivalent/NotEquivalentNullNull,error,core,False,,null !~ null,false,,"translate: Call to operator Equivalent(System.Any, System.Any) is ambiguous with: 
+  - Equivalent(System.Time, System.Time)
+  - Equivalent(System.Decimal, System.Decimal)
+  - Equivalent(System.Long, System.Long)
+  - Equivalent(System.String, System.String)
+  - Equivalent(System.Boolean, System.Boolean)
+  - Equivalent(System.Integer, System.Integer)
+  - Equivalent(System.Date, System.Date)
+  - Equivalent(System.DateTime, System.DateTime)"
+cql-execution,CqlComparisonOperatorsTest/NotEquivalent/NotEquivalentNullNull,error,core,False,,null !~ null,false,,"translate: translator: Call to operator Equivalent(System.Any, System.Any) is ambiguous with: 
+  - Equivalent(System.Time, System.Time)
+  - Equivalent(System.Decimal, System.Decimal)
+  - Equivalent(System.Long, System.Long)
+  - Equivalent(System.String, System.String)
+  - Equivalent(System.Boolean, System.Boolean)
+  - Equivalent(System.Integer, System.Integer)
+  - Equivalent(System.Date, System.Date)
+  - Equivalent(System.DateTime, System.DateTime)"
+firely-elm,CqlComparisonOperatorsTest/NotEquivalent/NotEquivalentNullNull,error,core,False,,null !~ null,false,,"translate: translator: Call to operator Equivalent(System.Any, System.Any) is ambiguous with: 
+  - Equivalent(System.Time, System.Time)
+  - Equivalent(System.Decimal, System.Decimal)
+  - Equivalent(System.Long, System.Long)
+  - Equivalent(System.String, System.String)
+  - Equivalent(System.Boolean, System.Boolean)
+  - Equivalent(System.Integer, System.Integer)
+  - Equivalent(System.Date, System.Date)
+  - Equivalent(System.DateTime, System.DateTime)"
+octofhir-cql,CqlComparisonOperatorsTest/Unit Comparison/TestQuantityMillisecondEqualMs,error,core,True,,1 millisecond = 1 'ms',true,,"eval: IncompatibleUnits { unit1: ""millisecond"", unit2: ""ms"" }"
+octofhir-cql,CqlComparisonOperatorsTest/Unit Comparison/TestQuantityMillisecondsEqualMs,error,core,True,,1 milliseconds = 1 'ms',true,,"eval: IncompatibleUnits { unit1: ""millisecond"", unit2: ""ms"" }"
+octofhir-cql,CqlComparisonOperatorsTest/Unit Comparison/TestQuantitySecondEqualS,error,core,True,,1 second = 1 's',true,,"eval: IncompatibleUnits { unit1: ""second"", unit2: ""s"" }"
+octofhir-cql,CqlComparisonOperatorsTest/Unit Comparison/TestQuantitySecondsEqualS,error,core,True,,1 seconds = 1 's',true,,"eval: IncompatibleUnits { unit1: ""second"", unit2: ""s"" }"
+octofhir-cql,CqlComparisonOperatorsTest/Unit Comparison/TestQuantityMinuteEqualMin,error,core,True,,1 minute = 1 'min',true,,"eval: IncompatibleUnits { unit1: ""minute"", unit2: ""min"" }"
+octofhir-cql,CqlComparisonOperatorsTest/Unit Comparison/TestQuantityMinutesEqualMin,error,core,True,,1 minutes = 1 'min',true,,"eval: IncompatibleUnits { unit1: ""minute"", unit2: ""min"" }"
+octofhir-cql,CqlComparisonOperatorsTest/Unit Comparison/TestQuantityHourEqualH,error,core,True,,1 hour = 1 'h',true,,"eval: IncompatibleUnits { unit1: ""hour"", unit2: ""h"" }"
+octofhir-cql,CqlComparisonOperatorsTest/Unit Comparison/TestQuantityHoursEqualH,error,core,True,,1 hours = 1 'h',true,,"eval: IncompatibleUnits { unit1: ""hour"", unit2: ""h"" }"
+octofhir-cql,CqlComparisonOperatorsTest/Unit Comparison/TestQuantityDayEqualD,error,core,True,,1 day = 1 'd',true,,"eval: IncompatibleUnits { unit1: ""day"", unit2: ""d"" }"
+octofhir-cql,CqlComparisonOperatorsTest/Unit Comparison/TestQuantityDaysEqualD,error,core,True,,1 days = 1 'd',true,,"eval: IncompatibleUnits { unit1: ""day"", unit2: ""d"" }"
+octofhir-cql,CqlComparisonOperatorsTest/Unit Comparison/TestQuantityWeekEqualWk,error,core,True,,1 week = 1 'wk',true,,"eval: IncompatibleUnits { unit1: ""week"", unit2: ""wk"" }"
+octofhir-cql,CqlComparisonOperatorsTest/Unit Comparison/TestQuantityWeeksEqualWk,error,core,True,,1 weeks = 1 'wk',true,,"eval: IncompatibleUnits { unit1: ""week"", unit2: ""wk"" }"
+cql-execution,CqlComparisonOperatorsTest/Unit Comparison/TestQuantityMonthEqualMo,fail,core,True,,1 month = 1 'mo',null,false,
+firely-cql,CqlComparisonOperatorsTest/Unit Comparison/TestQuantityMonthEqualMo,fail,core,True,,1 month = 1 'mo',null,true,
+firely-elm,CqlComparisonOperatorsTest/Unit Comparison/TestQuantityMonthEqualMo,fail,core,True,,1 month = 1 'mo',null,true,
+octofhir-cql,CqlComparisonOperatorsTest/Unit Comparison/TestQuantityMonthEqualMo,error,core,True,,1 month = 1 'mo',null,,"eval: IncompatibleUnits { unit1: ""month"", unit2: ""mo"" }"
+cql-execution,CqlComparisonOperatorsTest/Unit Comparison/TestQuantityMonthNotEqualMo,fail,core,True,,1 month != 1 'mo',null,true,
+firely-cql,CqlComparisonOperatorsTest/Unit Comparison/TestQuantityMonthNotEqualMo,fail,core,True,,1 month != 1 'mo',null,false,
+firely-elm,CqlComparisonOperatorsTest/Unit Comparison/TestQuantityMonthNotEqualMo,fail,core,True,,1 month != 1 'mo',null,false,
+octofhir-cql,CqlComparisonOperatorsTest/Unit Comparison/TestQuantityMonthNotEqualMo,error,core,True,,1 month != 1 'mo',null,,"eval: IncompatibleUnits { unit1: ""month"", unit2: ""mo"" }"
+cql-execution,CqlComparisonOperatorsTest/Unit Comparison/TestQuantityMonthEquivalentMo,fail,core,True,,1 month ~ 1 'mo',true,false,
+octofhir-cql,CqlComparisonOperatorsTest/Unit Comparison/TestQuantityMonthEquivalentMo,error,core,True,,1 month ~ 1 'mo',true,,"eval: IncompatibleUnits { unit1: ""month"", unit2: ""mo"" }"
+cql-execution,CqlComparisonOperatorsTest/Unit Comparison/TestQuantityMonthsNotEqualMo,fail,core,True,,1 months != 1 'mo',null,true,
+firely-cql,CqlComparisonOperatorsTest/Unit Comparison/TestQuantityMonthsNotEqualMo,fail,core,True,,1 months != 1 'mo',null,false,
+firely-elm,CqlComparisonOperatorsTest/Unit Comparison/TestQuantityMonthsNotEqualMo,fail,core,True,,1 months != 1 'mo',null,false,
+octofhir-cql,CqlComparisonOperatorsTest/Unit Comparison/TestQuantityMonthsNotEqualMo,error,core,True,,1 months != 1 'mo',null,,"eval: IncompatibleUnits { unit1: ""month"", unit2: ""mo"" }"
+cql-execution,CqlComparisonOperatorsTest/Unit Comparison/TestQuantityMonthsEquivalentMo,fail,core,True,,1 months ~ 1 'mo',true,false,
+octofhir-cql,CqlComparisonOperatorsTest/Unit Comparison/TestQuantityMonthsEquivalentMo,error,core,True,,1 months ~ 1 'mo',true,,"eval: IncompatibleUnits { unit1: ""month"", unit2: ""mo"" }"
+cql-execution,CqlComparisonOperatorsTest/Unit Comparison/TestQuantityYearEqualA,fail,core,True,,1 year = 1 'a',null,false,
+firely-cql,CqlComparisonOperatorsTest/Unit Comparison/TestQuantityYearEqualA,fail,core,True,,1 year = 1 'a',null,true,
+firely-elm,CqlComparisonOperatorsTest/Unit Comparison/TestQuantityYearEqualA,fail,core,True,,1 year = 1 'a',null,true,
+octofhir-cql,CqlComparisonOperatorsTest/Unit Comparison/TestQuantityYearEqualA,error,core,True,,1 year = 1 'a',null,,"eval: IncompatibleUnits { unit1: ""year"", unit2: ""a"" }"
+cql-execution,CqlComparisonOperatorsTest/Unit Comparison/TestQuantityYearNotEqualA,fail,core,True,,1 year != 1 'a',null,true,
+firely-cql,CqlComparisonOperatorsTest/Unit Comparison/TestQuantityYearNotEqualA,fail,core,True,,1 year != 1 'a',null,false,
+firely-elm,CqlComparisonOperatorsTest/Unit Comparison/TestQuantityYearNotEqualA,fail,core,True,,1 year != 1 'a',null,false,
+octofhir-cql,CqlComparisonOperatorsTest/Unit Comparison/TestQuantityYearNotEqualA,error,core,True,,1 year != 1 'a',null,,"eval: IncompatibleUnits { unit1: ""year"", unit2: ""a"" }"
+cql-execution,CqlComparisonOperatorsTest/Unit Comparison/TestQuantityYearEquivalentA,fail,core,True,,1 year ~ 1 'a',true,false,
+octofhir-cql,CqlComparisonOperatorsTest/Unit Comparison/TestQuantityYearEquivalentA,error,core,True,,1 year ~ 1 'a',true,,"eval: IncompatibleUnits { unit1: ""year"", unit2: ""a"" }"
+cql-execution,CqlComparisonOperatorsTest/Unit Comparison/TestQuantityYearsNotEqualA,fail,core,True,,1 years != 1 'a',null,true,
+firely-cql,CqlComparisonOperatorsTest/Unit Comparison/TestQuantityYearsNotEqualA,fail,core,True,,1 years != 1 'a',null,false,
+firely-elm,CqlComparisonOperatorsTest/Unit Comparison/TestQuantityYearsNotEqualA,fail,core,True,,1 years != 1 'a',null,false,
+octofhir-cql,CqlComparisonOperatorsTest/Unit Comparison/TestQuantityYearsNotEqualA,error,core,True,,1 years != 1 'a',null,,"eval: IncompatibleUnits { unit1: ""year"", unit2: ""a"" }"
+cql-execution,CqlComparisonOperatorsTest/Unit Comparison/TestQuantityYearsEquivalentA,fail,core,True,,1 years ~ 1 'a',true,false,
+octofhir-cql,CqlComparisonOperatorsTest/Unit Comparison/TestQuantityYearsEquivalentA,error,core,True,,1 years ~ 1 'a',true,,"eval: IncompatibleUnits { unit1: ""year"", unit2: ""a"" }"
+cqf-java-exec,CqlComparisonOperatorsTest/Unit Comparison/TestYearEquivalentMonths,fail,core,True,,1 year ~ 12 months,true,false,
+cqf-java-harness,CqlComparisonOperatorsTest/Unit Comparison/TestYearEquivalentMonths,fail,core,True,,1 year ~ 12 months,true,false,
+octofhir-cql,CqlComparisonOperatorsTest/Unit Comparison/TestYearEquivalentMonths,error,core,True,,1 year ~ 12 months,true,,"eval: IncompatibleUnits { unit1: ""year"", unit2: ""month"" }"
+cqf-java-exec,CqlComparisonOperatorsTest/Unit Comparison/TestYearEquivalentDays,fail,core,True,,1 year ~ 365 days,true,false,
+cqf-java-harness,CqlComparisonOperatorsTest/Unit Comparison/TestYearEquivalentDays,fail,core,True,,1 year ~ 365 days,true,false,
+cql-execution,CqlComparisonOperatorsTest/Unit Comparison/TestYearEquivalentDays,fail,core,True,,1 year ~ 365 days,true,false,
+firely-cql,CqlComparisonOperatorsTest/Unit Comparison/TestYearEquivalentDays,fail,core,True,,1 year ~ 365 days,true,false,
+firely-elm,CqlComparisonOperatorsTest/Unit Comparison/TestYearEquivalentDays,fail,core,True,,1 year ~ 365 days,true,false,
+octofhir-cql,CqlComparisonOperatorsTest/Unit Comparison/TestYearEquivalentDays,error,core,True,,1 year ~ 365 days,true,,"eval: IncompatibleUnits { unit1: ""year"", unit2: ""day"" }"
+cqf-java-exec,CqlComparisonOperatorsTest/Unit Comparison/TestMonthEquivalentDays,fail,core,True,,1 month ~ 30 days,true,false,
+cqf-java-harness,CqlComparisonOperatorsTest/Unit Comparison/TestMonthEquivalentDays,fail,core,True,,1 month ~ 30 days,true,false,
+cql-execution,CqlComparisonOperatorsTest/Unit Comparison/TestMonthEquivalentDays,fail,core,True,,1 month ~ 30 days,true,false,
+firely-cql,CqlComparisonOperatorsTest/Unit Comparison/TestMonthEquivalentDays,fail,core,True,,1 month ~ 30 days,true,false,
+firely-elm,CqlComparisonOperatorsTest/Unit Comparison/TestMonthEquivalentDays,fail,core,True,,1 month ~ 30 days,true,false,
+octofhir-cql,CqlComparisonOperatorsTest/Unit Comparison/TestMonthEquivalentDays,error,core,True,,1 month ~ 30 days,true,,"eval: IncompatibleUnits { unit1: ""month"", unit2: ""day"" }"
+cqf-java-exec,CqlComparisonOperatorsTest/Unit Comparison/TestWeekEqualDays,fail,core,True,,1 week = 7 days,true,null,
+cqf-java-harness,CqlComparisonOperatorsTest/Unit Comparison/TestWeekEqualDays,fail,core,True,,1 week = 7 days,true,null,
+octofhir-cql,CqlComparisonOperatorsTest/Unit Comparison/TestWeekEqualDays,error,core,True,,1 week = 7 days,true,,"eval: IncompatibleUnits { unit1: ""week"", unit2: ""day"" }"
+cqf-java-exec,CqlComparisonOperatorsTest/Unit Comparison/TestDayEqualHours,fail,core,True,,1 day = 24 hours,true,null,
+cqf-java-harness,CqlComparisonOperatorsTest/Unit Comparison/TestDayEqualHours,fail,core,True,,1 day = 24 hours,true,null,
+octofhir-cql,CqlComparisonOperatorsTest/Unit Comparison/TestDayEqualHours,error,core,True,,1 day = 24 hours,true,,"eval: IncompatibleUnits { unit1: ""day"", unit2: ""hour"" }"
+cqf-java-exec,CqlComparisonOperatorsTest/Unit Comparison/TestHourEqualMinutes,fail,core,True,,1 hour = 60 minutes,true,null,
+cqf-java-harness,CqlComparisonOperatorsTest/Unit Comparison/TestHourEqualMinutes,fail,core,True,,1 hour = 60 minutes,true,null,
+octofhir-cql,CqlComparisonOperatorsTest/Unit Comparison/TestHourEqualMinutes,error,core,True,,1 hour = 60 minutes,true,,"eval: IncompatibleUnits { unit1: ""hour"", unit2: ""minute"" }"
+cqf-java-exec,CqlComparisonOperatorsTest/Unit Comparison/TestMinuteEqualSeconds,fail,core,True,,1 minute = 60 seconds,true,null,
+cqf-java-harness,CqlComparisonOperatorsTest/Unit Comparison/TestMinuteEqualSeconds,fail,core,True,,1 minute = 60 seconds,true,null,
+octofhir-cql,CqlComparisonOperatorsTest/Unit Comparison/TestMinuteEqualSeconds,error,core,True,,1 minute = 60 seconds,true,,"eval: IncompatibleUnits { unit1: ""minute"", unit2: ""second"" }"
+cqf-java-exec,CqlComparisonOperatorsTest/Unit Comparison/TestSecondEqualMilliseconds,fail,core,True,,1 second = 1000 milliseconds,true,null,
+cqf-java-harness,CqlComparisonOperatorsTest/Unit Comparison/TestSecondEqualMilliseconds,fail,core,True,,1 second = 1000 milliseconds,true,null,
+octofhir-cql,CqlComparisonOperatorsTest/Unit Comparison/TestSecondEqualMilliseconds,error,core,True,,1 second = 1000 milliseconds,true,,"eval: IncompatibleUnits { unit1: ""second"", unit2: ""millisecond"" }"
+cql-execution,CqlDateTimeOperatorsTest/Add/DateTimeAddInvalidYears,fail,core,True,disputed-expected,"DateTime(2005, 10, 10) + 8000 years",error (invalid=true),null,"expected an error (invalid=true), got a value"
+firely-cql,CqlDateTimeOperatorsTest/Add/DateTimeAddInvalidYears,fail,core,True,disputed-expected,"DateTime(2005, 10, 10) + 8000 years",error (invalid=true),null,"expected an error (invalid=true), got a value"
+firely-elm,CqlDateTimeOperatorsTest/Add/DateTimeAddInvalidYears,fail,core,True,disputed-expected,"DateTime(2005, 10, 10) + 8000 years",error (invalid=true),null,"expected an error (invalid=true), got a value"
+cqf-java-exec,CqlDateTimeOperatorsTest/DateTimeComponentFrom/DateTimeComponentFromTimezoneOffset,error,retired,True,,"timezone from DateTime(2003, 10, 29, 20, 50, 33, 955, 1)",1.00,,translate: Timezone keyword is only valid in 1.3 or lower
+cqf-java-harness,CqlDateTimeOperatorsTest/DateTimeComponentFrom/DateTimeComponentFromTimezoneOffset,error,retired,True,,"timezone from DateTime(2003, 10, 29, 20, 50, 33, 955, 1)",1.00,,translate: Timezone keyword is only valid in 1.3 or lower
+cql-execution,CqlDateTimeOperatorsTest/DateTimeComponentFrom/DateTimeComponentFromTimezoneOffset,error,retired,True,,"timezone from DateTime(2003, 10, 29, 20, 50, 33, 955, 1)",1.00,,translate: translator: Timezone keyword is only valid in 1.3 or lower
+firely-cql,CqlDateTimeOperatorsTest/DateTimeComponentFrom/DateTimeComponentFromTimezoneOffset,error,retired,True,,"timezone from DateTime(2003, 10, 29, 20, 50, 33, 955, 1)",1.00,,translate: Invalid precision: timezone
+firely-elm,CqlDateTimeOperatorsTest/DateTimeComponentFrom/DateTimeComponentFromTimezoneOffset,error,retired,True,,"timezone from DateTime(2003, 10, 29, 20, 50, 33, 955, 1)",1.00,,translate: translator: Timezone keyword is only valid in 1.3 or lower
+octofhir-cql,CqlDateTimeOperatorsTest/DateTimeComponentFrom/DateTimeComponentFromTimezoneOffset,error,retired,True,,"timezone from DateTime(2003, 10, 29, 20, 50, 33, 955, 1)",1.00,,"translate: CQL0001: expected the end of the definition, found `from` (line 6, column 10)"
+octofhir-cql,CqlDateTimeOperatorsTest/Difference/DateTimeDifferenceYearBoundary,fail,core,False,,difference in years between @2011-12-31 and @2012-01-01,1,0,
+octofhir-cql,CqlDateTimeOperatorsTest/Difference/DateTimeDifferenceHoursBoundary,fail,core,False,,difference in hours between @2026-01-01T09:59:59.999 and @2026-01-01T10:00:00.000,1,0,
+octofhir-cql,CqlDateTimeOperatorsTest/Difference/DateTimeDifferenceSecondsBoundary,fail,core,False,,difference in seconds between @2026-01-01T09:59:59.999 and @2026-01-01T10:00:00.000,1,0,
+cqf-java-exec,CqlDateTimeOperatorsTest/Difference/DateDifferenceWeeksAcrossSunday,fail,core,False,,difference in weeks between @2026-01-03 and @2026-01-04,1,0,
+cqf-java-harness,CqlDateTimeOperatorsTest/Difference/DateDifferenceWeeksAcrossSunday,fail,core,False,,difference in weeks between @2026-01-03 and @2026-01-04,1,0,
+octofhir-cql,CqlDateTimeOperatorsTest/Difference/DateDifferenceWeeksAcrossSunday,fail,core,False,,difference in weeks between @2026-01-03 and @2026-01-04,1,0,
+cqf-java-exec,CqlDateTimeOperatorsTest/Duration/DateTimeDurationBetweenYear,fail,core,True,engine-skip,years between DateTime(2005) and DateTime(2010),"Interval[ 4, 5 ]",5,
+cqf-java-harness,CqlDateTimeOperatorsTest/Duration/DateTimeDurationBetweenYear,fail,core,True,engine-skip,years between DateTime(2005) and DateTime(2010),"Interval[ 4, 5 ]",5,
+firely-cql,CqlDateTimeOperatorsTest/Duration/DateTimeDurationBetweenYear,fail,core,True,engine-skip,years between DateTime(2005) and DateTime(2010),"Interval[ 4, 5 ]",5,
+firely-elm,CqlDateTimeOperatorsTest/Duration/DateTimeDurationBetweenYear,fail,core,True,engine-skip,years between DateTime(2005) and DateTime(2010),"Interval[ 4, 5 ]",5,
+octofhir-cql,CqlDateTimeOperatorsTest/Duration/YearsBetweenLeapYearDatesEquals2,fail,core,True,,years between @2012-02-29 and @2014-02-28,2,1,
+octofhir-cql,CqlDateTimeOperatorsTest/Duration/YearsBetweenLeapYearDateTimesEquals2,fail,core,True,,years between @2012-02-29T12:34:56 and @2014-02-28T12:34:56,2,1,
+cql-execution,CqlDateTimeOperatorsTest/Uncertainty tests/DateTimeDurationBetweenUncertainInterval,fail,core,True,engine-skip,"days between DateTime(2014, 1, 15) and DateTime(2014, 2)","Interval[ 17, 44 ]","Interval[16, 44]",
+firely-cql,CqlDateTimeOperatorsTest/Uncertainty tests/DateTimeDurationBetweenUncertainInterval,fail,core,True,engine-skip,"days between DateTime(2014, 1, 15) and DateTime(2014, 2)","Interval[ 17, 44 ]",17,
+firely-elm,CqlDateTimeOperatorsTest/Uncertainty tests/DateTimeDurationBetweenUncertainInterval,fail,core,True,engine-skip,"days between DateTime(2014, 1, 15) and DateTime(2014, 2)","Interval[ 17, 44 ]",17,
+octofhir-cql,CqlDateTimeOperatorsTest/Uncertainty tests/DateTimeDurationBetweenUncertainInterval,fail,core,True,engine-skip,"days between DateTime(2014, 1, 15) and DateTime(2014, 2)","Interval[ 17, 44 ]","Interval[16, 44]",
+cqf-java-exec,CqlDateTimeOperatorsTest/Uncertainty tests/DateTimeDurationBetweenUncertainInterval2,fail,core,True,engine-skip,"months between DateTime(2005) and DateTime(2006, 5)","Interval[ 4, 16 ]","Interval[5, 16]",
+cqf-java-harness,CqlDateTimeOperatorsTest/Uncertainty tests/DateTimeDurationBetweenUncertainInterval2,fail,core,True,engine-skip,"months between DateTime(2005) and DateTime(2006, 5)","Interval[ 4, 16 ]","Interval[5, 16]",
+firely-cql,CqlDateTimeOperatorsTest/Uncertainty tests/DateTimeDurationBetweenUncertainInterval2,fail,core,True,engine-skip,"months between DateTime(2005) and DateTime(2006, 5)","Interval[ 4, 16 ]",16,
+firely-elm,CqlDateTimeOperatorsTest/Uncertainty tests/DateTimeDurationBetweenUncertainInterval2,fail,core,True,engine-skip,"months between DateTime(2005) and DateTime(2006, 5)","Interval[ 4, 16 ]",16,
+cqf-java-exec,CqlDateTimeOperatorsTest/Uncertainty tests/DateTimeDurationBetweenUncertainAdd,fail,core,True,engine-skip,"(days between DateTime(2014, 1, 15) and DateTime(2014, 2))
+				+ (days between DateTime(2014, 1, 15) and DateTime(2014, 2))","Interval[ 32, 88 ]","Interval[34, 88]",
+cqf-java-harness,CqlDateTimeOperatorsTest/Uncertainty tests/DateTimeDurationBetweenUncertainAdd,fail,core,True,engine-skip,"(days between DateTime(2014, 1, 15) and DateTime(2014, 2))
+				+ (days between DateTime(2014, 1, 15) and DateTime(2014, 2))","Interval[ 32, 88 ]","Interval[34, 88]",
+firely-cql,CqlDateTimeOperatorsTest/Uncertainty tests/DateTimeDurationBetweenUncertainAdd,fail,core,True,engine-skip,"(days between DateTime(2014, 1, 15) and DateTime(2014, 2))
+				+ (days between DateTime(2014, 1, 15) and DateTime(2014, 2))","Interval[ 32, 88 ]",34,
+firely-elm,CqlDateTimeOperatorsTest/Uncertainty tests/DateTimeDurationBetweenUncertainAdd,fail,core,True,engine-skip,"(days between DateTime(2014, 1, 15) and DateTime(2014, 2))
+				+ (days between DateTime(2014, 1, 15) and DateTime(2014, 2))","Interval[ 32, 88 ]",34,
+cqf-java-exec,CqlDateTimeOperatorsTest/Uncertainty tests/DateTimeDurationBetweenUncertainSubtract,fail,core,True,engine-skip,"(days between DateTime(2014, 1, 15) and DateTime(2014, 2))
+				- (months between DateTime(2005) and DateTime(2006, 5))","Interval[ 0, 40 ]","Interval[12, 28]",
+cqf-java-harness,CqlDateTimeOperatorsTest/Uncertainty tests/DateTimeDurationBetweenUncertainSubtract,fail,core,True,engine-skip,"(days between DateTime(2014, 1, 15) and DateTime(2014, 2))
+				- (months between DateTime(2005) and DateTime(2006, 5))","Interval[ 0, 40 ]","Interval[12, 28]",
+firely-cql,CqlDateTimeOperatorsTest/Uncertainty tests/DateTimeDurationBetweenUncertainSubtract,fail,core,True,engine-skip,"(days between DateTime(2014, 1, 15) and DateTime(2014, 2))
+				- (months between DateTime(2005) and DateTime(2006, 5))","Interval[ 0, 40 ]",1,
+firely-elm,CqlDateTimeOperatorsTest/Uncertainty tests/DateTimeDurationBetweenUncertainSubtract,fail,core,True,engine-skip,"(days between DateTime(2014, 1, 15) and DateTime(2014, 2))
+				- (months between DateTime(2005) and DateTime(2006, 5))","Interval[ 0, 40 ]",1,
+cqf-java-exec,CqlDateTimeOperatorsTest/Uncertainty tests/DateTimeDurationBetweenUncertainMultiply,fail,core,True,engine-skip,"(days between DateTime(2014, 1, 15) and DateTime(2014, 2))
+				* (days between DateTime(2014, 1, 15) and DateTime(2014, 2))","Interval[ 256, 1936 ]","Interval[289, 1936]",
+cqf-java-harness,CqlDateTimeOperatorsTest/Uncertainty tests/DateTimeDurationBetweenUncertainMultiply,fail,core,True,engine-skip,"(days between DateTime(2014, 1, 15) and DateTime(2014, 2))
+				* (days between DateTime(2014, 1, 15) and DateTime(2014, 2))","Interval[ 256, 1936 ]","Interval[289, 1936]",
+firely-cql,CqlDateTimeOperatorsTest/Uncertainty tests/DateTimeDurationBetweenUncertainMultiply,fail,core,True,engine-skip,"(days between DateTime(2014, 1, 15) and DateTime(2014, 2))
+				* (days between DateTime(2014, 1, 15) and DateTime(2014, 2))","Interval[ 256, 1936 ]",289,
+firely-elm,CqlDateTimeOperatorsTest/Uncertainty tests/DateTimeDurationBetweenUncertainMultiply,fail,core,True,engine-skip,"(days between DateTime(2014, 1, 15) and DateTime(2014, 2))
+				* (days between DateTime(2014, 1, 15) and DateTime(2014, 2))","Interval[ 256, 1936 ]",289,
+cqf-java-exec,CqlDateTimeOperatorsTest/Uncertainty tests/DateTimeDurationBetweenUncertainDiv,fail,core,True,,"(days between DateTime(2014, 1, 15) and DateTime(2014, 2))
+				div (months between DateTime(2005) and DateTime(2006, 5))",error (invalid=true),"Interval[3, 2]","expected an error (invalid=true), got a value"
+cqf-java-harness,CqlDateTimeOperatorsTest/Uncertainty tests/DateTimeDurationBetweenUncertainDiv,fail,core,True,,"(days between DateTime(2014, 1, 15) and DateTime(2014, 2))
+				div (months between DateTime(2005) and DateTime(2006, 5))",error (invalid=true),"Interval[3, 2]","expected an error (invalid=true), got a value"
+cql-execution,CqlDateTimeOperatorsTest/Uncertainty tests/DateTimeDurationBetweenUncertainDiv,fail,core,True,,"(days between DateTime(2014, 1, 15) and DateTime(2014, 2))
+				div (months between DateTime(2005) and DateTime(2006, 5))",error (invalid=true),null,"expected an error (invalid=true), got a value"
+firely-cql,CqlDateTimeOperatorsTest/Uncertainty tests/DateTimeDurationBetweenUncertainDiv,fail,core,True,,"(days between DateTime(2014, 1, 15) and DateTime(2014, 2))
+				div (months between DateTime(2005) and DateTime(2006, 5))",error (invalid=true),1,"expected an error (invalid=true), got a value"
+firely-elm,CqlDateTimeOperatorsTest/Uncertainty tests/DateTimeDurationBetweenUncertainDiv,fail,core,True,,"(days between DateTime(2014, 1, 15) and DateTime(2014, 2))
+				div (months between DateTime(2005) and DateTime(2006, 5))",error (invalid=true),1,"expected an error (invalid=true), got a value"
+firely-cql,CqlDateTimeOperatorsTest/Uncertainty tests/DateTimeDurationBetweenMonthUncertain2,fail,core,True,,"months between DateTime(2005) and DateTime(2006, 2) > 5",null,true,
+firely-elm,CqlDateTimeOperatorsTest/Uncertainty tests/DateTimeDurationBetweenMonthUncertain2,fail,core,True,,"months between DateTime(2005) and DateTime(2006, 2) > 5",null,true,
+cql-execution,CqlDateTimeOperatorsTest/Uncertainty tests/TimeDurationBetweenHourDiffPrecision2,fail,core,True,disputed-expected,hours between @T06 and @T07:00:00,1,"Interval[0, 1]",
+cqf-java-exec,CqlDateTimeOperatorsTest/Uncertainty tests/DurationInDaysA,fail,core,True,engine-skip,days between @2017-03-12T00:00:00-07:00 and @2017-03-13T00:00:00-06:00,0,1,
+cqf-java-harness,CqlDateTimeOperatorsTest/Uncertainty tests/DurationInDaysA,fail,core,True,engine-skip,days between @2017-03-12T00:00:00-07:00 and @2017-03-13T00:00:00-06:00,0,1,
+cqf-java-exec,CqlDateTimeOperatorsTest/Uncertainty tests/DurationInDaysAA,fail,core,True,engine-skip,"days between DateTime(2017, 3, 12, 0, 0, 0, 0, -7.0) and DateTime(2017, 3, 13, 0, 0, 0, 0, -6.0)",0,1,
+cqf-java-harness,CqlDateTimeOperatorsTest/Uncertainty tests/DurationInDaysAA,fail,core,True,engine-skip,"days between DateTime(2017, 3, 12, 0, 0, 0, 0, -7.0) and DateTime(2017, 3, 13, 0, 0, 0, 0, -6.0)",0,1,
+cql-execution,CqlDateTimeOperatorsTest/Subtract/DateTimeSubtractInvalidYears,fail,core,True,disputed-expected,"DateTime(2005, 10, 10) - 2005 years",error (invalid=true),null,"expected an error (invalid=true), got a value"
+firely-cql,CqlDateTimeOperatorsTest/Subtract/DateTimeSubtractInvalidYears,fail,core,True,disputed-expected,"DateTime(2005, 10, 10) - 2005 years",error (invalid=true),null,"expected an error (invalid=true), got a value"
+firely-elm,CqlDateTimeOperatorsTest/Subtract/DateTimeSubtractInvalidYears,fail,core,True,disputed-expected,"DateTime(2005, 10, 10) - 2005 years",error (invalid=true),null,"expected an error (invalid=true), got a value"
+cql-execution,CqlDateTimeOperatorsTest/Subtract/DateTimeSubtract1YearInSeconds,fail,core,True,disputed-expected,"DateTime(2016,5) - 31535999 seconds = DateTime(2015, 5)",true,false,
+cql-execution,CqlErrorsAndMessagingOperatorsTest/Messaging/TestMessageError,fail,core,True,,"Message(3 + 1, true, '400', 'Error', 'This is an error!')",error (invalid=true),4,"expected an error (invalid=true), got a value"
+firely-cql,CqlErrorsAndMessagingOperatorsTest/Messaging/TestMessageError,fail,core,True,,"Message(3 + 1, true, '400', 'Error', 'This is an error!')",error (invalid=true),4,"expected an error (invalid=true), got a value"
+firely-elm,CqlErrorsAndMessagingOperatorsTest/Messaging/TestMessageError,fail,core,True,,"Message(3 + 1, true, '400', 'Error', 'This is an error!')",error (invalid=true),4,"expected an error (invalid=true), got a value"
+octofhir-cql,CqlErrorsAndMessagingOperatorsTest/Messaging/TestMessageError,fail,core,True,,"Message(3 + 1, true, '400', 'Error', 'This is an error!')",error (invalid=true),4,"expected an error (invalid=true), got a value"
+cql-execution,CqlIntervalOperatorsTest/Collapse/TestCollapseNull,fail,core,True,,"collapse {Interval(null, null)}",{ },"{Interval(null, null)}",
+firely-cql,CqlIntervalOperatorsTest/Collapse/TestCollapseNull,error,core,True,,"collapse {Interval(null, null)}",{ },,"translate: Call to operator Collapse(List<Interval<Any>>, Quantity) is ambiguous with:
+	- Collapse(List<Interval<Integer>>, Quantity)
+	- Collapse(List<Interval<Long>>, Quantity)
+	- Collapse(List<Interval<Decimal>>, Quantity)
+	- Collapse(List<Interval<Quantity>>, Quantity)
+	- Collapse(List<Interval<Date>>, Quantity)
+	- Collapse(List<Interval<DateTime>>, Quantity)
+	- Collapse(List<Interval<Time>>, Quantity)
+"
+firely-elm,CqlIntervalOperatorsTest/Collapse/TestCollapseNull,error,core,True,,"collapse {Interval(null, null)}",{ },,"compile: CqlException`1: Exception occurred during expression building.
+	Expression Path #DiQZRHhY:
+	* LibrarySet
+	* Library named 'T1126-1.0.0'"
+firely-cql,CqlIntervalOperatorsTest/Expand/ExpandNull,error,core,True,,expand null,null,,"translate: Call to operator Expand(Any, Quantity) is ambiguous with:
+	- Expand(List<Interval<Integer>>, Quantity)
+	- Expand(List<Interval<Long>>, Quantity)
+	- Expand(List<Interval<Decimal>>, Quantity)
+	- Expand(List<Interval<Quantity>>, Quantity)
+	- Expand(List<Interval<Date>>, Quantity)
+	- Expand(List<Interval<DateTime>>, Quantity)
+	- Expand(List<Interval<Time>>, Quantity)
+	- Expand(Interval<Integer>, Quantity)
+	- Expand(Interval<Long>, Quantity)
+	- Expand(Interval<Decimal>, Quantity)
+	- Expand(Interval<Q"
+firely-elm,CqlIntervalOperatorsTest/Expand/ExpandNull,error,core,True,,expand null,null,,"compile: CqlException`1: Exception occurred during expression building.
+	Expression Path #BWfBCVJN:
+	* LibrarySet
+	* Library named 'T1137-1.0.0'"
+cql-execution,CqlIntervalOperatorsTest/Expand/ExpandEmptyList,lenient,core,True,,expand { },{ },null,null-for-empty-list
+firely-cql,CqlIntervalOperatorsTest/Expand/ExpandEmptyList,error,core,True,,expand { },{ },,"translate: Call to operator Expand(List<Any>, Quantity) is ambiguous with:
+	- Expand(List<Interval<Integer>>, Quantity)
+	- Expand(List<Interval<Long>>, Quantity)
+	- Expand(List<Interval<Decimal>>, Quantity)
+	- Expand(List<Interval<Quantity>>, Quantity)
+	- Expand(List<Interval<Date>>, Quantity)
+	- Expand(List<Interval<DateTime>>, Quantity)
+	- Expand(List<Interval<Time>>, Quantity)
+"
+firely-elm,CqlIntervalOperatorsTest/Expand/ExpandEmptyList,error,core,True,,expand { },{ },,"compile: CqlException`1: Exception occurred during expression building.
+	Expression Path #GSIYeGSc:
+	* LibrarySet
+	* Library named 'T1138-1.0.0'"
+cql-execution,CqlIntervalOperatorsTest/Expand/ExpandListWithNull,lenient,core,True,,expand { null },{ },null,null-for-empty-list
+firely-cql,CqlIntervalOperatorsTest/Expand/ExpandListWithNull,error,core,True,,expand { null },{ },,"translate: Call to operator Expand(List<Any>, Quantity) is ambiguous with:
+	- Expand(List<Interval<Integer>>, Quantity)
+	- Expand(List<Interval<Long>>, Quantity)
+	- Expand(List<Interval<Decimal>>, Quantity)
+	- Expand(List<Interval<Quantity>>, Quantity)
+	- Expand(List<Interval<Date>>, Quantity)
+	- Expand(List<Interval<DateTime>>, Quantity)
+	- Expand(List<Interval<Time>>, Quantity)
+"
+firely-elm,CqlIntervalOperatorsTest/Expand/ExpandListWithNull,error,core,True,,expand { null },{ },,"compile: CqlException`1: Exception occurred during expression building.
+	Expression Path #BgNPYGUN:
+	* LibrarySet
+	* Library named 'T1139-1.0.0'"
+cql-execution,CqlIntervalOperatorsTest/Expand/ExpandPerDayIntervalOverload,fail,core,True,,"expand Interval[@2018-01-01, @2018-01-04] per day","{ @2018-01-01, @2018-01-02, @2018-01-03, @2018-01-04 }","{Interval[@2018-01-01, @2018-01-01], Interval[@2018-01-02, @2018-01-02], Interval[@2018-01-03, @2018-01-03], Interval[@2018-01-04, @2018-01-04]}",
+cql-execution,CqlIntervalOperatorsTest/Expand/ExpandPer2DaysIntervalOverload,fail,core,True,,"expand Interval[@2018-01-01, @2018-01-04] per 2 days","{ @2018-01-01, @2018-01-03 }","{Interval[@2018-01-01, @2018-01-02], Interval[@2018-01-03, @2018-01-04]}",
+cql-execution,CqlIntervalOperatorsTest/Expand/ExpandPerHourIntervalOverload,fail,core,True,runner-limitation,"expand Interval[@T10:00, @T12:30] per hour","{ @T10, @T11, @T12 }","{Interval[@T10, @T10], Interval[@T11, @T11], Interval[@T12, @T12]}",
+cql-execution,CqlIntervalOperatorsTest/Expand/ExpandPerHourOpenIntervalOverload,fail,core,True,runner-limitation,"expand Interval[@T10:00, @T12:30) per hour","{ @T10, @T11, @T12 }","{Interval[@T10, @T10], Interval[@T11, @T11], Interval[@T12, @T12]}",
+cqf-java-exec,CqlIntervalOperatorsTest/Expand/ExpandPer1,lenient,core,True,,"expand { Interval[10.0, 12.5] } per 1","{ Interval[10, 10], Interval[11, 11], Interval[12, 12] }","{Interval[10.0, 10.0], Interval[11.0, 11.0], Interval[12.0, 12.0]}",numeric-type
+cqf-java-harness,CqlIntervalOperatorsTest/Expand/ExpandPer1,lenient,core,True,,"expand { Interval[10.0, 12.5] } per 1","{ Interval[10, 10], Interval[11, 11], Interval[12, 12] }","{Interval[10.0, 10.0], Interval[11.0, 11.0], Interval[12.0, 12.0]}",numeric-type
+cql-execution,CqlIntervalOperatorsTest/Expand/ExpandPer1,lenient,core,True,,"expand { Interval[10.0, 12.5] } per 1","{ Interval[10, 10], Interval[11, 11], Interval[12, 12] }","{Interval[10.0, 10.0], Interval[11.0, 11.0], Interval[12.0, 12.0]}",numeric-type
+firely-cql,CqlIntervalOperatorsTest/Expand/ExpandPer1,lenient,core,True,,"expand { Interval[10.0, 12.5] } per 1","{ Interval[10, 10], Interval[11, 11], Interval[12, 12] }","{Interval[10.0, 10.0], Interval[11.0, 11.0], Interval[12.0, 12.0]}",numeric-type
+firely-elm,CqlIntervalOperatorsTest/Expand/ExpandPer1,lenient,core,True,,"expand { Interval[10.0, 12.5] } per 1","{ Interval[10, 10], Interval[11, 11], Interval[12, 12] }","{Interval[10.0, 10.0], Interval[11.0, 11.0], Interval[12.0, 12.0]}",numeric-type
+cqf-java-exec,CqlIntervalOperatorsTest/Expand/ExpandPer1IntervalOverload,lenient,core,True,,"expand Interval[10.0, 12.5] per 1","{ 10, 11, 12 }","{10.0, 11.0, 12.0}",numeric-type
+cqf-java-harness,CqlIntervalOperatorsTest/Expand/ExpandPer1IntervalOverload,lenient,core,True,,"expand Interval[10.0, 12.5] per 1","{ 10, 11, 12 }","{10.0, 11.0, 12.0}",numeric-type
+cql-execution,CqlIntervalOperatorsTest/Expand/ExpandPer1IntervalOverload,fail,core,True,,"expand Interval[10.0, 12.5] per 1","{ 10, 11, 12 }","{Interval[10, 10], Interval[11, 11], Interval[12, 12]}",
+firely-cql,CqlIntervalOperatorsTest/Expand/ExpandPer1IntervalOverload,lenient,core,True,,"expand Interval[10.0, 12.5] per 1","{ 10, 11, 12 }","{10.0, 11.0, 12.0}",numeric-type
+firely-elm,CqlIntervalOperatorsTest/Expand/ExpandPer1IntervalOverload,lenient,core,True,,"expand Interval[10.0, 12.5] per 1","{ 10, 11, 12 }","{10.0, 11.0, 12.0}",numeric-type
+cqf-java-exec,CqlIntervalOperatorsTest/Expand/ExpandPer1Open,lenient,core,True,,"expand { Interval[10.0, 12.5) } per 1","{ Interval[10, 10], Interval[11, 11], Interval[12, 12] }","{Interval[10.0, 10.0], Interval[11.0, 11.0], Interval[12.0, 12.0]}",numeric-type
+cqf-java-harness,CqlIntervalOperatorsTest/Expand/ExpandPer1Open,lenient,core,True,,"expand { Interval[10.0, 12.5) } per 1","{ Interval[10, 10], Interval[11, 11], Interval[12, 12] }","{Interval[10.0, 10.0], Interval[11.0, 11.0], Interval[12.0, 12.0]}",numeric-type
+cql-execution,CqlIntervalOperatorsTest/Expand/ExpandPer1Open,lenient,core,True,,"expand { Interval[10.0, 12.5) } per 1","{ Interval[10, 10], Interval[11, 11], Interval[12, 12] }","{Interval[10.0, 10.0], Interval[11.0, 11.0], Interval[12.0, 12.0]}",numeric-type
+firely-cql,CqlIntervalOperatorsTest/Expand/ExpandPer1Open,lenient,core,True,,"expand { Interval[10.0, 12.5) } per 1","{ Interval[10, 10], Interval[11, 11], Interval[12, 12] }","{Interval[10.0, 10.0], Interval[11.0, 11.0], Interval[12.0, 12.0]}",numeric-type
+firely-elm,CqlIntervalOperatorsTest/Expand/ExpandPer1Open,lenient,core,True,,"expand { Interval[10.0, 12.5) } per 1","{ Interval[10, 10], Interval[11, 11], Interval[12, 12] }","{Interval[10.0, 10.0], Interval[11.0, 11.0], Interval[12.0, 12.0]}",numeric-type
+cqf-java-exec,CqlIntervalOperatorsTest/Expand/ExpandPer1OpenIntervalOverload,lenient,core,True,,"expand Interval[10.0, 12.5) per 1","{ 10, 11, 12 }","{10.0, 11.0, 12.0}",numeric-type
+cqf-java-harness,CqlIntervalOperatorsTest/Expand/ExpandPer1OpenIntervalOverload,lenient,core,True,,"expand Interval[10.0, 12.5) per 1","{ 10, 11, 12 }","{10.0, 11.0, 12.0}",numeric-type
+cql-execution,CqlIntervalOperatorsTest/Expand/ExpandPer1OpenIntervalOverload,fail,core,True,,"expand Interval[10.0, 12.5) per 1","{ 10, 11, 12 }","{Interval[10, 10], Interval[11, 11], Interval[12, 12]}",
+firely-cql,CqlIntervalOperatorsTest/Expand/ExpandPer1OpenIntervalOverload,lenient,core,True,,"expand Interval[10.0, 12.5) per 1","{ 10, 11, 12 }","{10.0, 11.0, 12.0}",numeric-type
+firely-elm,CqlIntervalOperatorsTest/Expand/ExpandPer1OpenIntervalOverload,lenient,core,True,,"expand Interval[10.0, 12.5) per 1","{ 10, 11, 12 }","{10.0, 11.0, 12.0}",numeric-type
+cqf-java-exec,CqlIntervalOperatorsTest/Expand/ExpandPer0D1,fail,core,True,disputed-expected;engine-skip,"expand { Interval[10, 10] } per 0.1","{ Interval[10.0, 10.0], Interval[10.1, 10.1], Interval[10.2, 10.2], Interval[10.3, 10.3], Interval[10.4, 10.4], Interval[10.5, 10.5], Interval[10.6, 10.6], Interval[10.7, 10.7], Interval[10.8, 10.8], Interval[10.9, 10.9] }","{Interval[10, 10]}",
+cqf-java-harness,CqlIntervalOperatorsTest/Expand/ExpandPer0D1,fail,core,True,disputed-expected;engine-skip,"expand { Interval[10, 10] } per 0.1","{ Interval[10.0, 10.0], Interval[10.1, 10.1], Interval[10.2, 10.2], Interval[10.3, 10.3], Interval[10.4, 10.4], Interval[10.5, 10.5], Interval[10.6, 10.6], Interval[10.7, 10.7], Interval[10.8, 10.8], Interval[10.9, 10.9] }","{Interval[10, 10]}",
+cql-execution,CqlIntervalOperatorsTest/Expand/ExpandPer0D1,fail,core,True,disputed-expected;engine-skip,"expand { Interval[10, 10] } per 0.1","{ Interval[10.0, 10.0], Interval[10.1, 10.1], Interval[10.2, 10.2], Interval[10.3, 10.3], Interval[10.4, 10.4], Interval[10.5, 10.5], Interval[10.6, 10.6], Interval[10.7, 10.7], Interval[10.8, 10.8], Interval[10.9, 10.9] }","{Interval[10, 10.09999999], Interval[10.1, 10.19999999], Interval[10.2, 10.29999999], Interval[10.3, 10.39999999], Interval[10.4, 10.49999999], Interval[10.5, 10.59999999], Interval[10.6, 10.69999999], Interval[10.7, 10.79999999], Interval[10.8, 10.89999999], Interval[10.9, 10.99999999]}",
+firely-cql,CqlIntervalOperatorsTest/Expand/ExpandPer0D1,error,core,True,disputed-expected;engine-skip,"expand { Interval[10, 10] } per 0.1","{ Interval[10.0, 10.0], Interval[10.1, 10.1], Interval[10.2, 10.2], Interval[10.3, 10.3], Interval[10.4, 10.4], Interval[10.5, 10.5], Interval[10.6, 10.6], Interval[10.7, 10.7], Interval[10.8, 10.8], Interval[10.9, 10.9] }",,"eval: CqlException`1: Expanding an interval of Integer per 0.1 '1' would produce Decimal points, which the Integer overloads of expand do not support: the specification defines the result as ""the list of points covering the range of the given interval"" in steps of size per, and ""for numeric intervals, adding the per to the lower boundary produces a more precise value"". Thrown while evaluating definition 'Test' of library 'T1154' version '1.0.0'."
+firely-elm,CqlIntervalOperatorsTest/Expand/ExpandPer0D1,error,core,True,disputed-expected;engine-skip,"expand { Interval[10, 10] } per 0.1","{ Interval[10.0, 10.0], Interval[10.1, 10.1], Interval[10.2, 10.2], Interval[10.3, 10.3], Interval[10.4, 10.4], Interval[10.5, 10.5], Interval[10.6, 10.6], Interval[10.7, 10.7], Interval[10.8, 10.8], Interval[10.9, 10.9] }",,"eval: CqlException`1: Expanding an interval of Integer per 0.1 '1' would produce Decimal points, which the Integer overloads of expand do not support: the specification defines the result as ""the list of points covering the range of the given interval"" in steps of size per, and ""for numeric intervals, adding the per to the lower boundary produces a more precise value"". Thrown while evaluating definition 'Test' of library 'T1154' version '1.0.0'."
+cqf-java-exec,CqlIntervalOperatorsTest/Expand/ExpandPer0D1IntervalOverload,fail,core,True,disputed-expected;engine-skip,"expand Interval[10, 10] per 0.1","{ 10.0, 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7, 10.8, 10.9 }",{10},
+cqf-java-harness,CqlIntervalOperatorsTest/Expand/ExpandPer0D1IntervalOverload,fail,core,True,disputed-expected;engine-skip,"expand Interval[10, 10] per 0.1","{ 10.0, 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7, 10.8, 10.9 }",{10},
+cql-execution,CqlIntervalOperatorsTest/Expand/ExpandPer0D1IntervalOverload,fail,core,True,disputed-expected;engine-skip,"expand Interval[10, 10] per 0.1","{ 10.0, 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7, 10.8, 10.9 }","{Interval[10, 10.09999999], Interval[10.1, 10.19999999], Interval[10.2, 10.29999999], Interval[10.3, 10.39999999], Interval[10.4, 10.49999999], Interval[10.5, 10.59999999], Interval[10.6, 10.69999999], Interval[10.7, 10.79999999], Interval[10.8, 10.89999999], Interval[10.9, 10.99999999]}",
+firely-cql,CqlIntervalOperatorsTest/Expand/ExpandPer0D1IntervalOverload,error,core,True,disputed-expected;engine-skip,"expand Interval[10, 10] per 0.1","{ 10.0, 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7, 10.8, 10.9 }",,"eval: CqlException`1: Expanding an interval of Integer per 0.1 '1' would produce Decimal points, which the Integer overloads of expand do not support: the specification defines the result as ""the list of points covering the range of the given interval"" in steps of size per, and ""for numeric intervals, adding the per to the lower boundary produces a more precise value"". Thrown while evaluating definition 'Test' of library 'T1155' version '1.0.0'."
+firely-elm,CqlIntervalOperatorsTest/Expand/ExpandPer0D1IntervalOverload,error,core,True,disputed-expected;engine-skip,"expand Interval[10, 10] per 0.1","{ 10.0, 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7, 10.8, 10.9 }",,"eval: CqlException`1: Expanding an interval of Integer per 0.1 '1' would produce Decimal points, which the Integer overloads of expand do not support: the specification defines the result as ""the list of points covering the range of the given interval"" in steps of size per, and ""for numeric intervals, adding the per to the lower boundary produces a more precise value"". Thrown while evaluating definition 'Test' of library 'T1155' version '1.0.0'."
+cql-execution,CqlIntervalOperatorsTest/Expand/ExpandIntegerIntervalOverload,fail,core,True,,"expand Interval[1, 10]","{ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 }","{Interval[1, 1], Interval[2, 2], Interval[3, 3], Interval[4, 4], Interval[5, 5], Interval[6, 6], Interval[7, 7], Interval[8, 8], Interval[9, 9], Interval[10, 10]}",
+cql-execution,CqlIntervalOperatorsTest/Expand/ExpandIntegerOpenIntervalOverload,fail,core,True,,"expand Interval[1, 10)","{ 1, 2, 3, 4, 5, 6, 7, 8, 9 }","{Interval[1, 1], Interval[2, 2], Interval[3, 3], Interval[4, 4], Interval[5, 5], Interval[6, 6], Interval[7, 7], Interval[8, 8], Interval[9, 9]}",
+cql-execution,CqlIntervalOperatorsTest/Expand/ExpandIntervalPer2IntervalOverload,fail,core,True,,"expand Interval[1, 10] per 2","{ 1, 3, 5, 7, 9 }","{Interval[1, 2], Interval[3, 4], Interval[5, 6], Interval[7, 8], Interval[9, 10]}",
+cql-execution,CqlIntervalOperatorsTest/Expand/ExpandIntervalOpenPer2IntervalOverload,fail,core,True,,"expand Interval[1, 10) per 2","{ 1, 3, 5, 7 }","{Interval[1, 2], Interval[3, 4], Interval[5, 6], Interval[7, 8]}",
+cqf-java-exec,CqlIntervalOperatorsTest/Ends/TestMaxIntervalEndsFalse,fail,core,False,,"Interval[1, 10] ends Interval[null, null]",false,null,
+cqf-java-harness,CqlIntervalOperatorsTest/Ends/TestMaxIntervalEndsFalse,fail,core,False,,"Interval[1, 10] ends Interval[null, null]",false,null,
+cql-execution,CqlIntervalOperatorsTest/Ends/TestMaxIntervalEndsFalse,fail,core,False,,"Interval[1, 10] ends Interval[null, null]",false,null,
+firely-elm,CqlIntervalOperatorsTest/Ends/TestMaxIntervalEndsFalse,error,core,False,,"Interval[1, 10] ends Interval[null, null]",false,,"compile: InvalidOperationException: The following compilation errors were detected when compiling T1183-1.0.0:
+T1183-1.0.0.cs(30,50): error CS0121: The call is ambiguous between the following methods or properties: 'Hl7.Cql.Operators.ICqlOperators.Interval(Hl7.Cql.Primitives.CqlDate?, Hl7.Cql.Primitives.CqlDate?, bool?, bool?)' and 'Hl7.Cql.Operators.ICqlOperators.Interval(Hl7.Cql.Primitives.CqlDateTime?, Hl7.Cql.Primitives.CqlDateTime?, bool?, bool?)'
+"
+octofhir-cql,CqlIntervalOperatorsTest/Ends/TestMaxIntervalEndsFalse,fail,core,False,,"Interval[1, 10] ends Interval[null, null]",false,null,
+firely-elm,CqlIntervalOperatorsTest/Ends/TestUnknownIntervalEndsNull,error,core,False,,"Interval[1, 10] ends Interval(null, null)",null,,"compile: InvalidOperationException: The following compilation errors were detected when compiling T1184-1.0.0:
+T1184-1.0.0.cs(30,50): error CS0121: The call is ambiguous between the following methods or properties: 'Hl7.Cql.Operators.ICqlOperators.Interval(Hl7.Cql.Primitives.CqlDate?, Hl7.Cql.Primitives.CqlDate?, bool?, bool?)' and 'Hl7.Cql.Operators.ICqlOperators.Interval(Hl7.Cql.Primitives.CqlDateTime?, Hl7.Cql.Primitives.CqlDateTime?, bool?, bool?)'
+"
+firely-elm,CqlIntervalOperatorsTest/Equal/TestEqualNull,error,core,True,,"Interval[1, 10] = Interval(null, null)",null,,"compile: InvalidOperationException: The following compilation errors were detected when compiling T1195-1.0.0:
+T1195-1.0.0.cs(30,50): error CS0121: The call is ambiguous between the following methods or properties: 'Hl7.Cql.Operators.ICqlOperators.Interval(Hl7.Cql.Primitives.CqlDate?, Hl7.Cql.Primitives.CqlDate?, bool?, bool?)' and 'Hl7.Cql.Operators.ICqlOperators.Interval(Hl7.Cql.Primitives.CqlDateTime?, Hl7.Cql.Primitives.CqlDateTime?, bool?, bool?)'
+"
+firely-cql,CqlIntervalOperatorsTest/Except/TestMaxIntervalExceptNull,error,core,False,,"Interval[null, null] except Interval[null, null]",null,,"translate: Call to operator Except(Interval<Any>, Interval<Any>) is ambiguous with:
+	- Except(Interval<Integer>, Interval<Integer>)
+	- Except(Interval<Long>, Interval<Long>)
+	- Except(Interval<Decimal>, Interval<Decimal>)
+	- Except(Interval<Quantity>, Interval<Quantity>)
+	- Except(Interval<Date>, Interval<Date>)
+	- Except(Interval<Time>, Interval<Time>)
+	- Except(Interval<DateTime>, Interval<DateTime>)
+"
+firely-elm,CqlIntervalOperatorsTest/Except/TestMaxIntervalExceptNull,error,core,False,,"Interval[null, null] except Interval[null, null]",null,,"compile: CqlException`1: Exception occurred during expression building.
+	Expression Path #BeHQGWeT:
+	* LibrarySet
+	* Library named 'T1206-1.0.0'"
+cql-execution,CqlIntervalOperatorsTest/Except/IntegerIntervalExcept1to3,lenient,core,True,,"Interval[1, 10] except Interval[4, 10]","Interval [ 1, 3 ]","Interval[1, 4)",interval-open-closed-form
+cql-execution,CqlIntervalOperatorsTest/Except/DecimalIntervalExcept1to3,fail,core,True,disputed-expected,"Interval[1.0, 10.0] except Interval[4.0, 10.0]","Interval [ 1.0, 3.99999999 ]","Interval[1.0, 4.0)",
+cql-execution,CqlIntervalOperatorsTest/Except/QuantityIntervalExcept1to4,fail,core,True,disputed-expected,"Interval[1.0 'g', 10.0 'g'] except Interval[5.0 'g', 10.0 'g']","Interval [ 1.0 'g', 4.99999999 'g' ]","Interval[1.0 'g', 5.0 'g')",
+cql-execution,CqlIntervalOperatorsTest/Except/Except12,lenient,core,True,,"Interval[1, 4] except Interval[3, 6]","Interval [ 1, 2 ]","Interval[1, 3)",interval-open-closed-form
+cql-execution,CqlIntervalOperatorsTest/Except/ExceptDateTimeInterval,fail,core,True,,"Interval[DateTime(2012, 1, 5), DateTime(2012, 1, 15)] except Interval[DateTime(2012, 1, 7), DateTime(2012, 1, 15)]","Interval [ @2012-01-05T, @2012-01-06T ]","Interval[@2012-01-05T+00:00, @2012-01-07T+00:00)",
+cql-execution,CqlIntervalOperatorsTest/Except/ExceptDateTime2,fail,core,True,,"Interval[DateTime(2012, 1, 7), DateTime(2012, 1, 16)] except Interval[DateTime(2012, 1, 5), DateTime(2012, 1, 12)]","Interval [ @2012-01-13T, @2012-01-16T ]","Interval(@2012-01-12T+00:00, @2012-01-16T+00:00]",
+cql-execution,CqlIntervalOperatorsTest/Except/ExceptTimeInterval,fail,core,True,runner-limitation,"Interval[@T05:59:59.999, @T10:59:59.999] except Interval[@T08:59:59.999, @T10:59:59.999]","Interval [ @T05:59:59.999, @T08:59:59.998 ]","Interval[@T05:59:59.999, @T08:59:59.999)",
+cql-execution,CqlIntervalOperatorsTest/Except/ExceptTime2,fail,core,True,runner-limitation,"Interval[@T08:59:59.999, @T11:59:59.999] except Interval[@T05:59:59.999, @T10:59:59.999]","Interval [ @T11:00:00.000, @T11:59:59.999 ]","Interval(@T10:59:59.999, @T11:59:59.999]",
+cqf-java-exec,CqlIntervalOperatorsTest/In/TestIntegerInMaxIntervalTrue,fail,core,False,,"5 in Interval[null, null]",true,false,
+cqf-java-harness,CqlIntervalOperatorsTest/In/TestIntegerInMaxIntervalTrue,fail,core,False,,"5 in Interval[null, null]",true,false,
+firely-elm,CqlIntervalOperatorsTest/In/TestIntegerInMaxIntervalTrue,error,core,False,,"5 in Interval[null, null]",true,,"compile: InvalidOperationException: The following compilation errors were detected when compiling T1218-1.0.0:
+T1218-1.0.0.cs(29,50): error CS0121: The call is ambiguous between the following methods or properties: 'Hl7.Cql.Operators.ICqlOperators.Interval(Hl7.Cql.Primitives.CqlDate?, Hl7.Cql.Primitives.CqlDate?, bool?, bool?)' and 'Hl7.Cql.Operators.ICqlOperators.Interval(Hl7.Cql.Primitives.CqlDateTime?, Hl7.Cql.Primitives.CqlDateTime?, bool?, bool?)'
+"
+octofhir-cql,CqlIntervalOperatorsTest/In/TestIntegerInMaxIntervalTrue,fail,core,False,,"5 in Interval[null, null]",true,false,
+cqf-java-exec,CqlIntervalOperatorsTest/In/TestIntegerInUnknownIntervalNull,fail,core,False,,"5 in Interval(null, null)",null,false,
+cqf-java-harness,CqlIntervalOperatorsTest/In/TestIntegerInUnknownIntervalNull,fail,core,False,,"5 in Interval(null, null)",null,false,
+firely-elm,CqlIntervalOperatorsTest/In/TestIntegerInUnknownIntervalNull,error,core,False,,"5 in Interval(null, null)",null,,"compile: InvalidOperationException: The following compilation errors were detected when compiling T1219-1.0.0:
+T1219-1.0.0.cs(29,50): error CS0121: The call is ambiguous between the following methods or properties: 'Hl7.Cql.Operators.ICqlOperators.Interval(Hl7.Cql.Primitives.CqlDate?, Hl7.Cql.Primitives.CqlDate?, bool?, bool?)' and 'Hl7.Cql.Operators.ICqlOperators.Interval(Hl7.Cql.Primitives.CqlDateTime?, Hl7.Cql.Primitives.CqlDateTime?, bool?, bool?)'
+"
+octofhir-cql,CqlIntervalOperatorsTest/In/TestIntegerInUnknownIntervalNull,fail,core,False,,"5 in Interval(null, null)",null,false,
+cql-execution,CqlIntervalOperatorsTest/Intersect/TestIntersectNull,fail,core,True,engine-skip,"Interval[1, 10] intersect Interval[5, null)","Interval[5, null)","Interval[5, Interval[5, 10]]",
+cqf-java-exec,CqlIntervalOperatorsTest/MeetsAfter/TestMeetsAfterNull,fail,core,False,,"Interval(null, 5] meets after Interval[11, null)",null,false,
+cqf-java-harness,CqlIntervalOperatorsTest/MeetsAfter/TestMeetsAfterNull,fail,core,False,,"Interval(null, 5] meets after Interval[11, null)",null,false,
+cql-execution,CqlIntervalOperatorsTest/MeetsAfter/TestMeetsAfterNull,fail,core,False,,"Interval(null, 5] meets after Interval[11, null)",null,false,
+firely-cql,CqlIntervalOperatorsTest/MeetsAfter/TestMeetsAfterNull,fail,core,False,,"Interval(null, 5] meets after Interval[11, null)",null,false,
+firely-elm,CqlIntervalOperatorsTest/MeetsAfter/TestMeetsAfterNull,fail,core,False,,"Interval(null, 5] meets after Interval[11, null)",null,false,
+octofhir-cql,CqlIntervalOperatorsTest/MeetsAfter/TestMeetsAfterNull,fail,core,False,,"Interval(null, 5] meets after Interval[11, null)",null,false,
+cqf-java-exec,CqlIntervalOperatorsTest/Overlaps/TestMaxIntervalOverlapsTrue,fail,core,False,,"Interval[null, null] overlaps Interval[1, 10]",true,null,
+cqf-java-harness,CqlIntervalOperatorsTest/Overlaps/TestMaxIntervalOverlapsTrue,fail,core,False,,"Interval[null, null] overlaps Interval[1, 10]",true,null,
+firely-elm,CqlIntervalOperatorsTest/Overlaps/TestMaxIntervalOverlapsTrue,error,core,False,,"Interval[null, null] overlaps Interval[1, 10]",true,,"compile: CqlException`1: Exception occurred during expression building.
+	Expression Path #FXVGjdFZ:
+	* LibrarySet
+	* Library named 'T1344-1.0.0'"
+octofhir-cql,CqlIntervalOperatorsTest/Overlaps/TestMaxIntervalOverlapsTrue,fail,core,False,,"Interval[null, null] overlaps Interval[1, 10]",true,null,
+firely-elm,CqlIntervalOperatorsTest/Overlaps/TestUnknownIntervalOverlapsNull,error,core,False,,"Interval(null, null) overlaps Interval[1, 10]",null,,"compile: CqlException`1: Exception occurred during expression building.
+	Expression Path #BhNhPHGY:
+	* LibrarySet
+	* Library named 'T1345-1.0.0'"
+cqf-java-exec,CqlIntervalOperatorsTest/OverlapsBefore/TestMaxIntervalOverlapsBeforeTrue,fail,core,False,,"Interval[null, null] overlaps before Interval[1, 10]",true,null,
+cqf-java-harness,CqlIntervalOperatorsTest/OverlapsBefore/TestMaxIntervalOverlapsBeforeTrue,fail,core,False,,"Interval[null, null] overlaps before Interval[1, 10]",true,null,
+firely-elm,CqlIntervalOperatorsTest/OverlapsBefore/TestMaxIntervalOverlapsBeforeTrue,error,core,False,,"Interval[null, null] overlaps before Interval[1, 10]",true,,"compile: CqlException`1: Exception occurred during expression building.
+	Expression Path #CRIJTWgD:
+	* LibrarySet
+	* Library named 'T1371-1.0.0'"
+octofhir-cql,CqlIntervalOperatorsTest/OverlapsBefore/TestMaxIntervalOverlapsBeforeTrue,fail,core,False,,"Interval[null, null] overlaps before Interval[1, 10]",true,null,
+firely-elm,CqlIntervalOperatorsTest/OverlapsBefore/TestUnknownIntervalOverlapsBeforeNull,error,core,False,,"Interval(null, null) overlaps before Interval[1, 10]",null,,"compile: CqlException`1: Exception occurred during expression building.
+	Expression Path #BhJbdNUL:
+	* LibrarySet
+	* Library named 'T1372-1.0.0'"
+cqf-java-exec,CqlIntervalOperatorsTest/OverlapsAfter/TestMaxIntervalOverlapsAfterTrue,fail,core,False,,"Interval[null, null] overlaps after Interval[1, 10]",true,null,
+cqf-java-harness,CqlIntervalOperatorsTest/OverlapsAfter/TestMaxIntervalOverlapsAfterTrue,fail,core,False,,"Interval[null, null] overlaps after Interval[1, 10]",true,null,
+firely-elm,CqlIntervalOperatorsTest/OverlapsAfter/TestMaxIntervalOverlapsAfterTrue,error,core,False,,"Interval[null, null] overlaps after Interval[1, 10]",true,,"compile: CqlException`1: Exception occurred during expression building.
+	Expression Path #CcJXTGdO:
+	* LibrarySet
+	* Library named 'T1390-1.0.0'"
+octofhir-cql,CqlIntervalOperatorsTest/OverlapsAfter/TestMaxIntervalOverlapsAfterTrue,fail,core,False,,"Interval[null, null] overlaps after Interval[1, 10]",true,null,
+firely-elm,CqlIntervalOperatorsTest/OverlapsAfter/TestUnknownIntervalOverlapsAfterNull,error,core,False,,"Interval(null, null) overlaps after Interval[1, 10]",null,,"compile: CqlException`1: Exception occurred during expression building.
+	Expression Path #GTHfeAYa:
+	* LibrarySet
+	* Library named 'T1391-1.0.0'"
+cqf-java-exec,CqlIntervalOperatorsTest/PointFrom/TestPointFromMaxIntervalError,fail,core,False,,"point from Interval[null, null]",error (invalid=true),null,"expected an error (invalid=true), got a value"
+cqf-java-harness,CqlIntervalOperatorsTest/PointFrom/TestPointFromMaxIntervalError,fail,core,False,,"point from Interval[null, null]",error (invalid=true),null,"expected an error (invalid=true), got a value"
+cql-execution,CqlIntervalOperatorsTest/PointFrom/TestPointFromMaxIntervalError,fail,core,False,,"point from Interval[null, null]",error (invalid=true),null,"expected an error (invalid=true), got a value"
+octofhir-cql,CqlIntervalOperatorsTest/PointFrom/TestPointFromMaxIntervalError,fail,core,False,,"point from Interval[null, null]",error (invalid=true),null,"expected an error (invalid=true), got a value"
+cql-execution,CqlIntervalOperatorsTest/PointFrom/TestPointFromInteger,fail,core,True,,"point from Interval[1, 1]",1,null,
+cql-execution,CqlIntervalOperatorsTest/PointFrom/TestPointFromDecimal,fail,core,True,,"point from Interval[1.0, 1.0]",1.0,null,
+cql-execution,CqlIntervalOperatorsTest/PointFrom/TestPointFromQuantity,fail,core,True,,"point from Interval[1.0 'cm', 1.0 'cm']",1.0'cm',null,
+cql-execution,CqlIntervalOperatorsTest/ProperContains/TimeProperContainsTrue,fail,core,True,,"Interval[@T12:00:00.000, @T21:59:59.999] properly includes @T12:00:00.001",true,null,
+cqf-java-exec,CqlIntervalOperatorsTest/ProperContains/TimeProperContainsStart,fail,core,False,,"Interval[@T12:00:00.000, @T21:59:59.999] properly includes @T12:00:00.000",true,false,
+cqf-java-harness,CqlIntervalOperatorsTest/ProperContains/TimeProperContainsStart,fail,core,False,,"Interval[@T12:00:00.000, @T21:59:59.999] properly includes @T12:00:00.000",true,false,
+cql-execution,CqlIntervalOperatorsTest/ProperContains/TimeProperContainsStart,fail,core,False,,"Interval[@T12:00:00.000, @T21:59:59.999] properly includes @T12:00:00.000",true,null,
+octofhir-cql,CqlIntervalOperatorsTest/ProperContains/TimeProperContainsStart,fail,core,False,,"Interval[@T12:00:00.000, @T21:59:59.999] properly includes @T12:00:00.000",true,false,
+cql-execution,CqlIntervalOperatorsTest/ProperContains/TimeProperContainsPrecisionTrue,fail,core,True,,"Interval[@T12:00:00.000, @T21:59:59.999] properly includes second of @T12:00:01",true,null,
+cql-execution,CqlIntervalOperatorsTest/ProperContains/TimeProperContainsPrecisionFalse,fail,core,True,disputed-expected,"Interval[@T12:00:00.001, @T21:59:59.999] properly includes second of @T12:00:00",false,null,
+firely-cql,CqlIntervalOperatorsTest/ProperContains/TimeProperContainsPrecisionFalse,fail,core,True,disputed-expected,"Interval[@T12:00:00.001, @T21:59:59.999] properly includes second of @T12:00:00",false,true,
+firely-elm,CqlIntervalOperatorsTest/ProperContains/TimeProperContainsPrecisionFalse,fail,core,True,disputed-expected,"Interval[@T12:00:00.001, @T21:59:59.999] properly includes second of @T12:00:00",false,true,
+cql-execution,CqlIntervalOperatorsTest/ProperIn/TimeProperInTrue,fail,core,True,,"@T12:00:00.001 properly included in Interval[@T12:00:00.000, @T21:59:59.999]",true,null,
+cqf-java-exec,CqlIntervalOperatorsTest/ProperIn/TimeProperInStart,fail,core,False,,"@T12:00:00.000 properly included in Interval[@T12:00:00.000, @T21:59:59.999]",true,false,
+cqf-java-harness,CqlIntervalOperatorsTest/ProperIn/TimeProperInStart,fail,core,False,,"@T12:00:00.000 properly included in Interval[@T12:00:00.000, @T21:59:59.999]",true,false,
+cql-execution,CqlIntervalOperatorsTest/ProperIn/TimeProperInStart,fail,core,False,,"@T12:00:00.000 properly included in Interval[@T12:00:00.000, @T21:59:59.999]",true,null,
+octofhir-cql,CqlIntervalOperatorsTest/ProperIn/TimeProperInStart,fail,core,False,,"@T12:00:00.000 properly included in Interval[@T12:00:00.000, @T21:59:59.999]",true,false,
+cql-execution,CqlIntervalOperatorsTest/ProperIn/TimeProperInPrecisionTrue,fail,core,True,,"@T12:00:01 properly included in second of Interval[@T12:00:00.000, @T21:59:59.999]",true,null,
+cql-execution,CqlIntervalOperatorsTest/ProperIn/TimeProperInPrecisionFalse,fail,core,True,disputed-expected,"@T12:00:00 properly included in second of Interval[@T12:00:00.001, @T21:59:59.999]",false,null,
+firely-cql,CqlIntervalOperatorsTest/ProperIn/TimeProperInPrecisionFalse,fail,core,True,disputed-expected,"@T12:00:00 properly included in second of Interval[@T12:00:00.001, @T21:59:59.999]",false,true,
+firely-elm,CqlIntervalOperatorsTest/ProperIn/TimeProperInPrecisionFalse,fail,core,True,disputed-expected,"@T12:00:00 properly included in second of Interval[@T12:00:00.001, @T21:59:59.999]",false,true,
+cqf-java-exec,CqlIntervalOperatorsTest/ProperlyIncludes/NullBoundariesProperlyIncludesIntegerInterval,fail,core,True,,"Interval[null as Integer, null as Integer] properly includes Interval[1, 10]",true,null,
+cqf-java-harness,CqlIntervalOperatorsTest/ProperlyIncludes/NullBoundariesProperlyIncludesIntegerInterval,fail,core,True,,"Interval[null as Integer, null as Integer] properly includes Interval[1, 10]",true,null,
+cqf-java-exec,CqlIntervalOperatorsTest/ProperlyIncludedIn/IntegerIntervalProperlyIncludedInMaxIntervalTrue,fail,core,False,,"Interval[1, 10] properly included in Interval[null, null]",true,null,
+cqf-java-harness,CqlIntervalOperatorsTest/ProperlyIncludedIn/IntegerIntervalProperlyIncludedInMaxIntervalTrue,fail,core,False,,"Interval[1, 10] properly included in Interval[null, null]",true,null,
+firely-elm,CqlIntervalOperatorsTest/ProperlyIncludedIn/IntegerIntervalProperlyIncludedInMaxIntervalTrue,error,core,False,,"Interval[1, 10] properly included in Interval[null, null]",true,,"compile: InvalidOperationException: The following compilation errors were detected when compiling T1438-1.0.0:
+T1438-1.0.0.cs(29,50): error CS0121: The call is ambiguous between the following methods or properties: 'Hl7.Cql.Operators.ICqlOperators.Interval(Hl7.Cql.Primitives.CqlDate?, Hl7.Cql.Primitives.CqlDate?, bool?, bool?)' and 'Hl7.Cql.Operators.ICqlOperators.Interval(Hl7.Cql.Primitives.CqlDateTime?, Hl7.Cql.Primitives.CqlDateTime?, bool?, bool?)'
+"
+cqf-java-exec,CqlIntervalOperatorsTest/Starts/TestMaxIntervalStartsFalse,fail,core,False,,"Interval[null, null] starts Interval[1, 10]",false,null,
+cqf-java-harness,CqlIntervalOperatorsTest/Starts/TestMaxIntervalStartsFalse,fail,core,False,,"Interval[null, null] starts Interval[1, 10]",false,null,
+cql-execution,CqlIntervalOperatorsTest/Starts/TestMaxIntervalStartsFalse,fail,core,False,,"Interval[null, null] starts Interval[1, 10]",false,null,
+firely-elm,CqlIntervalOperatorsTest/Starts/TestMaxIntervalStartsFalse,fail,core,False,,"Interval[null, null] starts Interval[1, 10]",false,null,
+octofhir-cql,CqlIntervalOperatorsTest/Starts/TestMaxIntervalStartsFalse,fail,core,False,,"Interval[null, null] starts Interval[1, 10]",false,null,
+cqf-java-exec,CqlIntervalOperatorsTest/Union/TestUnionMaxInterval,fail,core,False,,"Interval[null, null] union Interval[1, 10]","Interval[null, null]",null,
+cqf-java-harness,CqlIntervalOperatorsTest/Union/TestUnionMaxInterval,fail,core,False,,"Interval[null, null] union Interval[1, 10]","Interval[null, null]",null,
+firely-elm,CqlIntervalOperatorsTest/Union/TestUnionMaxInterval,fail,core,False,,"Interval[null, null] union Interval[1, 10]","Interval[null, null]",null,
+octofhir-cql,CqlIntervalOperatorsTest/Union/TestUnionMaxInterval,fail,core,False,,"Interval[null, null] union Interval[1, 10]","Interval[null, null]",null,
+cql-execution,CqlIntervalOperatorsTest/Interval/InvalidIntegerInterval,fail,core,True,,"Interval[5, 3]",error (invalid=true),"Interval[5, 3]","expected an error (invalid=true), got a value"
+firely-cql,CqlIntervalOperatorsTest/Interval/InvalidIntegerInterval,fail,core,True,,"Interval[5, 3]",error (invalid=true),"Interval[5, 3]","expected an error (invalid=true), got a value"
+firely-elm,CqlIntervalOperatorsTest/Interval/InvalidIntegerInterval,fail,core,True,,"Interval[5, 3]",error (invalid=true),"Interval[5, 3]","expected an error (invalid=true), got a value"
+cql-execution,CqlIntervalOperatorsTest/Interval/InvalidIntegerIntervalA,fail,core,True,,"Interval[5, 5)",error (invalid=true),"Interval[5, 5)","expected an error (invalid=true), got a value"
+firely-cql,CqlIntervalOperatorsTest/Interval/InvalidIntegerIntervalA,fail,core,True,,"Interval[5, 5)",error (invalid=true),"Interval[5, 4]","expected an error (invalid=true), got a value"
+firely-elm,CqlIntervalOperatorsTest/Interval/InvalidIntegerIntervalA,fail,core,True,,"Interval[5, 5)",error (invalid=true),"Interval[5, 4]","expected an error (invalid=true), got a value"
+cql-execution,CqlListOperatorsTest/Sort/simpleSortAsc,fail,core,True,disputed-expected,"({4, 5, 1, 6, 2, 1}) sL sort asc","{1, 1, 2, 4, 5, 6}","{1, 2, 4, 5, 6}",
+cql-execution,CqlListOperatorsTest/Sort/simpleSortDesc,fail,core,True,disputed-expected,"({4, 5, 1, 6, 2, 1}) sL sort desc","{6, 5, 4, 2, 1, 1}","{6, 5, 4, 2, 1}",
+firely-cql,CqlListOperatorsTest/Sort/SortDatesAsc,fail,core,True,runner-limitation,"({ DateTime(2012, 10, 5, 10), DateTime(2012, 1, 1), DateTime(2012, 1, 1, 12), DateTime(2012, 10, 5) }) S sort asc","{ @2012-01-01T, @2012-01-01T12, @2012-10-05T, @2012-10-05T10 }","{@2012-01-01T12, @2012-01-01T, @2012-10-05T, @2012-10-05T10}",
+firely-elm,CqlListOperatorsTest/Sort/SortDatesAsc,fail,core,True,runner-limitation,"({ DateTime(2012, 10, 5, 10), DateTime(2012, 1, 1), DateTime(2012, 1, 1, 12), DateTime(2012, 10, 5) }) S sort asc","{ @2012-01-01T, @2012-01-01T12, @2012-10-05T, @2012-10-05T10 }","{@2012-01-01T12, @2012-01-01T, @2012-10-05T, @2012-10-05T10}",
+firely-cql,CqlListOperatorsTest/Sort/SortDatesDesc,fail,core,True,runner-limitation,"({ DateTime(2012, 10, 5, 10), DateTime(2012, 1, 1), DateTime(2012, 1, 1, 12), DateTime(2012, 10, 5) }) S sort desc","{ @2012-10-05T10, @2012-10-05T, @2012-01-01T12, @2012-01-01T }","{@2012-10-05T10, @2012-10-05T, @2012-01-01T, @2012-01-01T12}",
+firely-elm,CqlListOperatorsTest/Sort/SortDatesDesc,fail,core,True,runner-limitation,"({ DateTime(2012, 10, 5, 10), DateTime(2012, 1, 1), DateTime(2012, 1, 1, 12), DateTime(2012, 10, 5) }) S sort desc","{ @2012-10-05T10, @2012-10-05T, @2012-01-01T12, @2012-01-01T }","{@2012-10-05T10, @2012-10-05T, @2012-01-01T, @2012-01-01T12}",
+firely-cql,CqlListOperatorsTest/Contains/ContainsIsAlsoFalse,error,core,False,,null contains 4,false,,"translate: Could not resolve call to operator Contains with signature (Any, Integer)."
+firely-elm,CqlListOperatorsTest/Contains/ContainsIsAlsoFalse,error,core,False,,null contains 4,false,,"compile: CqlException`1: Exception occurred during expression building.
+	Expression Path #FJDhNSIO:
+	* LibrarySet
+	* Library named 'T1532-1.0.0'"
+cqf-java-exec,CqlListOperatorsTest/EquivalentContains/EquivalentContainsIsTrue,error,v2,False,,"{ 'A', 'B', 'C' } ~contains 'a'",true,,translate: Syntax error at 'a'; Could not resolve identifier contains in the current library.
+cqf-java-harness,CqlListOperatorsTest/EquivalentContains/EquivalentContainsIsTrue,error,v2,False,,"{ 'A', 'B', 'C' } ~contains 'a'",true,,translate: Syntax error at 'a'; Could not resolve identifier contains in the current library.
+cql-execution,CqlListOperatorsTest/EquivalentContains/EquivalentContainsIsTrue,error,v2,False,,"{ 'A', 'B', 'C' } ~contains 'a'",true,,translate: translator: Syntax error at 'a'; Could not resolve identifier contains in the current library.
+firely-cql,CqlListOperatorsTest/EquivalentContains/EquivalentContainsIsTrue,error,v2,False,,"{ 'A', 'B', 'C' } ~contains 'a'",true,,"translate: InvalidOperationException: Syntax error on line 6 position 28: extraneous input ''a'' expecting {<EOF>, 'define', 'context'}"
+firely-elm,CqlListOperatorsTest/EquivalentContains/EquivalentContainsIsTrue,error,v2,False,,"{ 'A', 'B', 'C' } ~contains 'a'",true,,translate: translator: Syntax error at 'a'; Could not resolve identifier contains in the current library.
+octofhir-cql,CqlListOperatorsTest/EquivalentContains/EquivalentContainsIsTrue,error,v2,False,,"{ 'A', 'B', 'C' } ~contains 'a'",true,,"translate: CQL0001: expected the end of the definition, found `'a'` (line 6, column 29)"
+cqf-java-exec,CqlListOperatorsTest/EquivalentContains/EquivalentContainsIsFalse,error,v2,False,,"{ 'B', 'C' } ~contains 'a'",false,,translate: Syntax error at 'a'; Could not resolve identifier contains in the current library.
+cqf-java-harness,CqlListOperatorsTest/EquivalentContains/EquivalentContainsIsFalse,error,v2,False,,"{ 'B', 'C' } ~contains 'a'",false,,translate: Syntax error at 'a'; Could not resolve identifier contains in the current library.
+cql-execution,CqlListOperatorsTest/EquivalentContains/EquivalentContainsIsFalse,error,v2,False,,"{ 'B', 'C' } ~contains 'a'",false,,translate: translator: Syntax error at 'a'; Could not resolve identifier contains in the current library.
+firely-cql,CqlListOperatorsTest/EquivalentContains/EquivalentContainsIsFalse,error,v2,False,,"{ 'B', 'C' } ~contains 'a'",false,,"translate: InvalidOperationException: Syntax error on line 6 position 23: extraneous input ''a'' expecting {<EOF>, 'define', 'context'}"
+firely-elm,CqlListOperatorsTest/EquivalentContains/EquivalentContainsIsFalse,error,v2,False,,"{ 'B', 'C' } ~contains 'a'",false,,translate: translator: Syntax error at 'a'; Could not resolve identifier contains in the current library.
+octofhir-cql,CqlListOperatorsTest/EquivalentContains/EquivalentContainsIsFalse,error,v2,False,,"{ 'B', 'C' } ~contains 'a'",false,,"translate: CQL0001: expected the end of the definition, found `'a'` (line 6, column 24)"
+cqf-java-exec,CqlListOperatorsTest/EquivalentContains/EquivalentContainsNullLeftIsFalse,error,v2,False,,(null as List<String>) ~contains 'a',false,,translate: Syntax error at 'a'; Could not resolve identifier contains in the current library.
+cqf-java-harness,CqlListOperatorsTest/EquivalentContains/EquivalentContainsNullLeftIsFalse,error,v2,False,,(null as List<String>) ~contains 'a',false,,translate: Syntax error at 'a'; Could not resolve identifier contains in the current library.
+cql-execution,CqlListOperatorsTest/EquivalentContains/EquivalentContainsNullLeftIsFalse,error,v2,False,,(null as List<String>) ~contains 'a',false,,translate: translator: Syntax error at 'a'; Could not resolve identifier contains in the current library.
+firely-cql,CqlListOperatorsTest/EquivalentContains/EquivalentContainsNullLeftIsFalse,error,v2,False,,(null as List<String>) ~contains 'a',false,,"translate: InvalidOperationException: Syntax error on line 6 position 33: extraneous input ''a'' expecting {<EOF>, 'define', 'context'}"
+firely-elm,CqlListOperatorsTest/EquivalentContains/EquivalentContainsNullLeftIsFalse,error,v2,False,,(null as List<String>) ~contains 'a',false,,translate: translator: Syntax error at 'a'; Could not resolve identifier contains in the current library.
+octofhir-cql,CqlListOperatorsTest/EquivalentContains/EquivalentContainsNullLeftIsFalse,error,v2,False,,(null as List<String>) ~contains 'a',false,,"translate: CQL0001: expected the end of the definition, found `'a'` (line 6, column 34)"
+cqf-java-exec,CqlListOperatorsTest/EquivalentContains/EquivalentContainsNullIsFalse,error,v2,False,,"{ 'A', 'B', 'C' } ~contains (null as String)",false,,translate: Could not resolve call to system operator Contains.  Expected 2 arguments.
+cqf-java-harness,CqlListOperatorsTest/EquivalentContains/EquivalentContainsNullIsFalse,error,v2,False,,"{ 'A', 'B', 'C' } ~contains (null as String)",false,,translate: Could not resolve call to system operator Contains.  Expected 2 arguments.
+cql-execution,CqlListOperatorsTest/EquivalentContains/EquivalentContainsNullIsFalse,error,v2,False,,"{ 'A', 'B', 'C' } ~contains (null as String)",false,,translate: translator: Could not resolve call to system operator Contains.  Expected 2 arguments.
+firely-cql,CqlListOperatorsTest/EquivalentContains/EquivalentContainsNullIsFalse,error,v2,False,,"{ 'A', 'B', 'C' } ~contains (null as String)",false,,translate: Could not resolve call to operator contains with signature (String).
+firely-elm,CqlListOperatorsTest/EquivalentContains/EquivalentContainsNullIsFalse,error,v2,False,,"{ 'A', 'B', 'C' } ~contains (null as String)",false,,translate: translator: Could not resolve call to system operator Contains.  Expected 2 arguments.
+octofhir-cql,CqlListOperatorsTest/EquivalentContains/EquivalentContainsNullIsFalse,error,v2,False,,"{ 'A', 'B', 'C' } ~contains (null as String)",false,,"eval: UndefinedFunction { name: ""contains"" }"
+cqf-java-exec,CqlListOperatorsTest/EquivalentContains/EquivalentContainsNullIsTrue,error,v2,False,,"{ 'A', 'B', 'C', null } ~contains (null as String)",true,,translate: Could not resolve call to system operator Contains.  Expected 2 arguments.
+cqf-java-harness,CqlListOperatorsTest/EquivalentContains/EquivalentContainsNullIsTrue,error,v2,False,,"{ 'A', 'B', 'C', null } ~contains (null as String)",true,,translate: Could not resolve call to system operator Contains.  Expected 2 arguments.
+cql-execution,CqlListOperatorsTest/EquivalentContains/EquivalentContainsNullIsTrue,error,v2,False,,"{ 'A', 'B', 'C', null } ~contains (null as String)",true,,translate: translator: Could not resolve call to system operator Contains.  Expected 2 arguments.
+firely-cql,CqlListOperatorsTest/EquivalentContains/EquivalentContainsNullIsTrue,error,v2,False,,"{ 'A', 'B', 'C', null } ~contains (null as String)",true,,translate: Could not resolve call to operator contains with signature (String).
+firely-elm,CqlListOperatorsTest/EquivalentContains/EquivalentContainsNullIsTrue,error,v2,False,,"{ 'A', 'B', 'C', null } ~contains (null as String)",true,,translate: translator: Could not resolve call to system operator Contains.  Expected 2 arguments.
+octofhir-cql,CqlListOperatorsTest/EquivalentContains/EquivalentContainsNullIsTrue,error,v2,False,,"{ 'A', 'B', 'C', null } ~contains (null as String)",true,,"eval: UndefinedFunction { name: ""contains"" }"
+octofhir-cql,CqlListOperatorsTest/Distinct/DistinctNull,fail,core,False,,distinct (null as List<Integer>),null,{},
+cql-execution,CqlListOperatorsTest/Equal/EqualNullNull,fail,core,True,,{null} = {null},true,null,
+cqf-java-exec,CqlListOperatorsTest/Equal/EqualEmptyListAndEmptyList,fail,core,True,,{} = {},true,null,
+cqf-java-harness,CqlListOperatorsTest/Equal/EqualEmptyListAndEmptyList,fail,core,True,,{} = {},true,null,
+octofhir-cql,CqlListOperatorsTest/Except/ExceptNullLeft,fail,core,False,,"(null as List<Integer>) except { 1, 3, 5 }",null,{},
+firely-elm,CqlListOperatorsTest/Except/ExceptIsNull,error,core,False,,"null except { 1, 3, 5 }",null,,"compile: CqlException`1: Exception occurred during expression building.
+	Expression Path #FIDPiLEc:
+	* LibrarySet
+	* Library named 'T1578-1.0.0'"
+octofhir-cql,CqlListOperatorsTest/Flatten/FlattenNull,fail,core,False,,Flatten(null as List<List<Integer>>),null,{},
+cql-execution,CqlListOperatorsTest/Flatten/FlattenNullListLast,fail,core,False,,"Flatten({ {1, 2}, null as List<Integer> })","{1, 2}","{{1, 2}, null}",
+cql-execution,CqlListOperatorsTest/Flatten/FlattenNullListFirst,fail,core,False,,"Flatten({ null as List<Integer>, {1, 2} })","{1, 2}","{null, {1, 2}}",
+cql-execution,CqlListOperatorsTest/Flatten/FlattenNullListBetween,fail,core,False,,"Flatten({ {1}, null as List<Integer>, {2} })","{1, 2}","{{1}, null, {2}}",
+cql-execution,CqlListOperatorsTest/Flatten/FlattenOnlyNullLists,fail,core,False,,"Flatten({ null as List<Integer>, null as List<Integer> })",{},"{null, null}",
+firely-cql,CqlListOperatorsTest/In/InIsAlsoFalse,error,core,False,,5 in null,false,,"translate: Could not resolve call to operator In with signature (Integer, Any)."
+cqf-java-exec,CqlListOperatorsTest/EquivalentIn/EquivalentInIsTrue,error,v2,False,,"'a' ~in { 'A', 'B', 'C' }",true,,"translate: Syntax error at in; Could not resolve call to operator Equivalent with signature (System.String, list<System.String>)."
+cqf-java-harness,CqlListOperatorsTest/EquivalentIn/EquivalentInIsTrue,error,v2,False,,"'a' ~in { 'A', 'B', 'C' }",true,,translate: Syntax error at in
+cql-execution,CqlListOperatorsTest/EquivalentIn/EquivalentInIsTrue,error,v2,False,,"'a' ~in { 'A', 'B', 'C' }",true,,"translate: translator: Syntax error at in; Could not resolve call to operator Equivalent with signature (System.String, list<System.String>)."
+firely-cql,CqlListOperatorsTest/EquivalentIn/EquivalentInIsTrue,error,v2,False,,"'a' ~in { 'A', 'B', 'C' }",true,,"translate: InvalidOperationException: Syntax error on line 6 position 5: extraneous input 'in' expecting {'library', 'version', 'using', 'called', 'include', 'public', 'private', 'parameter', 'default', 'codesystem', 'valueset', 'codesystems', '{', 'code', 'from', 'concept', 'List', 'Interval', 'Tuple', 'define', 'context', 'fluent', 'function', '(', '[', 'where', 'distinct', 'starting', 'by', 'asc', 'ascending', 'desc', 'descending', 'not', 'null', 'true', 'false', 'cast', 'exists', 'duration', 'differenc"
+firely-elm,CqlListOperatorsTest/EquivalentIn/EquivalentInIsTrue,error,v2,False,,"'a' ~in { 'A', 'B', 'C' }",true,,"translate: translator: Syntax error at in; Could not resolve call to operator Equivalent with signature (System.String, list<System.String>)."
+octofhir-cql,CqlListOperatorsTest/EquivalentIn/EquivalentInIsTrue,error,v2,False,,"'a' ~in { 'A', 'B', 'C' }",true,,"translate: CQL0012: an expression, found `'a'` (line 6, column 1)"
+cqf-java-exec,CqlListOperatorsTest/EquivalentIn/EquivalentInIsFalse,error,v2,False,,"'a' ~in { 'B', 'C' }",false,,"translate: Syntax error at in; Could not resolve call to operator Equivalent with signature (System.String, list<System.String>)."
+cqf-java-harness,CqlListOperatorsTest/EquivalentIn/EquivalentInIsFalse,error,v2,False,,"'a' ~in { 'B', 'C' }",false,,translate: Syntax error at in
+cql-execution,CqlListOperatorsTest/EquivalentIn/EquivalentInIsFalse,error,v2,False,,"'a' ~in { 'B', 'C' }",false,,"translate: translator: Syntax error at in; Could not resolve call to operator Equivalent with signature (System.String, list<System.String>)."
+firely-cql,CqlListOperatorsTest/EquivalentIn/EquivalentInIsFalse,error,v2,False,,"'a' ~in { 'B', 'C' }",false,,"translate: InvalidOperationException: Syntax error on line 6 position 5: extraneous input 'in' expecting {'library', 'version', 'using', 'called', 'include', 'public', 'private', 'parameter', 'default', 'codesystem', 'valueset', 'codesystems', '{', 'code', 'from', 'concept', 'List', 'Interval', 'Tuple', 'define', 'context', 'fluent', 'function', '(', '[', 'where', 'distinct', 'starting', 'by', 'asc', 'ascending', 'desc', 'descending', 'not', 'null', 'true', 'false', 'cast', 'exists', 'duration', 'differenc"
+firely-elm,CqlListOperatorsTest/EquivalentIn/EquivalentInIsFalse,error,v2,False,,"'a' ~in { 'B', 'C' }",false,,"translate: translator: Syntax error at in; Could not resolve call to operator Equivalent with signature (System.String, list<System.String>)."
+octofhir-cql,CqlListOperatorsTest/EquivalentIn/EquivalentInIsFalse,error,v2,False,,"'a' ~in { 'B', 'C' }",false,,"translate: CQL0012: an expression, found `'a'` (line 6, column 1)"
+cqf-java-exec,CqlListOperatorsTest/EquivalentIn/EquivalentInNullRightIsFalse,error,v2,False,,'a' ~in (null as List<String>),false,,"translate: Syntax error at in; Could not resolve call to operator Equivalent with signature (System.String, list<System.String>)."
+cqf-java-harness,CqlListOperatorsTest/EquivalentIn/EquivalentInNullRightIsFalse,error,v2,False,,'a' ~in (null as List<String>),false,,translate: Syntax error at in
+cql-execution,CqlListOperatorsTest/EquivalentIn/EquivalentInNullRightIsFalse,error,v2,False,,'a' ~in (null as List<String>),false,,"translate: translator: Syntax error at in; Could not resolve call to operator Equivalent with signature (System.String, list<System.String>)."
+firely-cql,CqlListOperatorsTest/EquivalentIn/EquivalentInNullRightIsFalse,error,v2,False,,'a' ~in (null as List<String>),false,,"translate: InvalidOperationException: Syntax error on line 6 position 5: extraneous input 'in' expecting {'library', 'version', 'using', 'called', 'include', 'public', 'private', 'parameter', 'default', 'codesystem', 'valueset', 'codesystems', '{', 'code', 'from', 'concept', 'List', 'Interval', 'Tuple', 'define', 'context', 'fluent', 'function', '(', '[', 'where', 'distinct', 'starting', 'by', 'asc', 'ascending', 'desc', 'descending', 'not', 'null', 'true', 'false', 'cast', 'exists', 'duration', 'differenc"
+firely-elm,CqlListOperatorsTest/EquivalentIn/EquivalentInNullRightIsFalse,error,v2,False,,'a' ~in (null as List<String>),false,,"translate: translator: Syntax error at in; Could not resolve call to operator Equivalent with signature (System.String, list<System.String>)."
+octofhir-cql,CqlListOperatorsTest/EquivalentIn/EquivalentInNullRightIsFalse,error,v2,False,,'a' ~in (null as List<String>),false,,"eval: UndefinedFunction { name: ""in"" }"
+cqf-java-exec,CqlListOperatorsTest/EquivalentIn/NullEquivalentInIsTrue,error,v2,False,,"null ~in { 1, 3, 5, null }",true,,translate: Syntax error at in
+cqf-java-harness,CqlListOperatorsTest/EquivalentIn/NullEquivalentInIsTrue,error,v2,False,,"null ~in { 1, 3, 5, null }",true,,translate: Syntax error at in
+cql-execution,CqlListOperatorsTest/EquivalentIn/NullEquivalentInIsTrue,error,v2,False,,"null ~in { 1, 3, 5, null }",true,,translate: translator: Syntax error at in
+firely-cql,CqlListOperatorsTest/EquivalentIn/NullEquivalentInIsTrue,error,v2,False,,"null ~in { 1, 3, 5, null }",true,,"translate: InvalidOperationException: Syntax error on line 6 position 6: extraneous input 'in' expecting {'library', 'version', 'using', 'called', 'include', 'public', 'private', 'parameter', 'default', 'codesystem', 'valueset', 'codesystems', '{', 'code', 'from', 'concept', 'List', 'Interval', 'Tuple', 'define', 'context', 'fluent', 'function', '(', '[', 'where', 'distinct', 'starting', 'by', 'asc', 'ascending', 'desc', 'descending', 'not', 'null', 'true', 'false', 'cast', 'exists', 'duration', 'differenc"
+firely-elm,CqlListOperatorsTest/EquivalentIn/NullEquivalentInIsTrue,error,v2,False,,"null ~in { 1, 3, 5, null }",true,,translate: translator: Syntax error at in
+octofhir-cql,CqlListOperatorsTest/EquivalentIn/NullEquivalentInIsTrue,error,v2,False,,"null ~in { 1, 3, 5, null }",true,,"translate: CQL0012: an expression, found `null` (line 6, column 1)"
+octofhir-cql,CqlListOperatorsTest/Includes/IncludesNullLeft,fail,core,True,,null as List<Integer> includes {2},null,false,
+octofhir-cql,CqlListOperatorsTest/Includes/IncludesNullRight,fail,core,True,,"{'s', 'a', 'm'} includes null as List<String>",null,true,
+firely-elm,CqlListOperatorsTest/IncludedIn/IncludedInEmptyAnd123,error,core,True,,"{} included in { 1, 2, 3 }",true,,"compile: CqlException`1: IncludedIn: the list operands' element types differ (System.Object vs System.Nullable`1[System.Int32]).
+	Expression Path #CRedgGfO:
+	* LibrarySet
+	* Library named 'T1643-1.0.0'"
+octofhir-cql,CqlListOperatorsTest/IncludedIn/IncludedInNullLeft,fail,core,True,,null as List<Integer> included in {2},null,true,
+octofhir-cql,CqlListOperatorsTest/IncludedIn/IncludedInNullRight,fail,core,True,,"{'s', 'a', 'm'} included in null as List<String>",null,false,
+octofhir-cql,CqlListOperatorsTest/Intersect/IntersectNull,fail,core,False,,"{ 1, 3, 5 } intersect (null as List<Integer>)",null,{},
+cqf-java-exec,CqlListOperatorsTest/NotEqual/NotEqualEmptyAndEmpty,fail,core,True,,{} != {},false,null,
+cqf-java-harness,CqlListOperatorsTest/NotEqual/NotEqualEmptyAndEmpty,fail,core,True,,{} != {},false,null,
+cql-execution,CqlListOperatorsTest/ProperContains/ProperContains1,fail,core,True,,null as List<String> properly includes 'a',false,null,
+cql-execution,CqlListOperatorsTest/ProperContains/ProperContains2,fail,core,True,,{} properly includes 'a',false,null,
+firely-elm,CqlListOperatorsTest/ProperContains/ProperContains2,error,core,True,,{} properly includes 'a',false,,"compile: CqlException`1: Exception occurred during expression building.
+	Expression Path #GSHOXHZA:
+	* LibrarySet
+	* Library named 'T1734-1.0.0'"
+cql-execution,CqlListOperatorsTest/ProperContains/ProperContains3,fail,core,True,,{ 'a' } properly includes 'a',false,null,
+cql-execution,CqlListOperatorsTest/ProperContains/ProperContains4,fail,core,True,,{ null } properly includes null as String,false,null,
+firely-elm,CqlListOperatorsTest/ProperContains/ProperContains4,error,core,True,,{ null } properly includes null as String,false,,"compile: CqlException`1: Exception occurred during expression building.
+	Expression Path #DLBXTSTA:
+	* LibrarySet
+	* Library named 'T1736-1.0.0'"
+cql-execution,CqlListOperatorsTest/ProperContains/ProperContainsNullRightFalse,fail,core,True,,"{'s', 'u', 'n'} properly includes null as String",false,null,
+cqf-java-exec,CqlListOperatorsTest/ProperContains/ProperContains5,fail,core,True,,"{ null, null } properly includes null as String",true,false,
+cqf-java-harness,CqlListOperatorsTest/ProperContains/ProperContains5,fail,core,True,,"{ null, null } properly includes null as String",true,false,
+cql-execution,CqlListOperatorsTest/ProperContains/ProperContains5,fail,core,True,,"{ null, null } properly includes null as String",true,null,
+firely-elm,CqlListOperatorsTest/ProperContains/ProperContains5,error,core,True,,"{ null, null } properly includes null as String",true,,"compile: CqlException`1: Exception occurred during expression building.
+	Expression Path #DfeiLjaJ:
+	* LibrarySet
+	* Library named 'T1738-1.0.0'"
+octofhir-cql,CqlListOperatorsTest/ProperContains/ProperContains5,fail,core,True,,"{ null, null } properly includes null as String",true,false,
+cql-execution,CqlListOperatorsTest/ProperContains/ProperContainsNullRightTrue,fail,core,True,,"{'s', 'u', 'n', null} properly includes null as String",true,null,
+cql-execution,CqlListOperatorsTest/ProperContains/ProperContains6,fail,core,True,,"{ 'a', 'b' } properly includes 'a'",true,null,
+cqf-java-exec,CqlListOperatorsTest/ProperContains/ProperContains7,fail,core,True,,"{ 'a', 'a' } properly includes 'a'",true,false,
+cqf-java-harness,CqlListOperatorsTest/ProperContains/ProperContains7,fail,core,True,,"{ 'a', 'a' } properly includes 'a'",true,false,
+cql-execution,CqlListOperatorsTest/ProperContains/ProperContains7,fail,core,True,,"{ 'a', 'a' } properly includes 'a'",true,null,
+octofhir-cql,CqlListOperatorsTest/ProperContains/ProperContains7,fail,core,True,,"{ 'a', 'a' } properly includes 'a'",true,false,
+cql-execution,CqlListOperatorsTest/ProperContains/ProperContains8,fail,core,True,,"{ 'a', 'b' } properly includes 'c'",false,null,
+cqf-java-exec,CqlListOperatorsTest/ProperContains/ProperContains9,fail,core,True,,"{ 'a', null } properly includes 'a'",true,null,
+cqf-java-harness,CqlListOperatorsTest/ProperContains/ProperContains9,fail,core,True,,"{ 'a', null } properly includes 'a'",true,null,
+cql-execution,CqlListOperatorsTest/ProperContains/ProperContains9,fail,core,True,,"{ 'a', null } properly includes 'a'",true,null,
+cql-execution,CqlListOperatorsTest/ProperContains/ProperContains10,fail,core,True,,"{ 'a', 'b', null } properly includes 'a'",true,null,
+cql-execution,CqlListOperatorsTest/ProperContains/ProperContainsTimeTrue,fail,core,True,,"{ @T15:59:59, @T20:59:59.999, @T20:59:49.999 } properly includes @T15:59:59",true,null,
+cqf-java-exec,CqlListOperatorsTest/ProperContains/ProperContainsTimeNull,fail,core,True,,"{ @T15:59:59.999, @T20:59:59.999, @T20:59:49.999 } properly includes @T15:59:59",false,null,
+cqf-java-harness,CqlListOperatorsTest/ProperContains/ProperContainsTimeNull,fail,core,True,,"{ @T15:59:59.999, @T20:59:59.999, @T20:59:49.999 } properly includes @T15:59:59",false,null,
+cql-execution,CqlListOperatorsTest/ProperContains/ProperContainsTimeNull,fail,core,True,,"{ @T15:59:59.999, @T20:59:59.999, @T20:59:49.999 } properly includes @T15:59:59",false,null,
+octofhir-cql,CqlListOperatorsTest/ProperContains/ProperContainsTimeNull,fail,core,True,,"{ @T15:59:59.999, @T20:59:59.999, @T20:59:49.999 } properly includes @T15:59:59",false,null,
+cql-execution,CqlListOperatorsTest/ProperIn/ProperIn1,fail,core,True,,'a' properly included in null as List<String>,false,null,
+cql-execution,CqlListOperatorsTest/ProperIn/ProperIn2,fail,core,True,,'a' properly included in {},false,null,
+cql-execution,CqlListOperatorsTest/ProperIn/ProperIn3,fail,core,True,,'a' properly included in { 'a' },false,null,
+cql-execution,CqlListOperatorsTest/ProperIn/ProperIn4,fail,core,True,,null as String properly included in { null },false,null,
+cql-execution,CqlListOperatorsTest/ProperIn/ProperInNullRightFalse,fail,core,True,,"null as String properly included in {'s', 'u', 'n'}",false,null,
+cqf-java-exec,CqlListOperatorsTest/ProperIn/ProperIn5,fail,core,True,,"null as String properly included in { null, null }",true,false,
+cqf-java-harness,CqlListOperatorsTest/ProperIn/ProperIn5,fail,core,True,,"null as String properly included in { null, null }",true,false,
+cql-execution,CqlListOperatorsTest/ProperIn/ProperIn5,fail,core,True,,"null as String properly included in { null, null }",true,null,
+octofhir-cql,CqlListOperatorsTest/ProperIn/ProperIn5,fail,core,True,,"null as String properly included in { null, null }",true,false,
+cql-execution,CqlListOperatorsTest/ProperIn/ProperInNullRightTrue,fail,core,True,,"null properly included in {'s', 'u', 'n', null}",true,null,
+cql-execution,CqlListOperatorsTest/ProperIn/ProperIn6,fail,core,True,,"'a' properly included in { 'a', 'b' }",true,null,
+cqf-java-exec,CqlListOperatorsTest/ProperIn/ProperIn7,fail,core,True,,"'a' properly included in { 'a', 'a' }",true,false,
+cqf-java-harness,CqlListOperatorsTest/ProperIn/ProperIn7,fail,core,True,,"'a' properly included in { 'a', 'a' }",true,false,
+cql-execution,CqlListOperatorsTest/ProperIn/ProperIn7,fail,core,True,,"'a' properly included in { 'a', 'a' }",true,null,
+octofhir-cql,CqlListOperatorsTest/ProperIn/ProperIn7,fail,core,True,,"'a' properly included in { 'a', 'a' }",true,false,
+cql-execution,CqlListOperatorsTest/ProperIn/ProperIn8,fail,core,True,,"'c' properly included in { 'a', 'b' }",false,null,
+cqf-java-exec,CqlListOperatorsTest/ProperIn/ProperIn9,fail,core,True,,"'a' properly included in { 'a', null }",true,null,
+cqf-java-harness,CqlListOperatorsTest/ProperIn/ProperIn9,fail,core,True,,"'a' properly included in { 'a', null }",true,null,
+cql-execution,CqlListOperatorsTest/ProperIn/ProperIn9,fail,core,True,,"'a' properly included in { 'a', null }",true,null,
+cql-execution,CqlListOperatorsTest/ProperIn/ProperIn10,fail,core,True,,"'a' properly included in { 'a', 'b', null }",true,null,
+cql-execution,CqlListOperatorsTest/ProperIn/ProperInTimeTrue,fail,core,True,,"@T15:59:59 properly included in { @T15:59:59, @T20:59:59.999, @T20:59:49.999 }",true,null,
+cqf-java-exec,CqlListOperatorsTest/ProperIn/ProperInTimeNull,fail,core,True,,"@T15:59:59 properly included in { @T15:59:59.999, @T20:59:59.999, @T20:59:49.999 }",false,null,
+cqf-java-harness,CqlListOperatorsTest/ProperIn/ProperInTimeNull,fail,core,True,,"@T15:59:59 properly included in { @T15:59:59.999, @T20:59:59.999, @T20:59:49.999 }",false,null,
+cql-execution,CqlListOperatorsTest/ProperIn/ProperInTimeNull,fail,core,True,,"@T15:59:59 properly included in { @T15:59:59.999, @T20:59:59.999, @T20:59:49.999 }",false,null,
+octofhir-cql,CqlListOperatorsTest/ProperIn/ProperInTimeNull,fail,core,True,,"@T15:59:59 properly included in { @T15:59:59.999, @T20:59:59.999, @T20:59:49.999 }",false,null,
+cqf-java-exec,CqlListOperatorsTest/ProperlyIncludes/ProperlyIncludesNullLeft,fail,core,True,engine-skip,null as List<Integer> properly includes {2},null,false,
+cqf-java-harness,CqlListOperatorsTest/ProperlyIncludes/ProperlyIncludesNullLeft,fail,core,True,engine-skip,null as List<Integer> properly includes {2},null,false,
+octofhir-cql,CqlListOperatorsTest/ProperlyIncludes/ProperlyIncludesNullLeft,fail,core,True,engine-skip,null as List<Integer> properly includes {2},null,false,
+cql-execution,CqlListOperatorsTest/ProperlyIncludes/ProperlyIncludesIsAlsoTrue,fail,core,False,,"{ 1, 3, 5, null } properly includes null",true,null,
+firely-elm,CqlListOperatorsTest/ProperlyIncludedIn/ProperIncludedInEmptyAnd123,error,core,True,,"{} properly included in {1, 2, 3}",true,,"compile: CqlException`1: Exception occurred during expression building.
+	Expression Path #HAJYgLKi:
+	* LibrarySet
+	* Library named 'T1776-1.0.0'"
+cqf-java-exec,CqlListOperatorsTest/ProperlyIncludedIn/ProperlyIncludedInNulRight,fail,core,True,engine-skip,"{'s', 'u', 'n'} properly included in null as List<String>",null,false,
+cqf-java-harness,CqlListOperatorsTest/ProperlyIncludedIn/ProperlyIncludedInNulRight,fail,core,True,engine-skip,"{'s', 'u', 'n'} properly included in null as List<String>",null,false,
+octofhir-cql,CqlListOperatorsTest/ProperlyIncludedIn/ProperlyIncludedInNulRight,fail,core,True,engine-skip,"{'s', 'u', 'n'} properly included in null as List<String>",null,false,
+cqf-java-exec,CqlListOperatorsTest/Skip/SkipNullNumber,error,core,False,,"Skip({ 1, 2, 3 }, null as Integer)","{ 1, 2, 3 }",,eval: CqlException: 
+cqf-java-harness,CqlListOperatorsTest/Skip/SkipNullNumber,error,core,False,,"Skip({ 1, 2, 3 }, null as Integer)","{ 1, 2, 3 }",,eval: CqlException: 
+cqf-java-exec,CqlListOperatorsTest/Skip/SkipNegative,error,core,False,,"Skip({ 1, 2, 3 }, -1)",{ },,eval: CqlException: Collection doesn't contain element at index -1.
+cqf-java-harness,CqlListOperatorsTest/Skip/SkipNegative,error,core,False,,"Skip({ 1, 2, 3 }, -1)",{ },,eval: CqlException: Collection doesn't contain element at index -1.
+octofhir-cql,CqlListOperatorsTest/Skip/SkipNegative,fail,core,False,,"Skip({ 1, 2, 3 }, -1)",{ },"{1, 2, 3}",
+cqf-java-exec,CqlListOperatorsTest/Slice/SliceAll,error,v2,True,,"Slice({ 1, 2, 3, 4, 5 })","{ 1, 2, 3, 4, 5 }",,translate: Could not resolve call to operator Slice with signature (list<System.Integer>).
+cqf-java-harness,CqlListOperatorsTest/Slice/SliceAll,error,v2,True,,"Slice({ 1, 2, 3, 4, 5 })","{ 1, 2, 3, 4, 5 }",,translate: Could not resolve call to operator Slice with signature (list<System.Integer>).
+cql-execution,CqlListOperatorsTest/Slice/SliceAll,error,v2,True,,"Slice({ 1, 2, 3, 4, 5 })","{ 1, 2, 3, 4, 5 }",,translate: translator: Could not resolve call to operator Slice with signature (list<System.Integer>).
+firely-cql,CqlListOperatorsTest/Slice/SliceAll,error,v2,True,,"Slice({ 1, 2, 3, 4, 5 })","{ 1, 2, 3, 4, 5 }",,translate: Could not resolve call to operator Slice with signature (List<Integer>).
+firely-elm,CqlListOperatorsTest/Slice/SliceAll,error,v2,True,,"Slice({ 1, 2, 3, 4, 5 })","{ 1, 2, 3, 4, 5 }",,translate: translator: Could not resolve call to operator Slice with signature (list<System.Integer>).
+octofhir-cql,CqlListOperatorsTest/Slice/SliceAll,error,v2,True,,"Slice({ 1, 2, 3, 4, 5 })","{ 1, 2, 3, 4, 5 }",,"eval: UndefinedFunction { name: ""Slice"" }"
+cqf-java-exec,CqlListOperatorsTest/Slice/SliceEmpty,error,v2,True,,Slice({ }),{ },,translate: Could not resolve call to operator Slice with signature (list<System.Any>).
+cqf-java-harness,CqlListOperatorsTest/Slice/SliceEmpty,error,v2,True,,Slice({ }),{ },,translate: Could not resolve call to operator Slice with signature (list<System.Any>).
+cql-execution,CqlListOperatorsTest/Slice/SliceEmpty,error,v2,True,,Slice({ }),{ },,translate: translator: Could not resolve call to operator Slice with signature (list<System.Any>).
+firely-cql,CqlListOperatorsTest/Slice/SliceEmpty,error,v2,True,,Slice({ }),{ },,translate: Could not resolve call to operator Slice with signature (List<Any>).
+firely-elm,CqlListOperatorsTest/Slice/SliceEmpty,error,v2,True,,Slice({ }),{ },,translate: translator: Could not resolve call to operator Slice with signature (list<System.Any>).
+octofhir-cql,CqlListOperatorsTest/Slice/SliceEmpty,error,v2,True,,Slice({ }),{ },,"eval: UndefinedFunction { name: ""Slice"" }"
+cqf-java-exec,CqlListOperatorsTest/Slice/SliceNull,error,v2,True,,Slice(null),null,,translate: Could not resolve call to operator Slice with signature (System.Any).
+cqf-java-harness,CqlListOperatorsTest/Slice/SliceNull,error,v2,True,,Slice(null),null,,translate: Could not resolve call to operator Slice with signature (System.Any).
+cql-execution,CqlListOperatorsTest/Slice/SliceNull,error,v2,True,,Slice(null),null,,translate: translator: Could not resolve call to operator Slice with signature (System.Any).
+firely-cql,CqlListOperatorsTest/Slice/SliceNull,error,v2,True,,Slice(null),null,,translate: Could not resolve call to operator Slice with signature (Any).
+firely-elm,CqlListOperatorsTest/Slice/SliceNull,error,v2,True,,Slice(null),null,,translate: translator: Could not resolve call to operator Slice with signature (System.Any).
+octofhir-cql,CqlListOperatorsTest/Slice/SliceNull,error,v2,True,,Slice(null),null,,"eval: UndefinedFunction { name: ""Slice"" }"
+cqf-java-exec,CqlListOperatorsTest/Slice/SliceStart,error,v2,True,,"Slice({ 1, 2, 3, 4, 5 }, 1)","{ 2, 3, 4, 5 }",,"translate: Could not resolve call to operator Slice with signature (list<System.Integer>, System.Integer)."
+cqf-java-harness,CqlListOperatorsTest/Slice/SliceStart,error,v2,True,,"Slice({ 1, 2, 3, 4, 5 }, 1)","{ 2, 3, 4, 5 }",,"translate: Could not resolve call to operator Slice with signature (list<System.Integer>, System.Integer)."
+cql-execution,CqlListOperatorsTest/Slice/SliceStart,error,v2,True,,"Slice({ 1, 2, 3, 4, 5 }, 1)","{ 2, 3, 4, 5 }",,"translate: translator: Could not resolve call to operator Slice with signature (list<System.Integer>, System.Integer)."
+firely-cql,CqlListOperatorsTest/Slice/SliceStart,error,v2,True,,"Slice({ 1, 2, 3, 4, 5 }, 1)","{ 2, 3, 4, 5 }",,"translate: Could not resolve call to operator Slice with signature (List<Integer>, Integer)."
+firely-elm,CqlListOperatorsTest/Slice/SliceStart,error,v2,True,,"Slice({ 1, 2, 3, 4, 5 }, 1)","{ 2, 3, 4, 5 }",,"translate: translator: Could not resolve call to operator Slice with signature (list<System.Integer>, System.Integer)."
+cqf-java-exec,CqlListOperatorsTest/Slice/SliceStartNull,error,v2,True,,"Slice({ 1, 2, 3, 4, 5 }, null)","{ 1, 2, 3, 4, 5 }",,"translate: Could not resolve call to operator Slice with signature (list<System.Integer>, System.Any)."
+cqf-java-harness,CqlListOperatorsTest/Slice/SliceStartNull,error,v2,True,,"Slice({ 1, 2, 3, 4, 5 }, null)","{ 1, 2, 3, 4, 5 }",,"translate: Could not resolve call to operator Slice with signature (list<System.Integer>, System.Any)."
+cql-execution,CqlListOperatorsTest/Slice/SliceStartNull,error,v2,True,,"Slice({ 1, 2, 3, 4, 5 }, null)","{ 1, 2, 3, 4, 5 }",,"translate: translator: Could not resolve call to operator Slice with signature (list<System.Integer>, System.Any)."
+firely-cql,CqlListOperatorsTest/Slice/SliceStartNull,error,v2,True,,"Slice({ 1, 2, 3, 4, 5 }, null)","{ 1, 2, 3, 4, 5 }",,"translate: Could not resolve call to operator Slice with signature (List<Integer>, Any)."
+firely-elm,CqlListOperatorsTest/Slice/SliceStartNull,error,v2,True,,"Slice({ 1, 2, 3, 4, 5 }, null)","{ 1, 2, 3, 4, 5 }",,"translate: translator: Could not resolve call to operator Slice with signature (list<System.Integer>, System.Any)."
+cqf-java-exec,CqlListOperatorsTest/Slice/SliceEnd,error,v2,True,,"Slice({ 1, 2, 3, 4, 5 }, 1, 3)","{ 2, 3 }",,"translate: Could not resolve call to operator Slice with signature (list<System.Integer>, System.Integer, System.Integer)."
+cqf-java-harness,CqlListOperatorsTest/Slice/SliceEnd,error,v2,True,,"Slice({ 1, 2, 3, 4, 5 }, 1, 3)","{ 2, 3 }",,"translate: Could not resolve call to operator Slice with signature (list<System.Integer>, System.Integer, System.Integer)."
+cql-execution,CqlListOperatorsTest/Slice/SliceEnd,error,v2,True,,"Slice({ 1, 2, 3, 4, 5 }, 1, 3)","{ 2, 3 }",,"translate: translator: Could not resolve call to operator Slice with signature (list<System.Integer>, System.Integer, System.Integer)."
+firely-cql,CqlListOperatorsTest/Slice/SliceEnd,error,v2,True,,"Slice({ 1, 2, 3, 4, 5 }, 1, 3)","{ 2, 3 }",,"translate: Could not resolve call to operator Slice with signature (List<Integer>, Integer, Integer)."
+firely-elm,CqlListOperatorsTest/Slice/SliceEnd,error,v2,True,,"Slice({ 1, 2, 3, 4, 5 }, 1, 3)","{ 2, 3 }",,"translate: translator: Could not resolve call to operator Slice with signature (list<System.Integer>, System.Integer, System.Integer)."
+cqf-java-exec,CqlListOperatorsTest/Slice/SliceEndNull,error,v2,True,,"Slice({ 1, 2, 3, 4, 5 }, 1, null)","{ 2, 3, 4, 5 }",,"translate: Could not resolve call to operator Slice with signature (list<System.Integer>, System.Integer, System.Any)."
+cqf-java-harness,CqlListOperatorsTest/Slice/SliceEndNull,error,v2,True,,"Slice({ 1, 2, 3, 4, 5 }, 1, null)","{ 2, 3, 4, 5 }",,"translate: Could not resolve call to operator Slice with signature (list<System.Integer>, System.Integer, System.Any)."
+cql-execution,CqlListOperatorsTest/Slice/SliceEndNull,error,v2,True,,"Slice({ 1, 2, 3, 4, 5 }, 1, null)","{ 2, 3, 4, 5 }",,"translate: translator: Could not resolve call to operator Slice with signature (list<System.Integer>, System.Integer, System.Any)."
+firely-cql,CqlListOperatorsTest/Slice/SliceEndNull,error,v2,True,,"Slice({ 1, 2, 3, 4, 5 }, 1, null)","{ 2, 3, 4, 5 }",,"translate: Could not resolve call to operator Slice with signature (List<Integer>, Integer, Any)."
+firely-elm,CqlListOperatorsTest/Slice/SliceEndNull,error,v2,True,,"Slice({ 1, 2, 3, 4, 5 }, 1, null)","{ 2, 3, 4, 5 }",,"translate: translator: Could not resolve call to operator Slice with signature (list<System.Integer>, System.Integer, System.Any)."
+octofhir-cql,CqlListOperatorsTest/Slice/SliceEndNull,fail,v2,True,,"Slice({ 1, 2, 3, 4, 5 }, 1, null)","{ 2, 3, 4, 5 }",{},
+cqf-java-exec,CqlListOperatorsTest/Slice/SliceNegative,error,v2,True,,"Slice({ 1, 2, 3, 4, 5 }, -2)","{ 4, 5 }",,"translate: Could not resolve call to operator Slice with signature (list<System.Integer>, System.Integer)."
+cqf-java-harness,CqlListOperatorsTest/Slice/SliceNegative,error,v2,True,,"Slice({ 1, 2, 3, 4, 5 }, -2)","{ 4, 5 }",,"translate: Could not resolve call to operator Slice with signature (list<System.Integer>, System.Integer)."
+cql-execution,CqlListOperatorsTest/Slice/SliceNegative,error,v2,True,,"Slice({ 1, 2, 3, 4, 5 }, -2)","{ 4, 5 }",,"translate: translator: Could not resolve call to operator Slice with signature (list<System.Integer>, System.Integer)."
+firely-cql,CqlListOperatorsTest/Slice/SliceNegative,error,v2,True,,"Slice({ 1, 2, 3, 4, 5 }, -2)","{ 4, 5 }",,"translate: Could not resolve call to operator Slice with signature (List<Integer>, Integer)."
+firely-elm,CqlListOperatorsTest/Slice/SliceNegative,error,v2,True,,"Slice({ 1, 2, 3, 4, 5 }, -2)","{ 4, 5 }",,"translate: translator: Could not resolve call to operator Slice with signature (list<System.Integer>, System.Integer)."
+octofhir-cql,CqlListOperatorsTest/Slice/SliceNegative,fail,v2,True,,"Slice({ 1, 2, 3, 4, 5 }, -2)","{ 4, 5 }","{1, 2, 3, 4, 5}",
+cqf-java-exec,CqlListOperatorsTest/Slice/SliceStartAndNegative,error,v2,True,,"Slice({ 1, 2, 3, 4, 5 }, 1, -1)","{ 2, 3, 4 }",,"translate: Could not resolve call to operator Slice with signature (list<System.Integer>, System.Integer, System.Integer)."
+cqf-java-harness,CqlListOperatorsTest/Slice/SliceStartAndNegative,error,v2,True,,"Slice({ 1, 2, 3, 4, 5 }, 1, -1)","{ 2, 3, 4 }",,"translate: Could not resolve call to operator Slice with signature (list<System.Integer>, System.Integer, System.Integer)."
+cql-execution,CqlListOperatorsTest/Slice/SliceStartAndNegative,error,v2,True,,"Slice({ 1, 2, 3, 4, 5 }, 1, -1)","{ 2, 3, 4 }",,"translate: translator: Could not resolve call to operator Slice with signature (list<System.Integer>, System.Integer, System.Integer)."
+firely-cql,CqlListOperatorsTest/Slice/SliceStartAndNegative,error,v2,True,,"Slice({ 1, 2, 3, 4, 5 }, 1, -1)","{ 2, 3, 4 }",,"translate: Could not resolve call to operator Slice with signature (List<Integer>, Integer, Integer)."
+firely-elm,CqlListOperatorsTest/Slice/SliceStartAndNegative,error,v2,True,,"Slice({ 1, 2, 3, 4, 5 }, 1, -1)","{ 2, 3, 4 }",,"translate: translator: Could not resolve call to operator Slice with signature (list<System.Integer>, System.Integer, System.Integer)."
+octofhir-cql,CqlListOperatorsTest/Slice/SliceStartAndNegative,fail,v2,True,,"Slice({ 1, 2, 3, 4, 5 }, 1, -1)","{ 2, 3, 4 }",{},
+cqf-java-exec,CqlListOperatorsTest/Slice/SlicePast,error,v2,True,,"Slice({ 1, 2, 3, 4, 5 }, 5)",{ },,"translate: Could not resolve call to operator Slice with signature (list<System.Integer>, System.Integer)."
+cqf-java-harness,CqlListOperatorsTest/Slice/SlicePast,error,v2,True,,"Slice({ 1, 2, 3, 4, 5 }, 5)",{ },,"translate: Could not resolve call to operator Slice with signature (list<System.Integer>, System.Integer)."
+cql-execution,CqlListOperatorsTest/Slice/SlicePast,error,v2,True,,"Slice({ 1, 2, 3, 4, 5 }, 5)",{ },,"translate: translator: Could not resolve call to operator Slice with signature (list<System.Integer>, System.Integer)."
+firely-cql,CqlListOperatorsTest/Slice/SlicePast,error,v2,True,,"Slice({ 1, 2, 3, 4, 5 }, 5)",{ },,"translate: Could not resolve call to operator Slice with signature (List<Integer>, Integer)."
+firely-elm,CqlListOperatorsTest/Slice/SlicePast,error,v2,True,,"Slice({ 1, 2, 3, 4, 5 }, 5)",{ },,"translate: translator: Could not resolve call to operator Slice with signature (list<System.Integer>, System.Integer)."
+firely-elm,CqlLogicalOperatorsTest/And/TrueAndNull,error,core,True,,true and null,null,,"compile: InvalidOperationException: The following compilation errors were detected when compiling T1834-1.0.0:
+T1834-1.0.0.cs(29,38): error CS0121: The call is ambiguous between the following methods or properties: 'Hl7.Cql.Operators.ICqlOperators.And(bool?, bool?)' and 'Hl7.Cql.Operators.ICqlOperators.And(bool?, System.Lazy<bool?>)'
+"
+firely-elm,CqlLogicalOperatorsTest/And/FalseAndNull,error,core,True,,false and null,false,,"compile: InvalidOperationException: The following compilation errors were detected when compiling T1837-1.0.0:
+T1837-1.0.0.cs(29,38): error CS0121: The call is ambiguous between the following methods or properties: 'Hl7.Cql.Operators.ICqlOperators.And(bool?, bool?)' and 'Hl7.Cql.Operators.ICqlOperators.And(bool?, System.Lazy<bool?>)'
+"
+firely-elm,CqlLogicalOperatorsTest/And/NullAndTrue,error,core,True,,null and true,null,,"compile: InvalidOperationException: The following compilation errors were detected when compiling T1838-1.0.0:
+T1838-1.0.0.cs(29,38): error CS0121: The call is ambiguous between the following methods or properties: 'Hl7.Cql.Operators.ICqlOperators.And(bool?, bool?)' and 'Hl7.Cql.Operators.ICqlOperators.And(System.Lazy<bool?>, bool?)'
+"
+firely-elm,CqlLogicalOperatorsTest/And/NullAndFalse,error,core,True,,null and false,false,,"compile: InvalidOperationException: The following compilation errors were detected when compiling T1839-1.0.0:
+T1839-1.0.0.cs(29,38): error CS0121: The call is ambiguous between the following methods or properties: 'Hl7.Cql.Operators.ICqlOperators.And(bool?, bool?)' and 'Hl7.Cql.Operators.ICqlOperators.And(System.Lazy<bool?>, bool?)'
+"
+firely-elm,CqlLogicalOperatorsTest/And/NullAndNull,error,core,True,,null and null,null,,"compile: InvalidOperationException: The following compilation errors were detected when compiling T1840-1.0.0:
+T1840-1.0.0.cs(29,38): error CS0121: The call is ambiguous between the following methods or properties: 'Hl7.Cql.Operators.ICqlOperators.And(bool?, bool?)' and 'Hl7.Cql.Operators.ICqlOperators.And(bool?, System.Lazy<bool?>)'
+"
+firely-elm,CqlLogicalOperatorsTest/Implies/NullImpliesNull,error,core,True,,null implies null,null,,"compile: InvalidOperationException: The following compilation errors were detected when compiling T1849-1.0.0:
+T1849-1.0.0.cs(29,38): error CS0121: The call is ambiguous between the following methods or properties: 'Hl7.Cql.Operators.ICqlOperators.Implies(bool?, bool?)' and 'Hl7.Cql.Operators.ICqlOperators.Implies(System.Lazy<bool?>, System.Lazy<bool?>)'
+"
+firely-elm,CqlLogicalOperatorsTest/Or/NullOrNull,error,core,True,,null or null,null,,"compile: InvalidOperationException: The following compilation errors were detected when compiling T1861-1.0.0:
+T1861-1.0.0.cs(29,38): error CS0121: The call is ambiguous between the following methods or properties: 'Hl7.Cql.Operators.ICqlOperators.Or(bool?, bool?)' and 'Hl7.Cql.Operators.ICqlOperators.Or(System.Lazy<bool?>, System.Lazy<bool?>)'
+"
+firely-elm,CqlLogicalOperatorsTest/Xor/NullXorNull,error,core,True,,null xor null,null,,"compile: InvalidOperationException: The following compilation errors were detected when compiling T1870-1.0.0:
+T1870-1.0.0.cs(29,38): error CS0121: The call is ambiguous between the following methods or properties: 'Hl7.Cql.Operators.ICqlOperators.Xor(bool?, bool?)' and 'Hl7.Cql.Operators.ICqlOperators.Xor(System.Lazy<bool?>, System.Lazy<bool?>)'
+"
+firely-elm,CqlNullologicalOperatorsTest/Coalesce/CoalesceNullA,error,core,True,,"Coalesce(null, 'a')",'a',,"compile: CqlException`1: All operand types should match when using Coalesce
+	Expression Path #GFGTMRIF:
+	* LibrarySet
+	* Library named 'T1872-1.0.0'"
+firely-elm,CqlNullologicalOperatorsTest/Coalesce/CoalesceLastList,error,core,True,,"Coalesce(null, null, {'a'})",{'a'},,"compile: CqlException`1: All operand types should match when using Coalesce
+	Expression Path #GCcPcGbK:
+	* LibrarySet
+	* Library named 'T1877-1.0.0'"
+firely-elm,CqlNullologicalOperatorsTest/Coalesce/DateTimeCoalesce,error,core,True,,"Coalesce(null, null, DateTime(2012, 5, 18))",@2012-05-18T,,"compile: CqlException`1: All operand types should match when using Coalesce
+	Expression Path #EAVODJaj:
+	* LibrarySet
+	* Library named 'T1878-1.0.0'"
+firely-elm,CqlNullologicalOperatorsTest/Coalesce/TimeCoalesce,error,core,True,,"Coalesce(null, null, @T05:15:33.556)",@T05:15:33.556,,"compile: CqlException`1: All operand types should match when using Coalesce
+	Expression Path #CIcMSRja:
+	* LibrarySet
+	* Library named 'T1880-1.0.0'"
+firely-elm,CqlNullologicalOperatorsTest/Coalesce/Coalesce15,error,core,False,,"Coalesce(null, 15, null)",15,,"compile: CqlException`1: All operand types should match when using Coalesce
+	Expression Path #GadTAZPR:
+	* LibrarySet
+	* Library named 'T1882-1.0.0'"
+firely-elm,CqlNullologicalOperatorsTest/Coalesce/CoalesceFourArgs,error,core,False,,"Coalesce(null, null, null, 'd')",'d',,"compile: CqlException`1: All operand types should match when using Coalesce
+	Expression Path #DQPgicfA:
+	* LibrarySet
+	* Library named 'T1883-1.0.0'"
+firely-elm,CqlNullologicalOperatorsTest/Coalesce/CoalesceFiveArgs,error,core,False,,"Coalesce(null, null, null, null, 'e')",'e',,"compile: CqlException`1: All operand types should match when using Coalesce
+	Expression Path #CfYTVEYe:
+	* LibrarySet
+	* Library named 'T1884-1.0.0'"
+octofhir-cql,CqlNullologicalOperatorsTest/Coalesce/CoalesceMoreThanFiveArgs,fail,core,False,,"Coalesce(null, 15, null, null, null, null)",error (invalid=semantic),15,"expected an error (invalid=semantic), got a value"
+octofhir-cql,CqlNullologicalOperatorsTest/IsFalse/IsFalseOperatorTrue,fail,core,False,,false is false,true,false,
+octofhir-cql,CqlNullologicalOperatorsTest/IsTrue/IsTrueOperatorTrue,fail,core,False,,true is true,true,false,
+octofhir-cql,CqlQueryTests/Return/ReturnDistinctDefault,fail,core,False,,"({1, 1, 2, 2, 3}) N return N","{1, 2, 3}","{1, 1, 2, 2, 3}",
+cqf-java-exec,CqlStringOperatorsTest/Combine/CombineWithNulls,fail,core,False,,"Combine({'a', 'b', 'c', null})",'abc',null,
+cqf-java-harness,CqlStringOperatorsTest/Combine/CombineWithNulls,fail,core,False,,"Combine({'a', 'b', 'c', null})",'abc',null,
+cqf-java-exec,CqlStringOperatorsTest/Combine/CombineNullSeparator,fail,core,False,,"Combine({'a', 'b', 'c'}, null)",'abc',null,
+cqf-java-harness,CqlStringOperatorsTest/Combine/CombineNullSeparator,fail,core,False,,"Combine({'a', 'b', 'c'}, null)",'abc',null,
+cql-execution,CqlStringOperatorsTest/Combine/CombineNullSeparator,fail,core,False,,"Combine({'a', 'b', 'c'}, null)",'abc','anullbnullc',
+octofhir-cql,CqlStringOperatorsTest/Combine/CombineNullSeparator,fail,core,False,,"Combine({'a', 'b', 'c'}, null)",'abc',null,
+cqf-java-exec,CqlStringOperatorsTest/Combine/CombineWithNullsAndSeparator,fail,core,False,,"Combine({'a', null, 'b'}, ',')","'a,b'",null,
+cqf-java-harness,CqlStringOperatorsTest/Combine/CombineWithNullsAndSeparator,fail,core,False,,"Combine({'a', null, 'b'}, ',')","'a,b'",null,
+cqf-java-exec,CqlStringOperatorsTest/Combine/CombineWithTrailingNullAndSeparator,fail,core,False,,"Combine({'a', null}, ',')",'a',null,
+cqf-java-harness,CqlStringOperatorsTest/Combine/CombineWithTrailingNullAndSeparator,fail,core,False,,"Combine({'a', null}, ',')",'a',null,
+firely-elm,CqlStringOperatorsTest/Concatenate/ConcatenateAndNull,error,core,False,,'a' & null,'a',,"compile: InvalidOperationException: The following compilation errors were detected when compiling T1943-1.0.0:
+T1943-1.0.0.cs(29,56): error CS8716: There is no target type for the default literal.
+"
+octofhir-cql,CqlStringOperatorsTest/Concatenate/ConcatenateAndNull,fail,core,False,,'a' & null,'a',null,
+firely-elm,CqlStringOperatorsTest/Concatenate/ConcatenateAndWithNull,error,core,False,,'John' & null & ' Doe','John Doe',,"compile: InvalidOperationException: The following compilation errors were detected when compiling T1944-1.0.0:
+T1944-1.0.0.cs(29,59): error CS8716: There is no target type for the default literal.
+"
+octofhir-cql,CqlStringOperatorsTest/Concatenate/ConcatenateAndWithNull,fail,core,False,,'John' & null & ' Doe','John Doe',null,
+cqf-java-exec,CqlStringOperatorsTest/LastPositionOf/LastPositionOfEmptyIsStringLength15,fail,core,False,,"LastPositionOf('', 'Say hi to Ohio!')",15,14,
+cqf-java-harness,CqlStringOperatorsTest/LastPositionOf/LastPositionOfEmptyIsStringLength15,fail,core,False,,"LastPositionOf('', 'Say hi to Ohio!')",15,14,
+octofhir-cql,CqlStringOperatorsTest/LastPositionOf/LastPositionOfNonAscii,fail,core,False,,"LastPositionOf('g', 'µgµg')",3,5,
+cqf-java-exec,CqlStringOperatorsTest/Length/LengthNullFromSubstring,error,core,False,,"Length(Substring('abc', 5))",null,,"eval: InvalidOperatorArgument: Expected Length(List<T>) or Length(String), Found Length(null )"
+cqf-java-harness,CqlStringOperatorsTest/Length/LengthNullFromSubstring,error,core,False,,"Length(Substring('abc', 5))",null,,"eval: InvalidOperatorArgument: Expected Length(List<T>) or Length(String), Found Length(null )"
+cql-execution,CqlStringOperatorsTest/Length/LengthNullFromSubstring,error,core,False,,"Length(Substring('abc', 5))",null,,"eval: Encountered unexpected error during execution.
+
+	Error Message:	Cannot read properties of undefined (reading 'type')
+	CQL Library:	CqlTest|1.0.0
+	Expression:	Length
+"
+cqf-java-exec,CqlStringOperatorsTest/MatchesFull/MatchesFullTrue,error,v2,False,,"MatchesFull('N8000123123', 'N[0-9]{10}')",true,,"translate: Could not resolve call to operator MatchesFull with signature (System.String, System.String)."
+cqf-java-harness,CqlStringOperatorsTest/MatchesFull/MatchesFullTrue,error,v2,False,,"MatchesFull('N8000123123', 'N[0-9]{10}')",true,,"translate: Could not resolve call to operator MatchesFull with signature (System.String, System.String)."
+cql-execution,CqlStringOperatorsTest/MatchesFull/MatchesFullTrue,error,v2,False,,"MatchesFull('N8000123123', 'N[0-9]{10}')",true,,"translate: translator: Could not resolve call to operator MatchesFull with signature (System.String, System.String)."
+firely-cql,CqlStringOperatorsTest/MatchesFull/MatchesFullTrue,error,v2,False,,"MatchesFull('N8000123123', 'N[0-9]{10}')",true,,"translate: Could not resolve call to operator MatchesFull with signature (String, String)."
+firely-elm,CqlStringOperatorsTest/MatchesFull/MatchesFullTrue,error,v2,False,,"MatchesFull('N8000123123', 'N[0-9]{10}')",true,,"translate: translator: Could not resolve call to operator MatchesFull with signature (System.String, System.String)."
+octofhir-cql,CqlStringOperatorsTest/MatchesFull/MatchesFullTrue,error,v2,False,,"MatchesFull('N8000123123', 'N[0-9]{10}')",true,,"eval: UndefinedFunction { name: ""MatchesFull"" }"
+cqf-java-exec,CqlStringOperatorsTest/MatchesFull/MatchesFullFalse,error,v2,False,,"MatchesFull('N8000123123', 'N[0-9]{8}')",false,,"translate: Could not resolve call to operator MatchesFull with signature (System.String, System.String)."
+cqf-java-harness,CqlStringOperatorsTest/MatchesFull/MatchesFullFalse,error,v2,False,,"MatchesFull('N8000123123', 'N[0-9]{8}')",false,,"translate: Could not resolve call to operator MatchesFull with signature (System.String, System.String)."
+cql-execution,CqlStringOperatorsTest/MatchesFull/MatchesFullFalse,error,v2,False,,"MatchesFull('N8000123123', 'N[0-9]{8}')",false,,"translate: translator: Could not resolve call to operator MatchesFull with signature (System.String, System.String)."
+firely-cql,CqlStringOperatorsTest/MatchesFull/MatchesFullFalse,error,v2,False,,"MatchesFull('N8000123123', 'N[0-9]{8}')",false,,"translate: Could not resolve call to operator MatchesFull with signature (String, String)."
+firely-elm,CqlStringOperatorsTest/MatchesFull/MatchesFullFalse,error,v2,False,,"MatchesFull('N8000123123', 'N[0-9]{8}')",false,,"translate: translator: Could not resolve call to operator MatchesFull with signature (System.String, System.String)."
+octofhir-cql,CqlStringOperatorsTest/MatchesFull/MatchesFullFalse,error,v2,False,,"MatchesFull('N8000123123', 'N[0-9]{8}')",false,,"eval: UndefinedFunction { name: ""MatchesFull"" }"
+cqf-java-exec,CqlStringOperatorsTest/MatchesFull/MatchesFullNull,error,v2,False,,"MatchesFull('ABC', null)",null,,"translate: Could not resolve call to operator MatchesFull with signature (System.String, System.Any)."
+cqf-java-harness,CqlStringOperatorsTest/MatchesFull/MatchesFullNull,error,v2,False,,"MatchesFull('ABC', null)",null,,"translate: Could not resolve call to operator MatchesFull with signature (System.String, System.Any)."
+cql-execution,CqlStringOperatorsTest/MatchesFull/MatchesFullNull,error,v2,False,,"MatchesFull('ABC', null)",null,,"translate: translator: Could not resolve call to operator MatchesFull with signature (System.String, System.Any)."
+firely-cql,CqlStringOperatorsTest/MatchesFull/MatchesFullNull,error,v2,False,,"MatchesFull('ABC', null)",null,,"translate: Could not resolve call to operator MatchesFull with signature (String, Any)."
+firely-elm,CqlStringOperatorsTest/MatchesFull/MatchesFullNull,error,v2,False,,"MatchesFull('ABC', null)",null,,"translate: translator: Could not resolve call to operator MatchesFull with signature (System.String, System.Any)."
+octofhir-cql,CqlStringOperatorsTest/MatchesFull/MatchesFullNull,error,v2,False,,"MatchesFull('ABC', null)",null,,"eval: UndefinedFunction { name: ""MatchesFull"" }"
+octofhir-cql,CqlStringOperatorsTest/PositionOf/PositionOfNonAscii,fail,core,False,,"PositionOf('g', 'µg')",1,2,
+firely-cql,CqlStringOperatorsTest/ReplaceMatches/ReplaceMatchesSpaces,fail,core,True,,"ReplaceMatches('All that glitters is not gold', '\\s', '\\$')",'All$that$glitters$is$not$gold','All\\$that\\$glitters\\$is\\$not\\$gold',
+firely-elm,CqlStringOperatorsTest/ReplaceMatches/ReplaceMatchesSpaces,fail,core,True,,"ReplaceMatches('All that glitters is not gold', '\\s', '\\$')",'All$that$glitters$is$not$gold','All\\$that\\$glitters\\$is\\$not\\$gold',
+firely-cql,CqlStringOperatorsTest/SplitOnMatches/SplitOnMatchesNull,error,core,False,,"SplitOnMatches(null, ',')",null,,"translate: Could not resolve call to operator SplitOnMatches with signature (Any, String)."
+firely-elm,CqlStringOperatorsTest/SplitOnMatches/SplitOnMatchesNull,error,core,False,,"SplitOnMatches(null, ',')",null,,"compile: CqlException`1: Exception occurred during expression building.
+	Expression Path #FANUNIeT:
+	* LibrarySet
+	* Library named 'T2003-1.0.0'"
+firely-cql,CqlStringOperatorsTest/SplitOnMatches/SplitOnMatchesComma,error,core,False,,"SplitOnMatches('A,B,C', ',')","{'A', 'B', 'C'}",,"translate: Could not resolve call to operator SplitOnMatches with signature (String, String)."
+firely-elm,CqlStringOperatorsTest/SplitOnMatches/SplitOnMatchesComma,error,core,False,,"SplitOnMatches('A,B,C', ',')","{'A', 'B', 'C'}",,"compile: CqlException`1: Exception occurred during expression building.
+	Expression Path #HPYYWCWO:
+	* LibrarySet
+	* Library named 'T2004-1.0.0'"
+firely-cql,CqlStringOperatorsTest/SplitOnMatches/SplitOnMatchesRegex,error,core,False,,"SplitOnMatches('A1B2C', '[0-9]')","{'A', 'B', 'C'}",,"translate: Could not resolve call to operator SplitOnMatches with signature (String, String)."
+firely-elm,CqlStringOperatorsTest/SplitOnMatches/SplitOnMatchesRegex,error,core,False,,"SplitOnMatches('A1B2C', '[0-9]')","{'A', 'B', 'C'}",,"compile: CqlException`1: Exception occurred during expression building.
+	Expression Path #ZfMIMQMA:
+	* LibrarySet
+	* Library named 'T2005-1.0.0'"
+firely-cql,CqlStringOperatorsTest/SplitOnMatches/SplitOnMatchesNotFound,error,core,False,,"SplitOnMatches('ABC', ',')",{'ABC'},,"translate: Could not resolve call to operator SplitOnMatches with signature (String, String)."
+firely-elm,CqlStringOperatorsTest/SplitOnMatches/SplitOnMatchesNotFound,error,core,False,,"SplitOnMatches('ABC', ',')",{'ABC'},,"compile: CqlException`1: Exception occurred during expression building.
+	Expression Path #BXBXEZiQ:
+	* LibrarySet
+	* Library named 'T2006-1.0.0'"
+cqf-java-exec,CqlStringOperatorsTest/Substring/SubstringEmptyAnd0,fail,core,True,disputed-expected,"Substring('', 0)",'',null,
+cqf-java-harness,CqlStringOperatorsTest/Substring/SubstringEmptyAnd0,fail,core,True,disputed-expected,"Substring('', 0)",'',null,
+cql-execution,CqlStringOperatorsTest/Substring/SubstringEmptyAnd0,fail,core,True,disputed-expected,"Substring('', 0)",'',null,
+firely-cql,CqlStringOperatorsTest/Substring/SubstringEmptyAnd0,fail,core,True,disputed-expected,"Substring('', 0)",'',null,
+firely-elm,CqlStringOperatorsTest/Substring/SubstringEmptyAnd0,fail,core,True,disputed-expected,"Substring('', 0)",'',null,
+octofhir-cql,CqlStringOperatorsTest/Substring/SubstringEmptyAnd0,fail,core,True,disputed-expected,"Substring('', 0)",'',null,
+cqf-java-exec,CqlStringOperatorsTest/toString tests/DateTimeToString2,fail,core,True,runner-limitation,"ToString(DateTime(2000, 1, 1, 15, 25, 25, 300))",'2000-01-01T15:25:25.300','2000-01-01T15:25:25.300+00:00',
+cqf-java-harness,CqlStringOperatorsTest/toString tests/DateTimeToString2,fail,core,True,runner-limitation,"ToString(DateTime(2000, 1, 1, 15, 25, 25, 300))",'2000-01-01T15:25:25.300','2000-01-01T15:25:25.300+00:00',
+cql-execution,CqlStringOperatorsTest/toString tests/DateTimeToString2,fail,core,True,runner-limitation,"ToString(DateTime(2000, 1, 1, 15, 25, 25, 300))",'2000-01-01T15:25:25.300','2000-01-01T15:25:25.300+00:00',
+octofhir-cql,CqlTypeOperatorsTest/As/CastAsQuantity,error,core,False,engine-skip,cast 45.5 'g' as System.Quantity,45.5 'g',,"eval: CastError { from_type: ""Quantity"", to_type: ""System"", message: ""run-time type does not match"" }"
+cql-execution,CqlTypeOperatorsTest/Is/IsAny3,fail,core,False,,{} is Any,true,false,
+cql-execution,CqlTypeOperatorsTest/Is/IsAny4,fail,core,False,,"{ 'x', 'y' } is Any",true,false,
+cql-execution,CqlTypeOperatorsTest/Is/IsAny5,fail,core,False,,"Interval[1,2] is Any",true,false,
+cql-execution,CqlTypeOperatorsTest/Is/IsIntervalFalse,fail,core,False,,"Interval[1,2] is Interval<Time>",false,null,
+firely-cql,CqlTypeOperatorsTest/Is/IsIntervalTrue2,fail,core,False,,"Interval[1,2] is Interval<Any>",true,false,
+firely-elm,CqlTypeOperatorsTest/Is/IsIntervalTrue2,fail,core,False,,"Interval[1,2] is Interval<Any>",true,false,
+cql-execution,CqlTypeOperatorsTest/ToChars/StringToChars,fail,core,False,,ToChars('abc123'),"{ 'a', 'b', 'c', '1', '2', '3' }",null,
+firely-cql,CqlTypeOperatorsTest/ToChars/StringToChars,error,core,False,,ToChars('abc123'),"{ 'a', 'b', 'c', '1', '2', '3' }",,translate: Could not resolve call to operator ToChars with signature (String).
+firely-elm,CqlTypeOperatorsTest/ToChars/StringToChars,error,core,False,,ToChars('abc123'),"{ 'a', 'b', 'c', '1', '2', '3' }",,"compile: CqlException`1: Exception occurred during expression building.
+	Expression Path #hBhIfKbB:
+	* LibrarySet
+	* Library named 'T2067-1.0.0'"
+cql-execution,CqlTypeOperatorsTest/ToChars/EmptyStringToChars,lenient,core,False,,ToChars(''),{},null,null-for-empty-list
+firely-cql,CqlTypeOperatorsTest/ToChars/EmptyStringToChars,error,core,False,,ToChars(''),{},,translate: Could not resolve call to operator ToChars with signature (String).
+firely-elm,CqlTypeOperatorsTest/ToChars/EmptyStringToChars,error,core,False,,ToChars(''),{},,"compile: CqlException`1: Exception occurred during expression building.
+	Expression Path #BYRVDRiL:
+	* LibrarySet
+	* Library named 'T2068-1.0.0'"
+firely-cql,CqlTypeOperatorsTest/ToChars/NullToChars,error,core,False,,ToChars(null),null,,translate: Could not resolve call to operator ToChars with signature (Any).
+firely-elm,CqlTypeOperatorsTest/ToChars/NullToChars,error,core,False,,ToChars(null),null,,"compile: CqlException`1: Exception occurred during expression building.
+	Expression Path #BSjMWSPS:
+	* LibrarySet
+	* Library named 'T2069-1.0.0'"
+cqf-java-exec,CqlTypeOperatorsTest/ToDate/ToDateIgnoresTime,fail,core,False,,ToDate('2014-01-01T12:05:05.955'),@2014-01-01,null,
+cqf-java-harness,CqlTypeOperatorsTest/ToDate/ToDateIgnoresTime,fail,core,False,,ToDate('2014-01-01T12:05:05.955'),@2014-01-01,null,
+cql-execution,CqlTypeOperatorsTest/ToDate/ToDateIgnoresTime,fail,core,False,,ToDate('2014-01-01T12:05:05.955'),@2014-01-01,null,
+octofhir-cql,CqlTypeOperatorsTest/ToDate/ToDateIgnoresTime,fail,core,False,,ToDate('2014-01-01T12:05:05.955'),@2014-01-01,null,
+octofhir-cql,CqlTypeOperatorsTest/ToRatio/StringMalformedToRatio,error,core,False,,ToRatio('1.0 \'mg\';2.0 \'mg\''),null,,"eval: ConversionError { from_type: ""String"", to_type: ""Ratio"" }"
+cql-execution,CqlTypeOperatorsTest/ToLong/StringNeg1ToLong,fail,core,False,,ToLong('-1'),-1L,null,
+cqf-java-exec,CqlTypeOperatorsTest/ToTime/ToTime2,fail,core,True,engine-skip,ToTime('T14:30:00.0+05:30'),@T14:30:00.000,null,
+cqf-java-harness,CqlTypeOperatorsTest/ToTime/ToTime2,fail,core,True,engine-skip,ToTime('T14:30:00.0+05:30'),@T14:30:00.000,null,
+cqf-java-exec,CqlTypeOperatorsTest/ToTime/ToTime3,fail,core,True,engine-skip,ToTime('T14:30:00.0-05:45'),@T14:30:00.000,null,
+cqf-java-harness,CqlTypeOperatorsTest/ToTime/ToTime3,fail,core,True,engine-skip,ToTime('T14:30:00.0-05:45'),@T14:30:00.000,null,
+cqf-java-exec,CqlTypeOperatorsTest/ToTime/ToTime4,fail,core,True,engine-skip,ToTime('T14:30:00.0Z'),@T14:30:00.000,null,
+cqf-java-harness,CqlTypeOperatorsTest/ToTime/ToTime4,fail,core,True,engine-skip,ToTime('T14:30:00.0Z'),@T14:30:00.000,null,
+cql-execution,CqlTypesTest/DateTime/DateTimeNull,fail,core,True,,DateTime(null),null,DateTime {  },
+cql-execution,CqlTypesTest/DateTime/DateTimeUpperBoundExcept,fail,core,True,,"DateTime(10000, 12, 31, 23, 59, 59, 999)",error (invalid=true),@10000-12-31T23:59:59.999+00:00,"expected an error (invalid=true), got a value"
+cql-execution,CqlTypesTest/DateTime/DateTimeLowerBoundExcept,fail,core,True,,"DateTime(0000, 1, 1, 0, 0, 0, 0)",error (invalid=true),@T00:00:00.000,"expected an error (invalid=true), got a value"
+cqf-java-exec,CqlTypesTest/DateTime/DateTimeUncertain,fail,core,True,engine-skip,"days between DateTime(2015, 2, 10) and DateTime(2015, 3)","Interval [ 18, 49 ]","Interval[19, 49]",
+cqf-java-harness,CqlTypesTest/DateTime/DateTimeUncertain,fail,core,True,engine-skip,"days between DateTime(2015, 2, 10) and DateTime(2015, 3)","Interval [ 18, 49 ]","Interval[19, 49]",
+firely-cql,CqlTypesTest/DateTime/DateTimeUncertain,fail,core,True,engine-skip,"days between DateTime(2015, 2, 10) and DateTime(2015, 3)","Interval [ 18, 49 ]",19,
+firely-elm,CqlTypesTest/DateTime/DateTimeUncertain,fail,core,True,engine-skip,"days between DateTime(2015, 2, 10) and DateTime(2015, 3)","Interval [ 18, 49 ]",19,
+firely-cql,CqlTypesTest/DateTime/DateTimeMillisParsing4Digits,error,core,False,,millisecond from @2017-12-21T02:00:00.1234,123,,translate: Unparseable date/time literal '2017-12-21T02:00:00.1234'.
+octofhir-cql,CqlTypesTest/DateTime/DateTimeMillisParsing4Digits,fail,core,False,,millisecond from @2017-12-21T02:00:00.1234,123,1234,
+cql-execution,CqlTypesTest/Long/LongUpperBoundExcept,fail,core,False,,9223372036854775808L,error (invalid=true),9223372036854775808L,"expected an error (invalid=true), got a value"
+firely-elm,CqlTypesTest/Long/LongUpperBoundExcept,fail,core,False,,9223372036854775808L,error (invalid=true),null,"expected an error (invalid=true), got a value"
+cqf-java-exec,CqlTypesTest/Quantity/QuantityFractionalTooBig,fail,core,True,,5.999999999 'g',5.999999999 'g',5.99999999 'g',
+cqf-java-harness,CqlTypesTest/Quantity/QuantityFractionalTooBig,fail,core,True,,5.999999999 'g',5.999999999 'g',5.99999999 'g',
+octofhir-cql,CqlTypesTest/Time/TimeMillisParsing,error,core,True,,@T23:59:59.10000,@T23:59:59.100,,"translate: CQL0012: an expression, found `@` (line 6, column 1)"
+firely-cql,ValueLiteralsAndSelectors/Integer/Integer10Pow9,lenient,core,True,,"Power(10,9)",1000000000,1000000000.0,numeric-type
+firely-elm,ValueLiteralsAndSelectors/Integer/Integer10Pow9,lenient,core,True,,"Power(10,9)",1000000000,1000000000.0,numeric-type
+firely-cql,ValueLiteralsAndSelectors/Integer/IntegerPos10Pow9,lenient,core,True,,"+Power(10,9)",1000000000,1000000000.0,numeric-type
+firely-elm,ValueLiteralsAndSelectors/Integer/IntegerPos10Pow9,lenient,core,True,,"+Power(10,9)",1000000000,1000000000.0,numeric-type
+firely-cql,ValueLiteralsAndSelectors/Integer/IntegerNeg10Pow9,lenient,core,True,,"-Power(10,9)",-1000000000,-1000000000.0,numeric-type
+firely-elm,ValueLiteralsAndSelectors/Integer/IntegerNeg10Pow9,error,core,True,,"-Power(10,9)",-1000000000,,"compile: CqlException`1: Cannot convert System.Nullable`1[System.Decimal] to System.Nullable`1[System.Int32].
+	Expression Path #FfJEZLEO:
+	* LibrarySet
+	* Library named 'T2167-1.0.0'"
+firely-cql,ValueLiteralsAndSelectors/Integer/Integer2Pow31ToZero1IntegerMaxValue,lenient,core,True,,"Power(2,30)-1+Power(2,30)",2147483647,2147483647.0,numeric-type
+firely-elm,ValueLiteralsAndSelectors/Integer/Integer2Pow31ToZero1IntegerMaxValue,error,core,True,,"Power(2,30)-1+Power(2,30)",2147483647,,"compile: CqlException`1: Cannot convert System.Nullable`1[System.Decimal] to System.Nullable`1[System.Int32].
+	Expression Path #EARURLQC:
+	* LibrarySet
+	* Library named 'T2168-1.0.0'"
+firely-cql,ValueLiteralsAndSelectors/Integer/IntegerPos2Pow31ToZero1IntegerMaxValue,lenient,core,True,,"+Power(2,30)-1+Power(2,30)",2147483647,2147483647.0,numeric-type
+firely-elm,ValueLiteralsAndSelectors/Integer/IntegerPos2Pow31ToZero1IntegerMaxValue,error,core,True,,"+Power(2,30)-1+Power(2,30)",2147483647,,"compile: CqlException`1: Cannot convert System.Nullable`1[System.Decimal] to System.Nullable`1[System.Int32].
+	Expression Path #FiXGWegA:
+	* LibrarySet
+	* Library named 'T2169-1.0.0'"
+firely-cql,ValueLiteralsAndSelectors/Integer/IntegerNeg2Pow31ToZero1,lenient,core,True,,"-Power(2,30)+1-Power(2,30)",-2147483647,-2147483647.0,numeric-type
+firely-elm,ValueLiteralsAndSelectors/Integer/IntegerNeg2Pow31ToZero1,error,core,True,,"-Power(2,30)+1-Power(2,30)",-2147483647,,"compile: CqlException`1: Cannot convert System.Nullable`1[System.Decimal] to System.Nullable`1[System.Int32].
+	Expression Path #BAPWbggM:
+	* LibrarySet
+	* Library named 'T2170-1.0.0'"
+cql-execution,ValueLiteralsAndSelectors/Integer/Integer2Pow31,fail,core,True,,2147483648,error (invalid=true),2147483648,"expected an error (invalid=true), got a value"
+firely-elm,ValueLiteralsAndSelectors/Integer/Integer2Pow31,fail,core,True,,2147483648,error (invalid=true),null,"expected an error (invalid=true), got a value"
+cql-execution,ValueLiteralsAndSelectors/Integer/IntegerPos2Pow31,fail,core,True,,+2147483648,error (invalid=true),2147483648,"expected an error (invalid=true), got a value"
+firely-elm,ValueLiteralsAndSelectors/Integer/IntegerPos2Pow31,fail,core,True,,+2147483648,error (invalid=true),null,"expected an error (invalid=true), got a value"
+firely-cql,ValueLiteralsAndSelectors/Integer/IntegerNeg2Pow31IntegerMinValue,lenient,core,True,,"-Power(2,30)-Power(2,30)",-2147483648,-2147483648.0,numeric-type
+firely-elm,ValueLiteralsAndSelectors/Integer/IntegerNeg2Pow31IntegerMinValue,error,core,True,,"-Power(2,30)-Power(2,30)",-2147483648,,"compile: CqlException`1: Cannot convert System.Nullable`1[System.Decimal] to System.Nullable`1[System.Int32].
+	Expression Path #DVjEfeEY:
+	* LibrarySet
+	* Library named 'T2173-1.0.0'"
+cql-execution,ValueLiteralsAndSelectors/Integer/Integer2Pow31ToInf1,fail,core,True,,2147483649,error (invalid=true),2147483649,"expected an error (invalid=true), got a value"
+firely-elm,ValueLiteralsAndSelectors/Integer/Integer2Pow31ToInf1,fail,core,True,,2147483649,error (invalid=true),null,"expected an error (invalid=true), got a value"
+cql-execution,ValueLiteralsAndSelectors/Integer/IntegerPos2Pow31ToInf1,fail,core,True,,+2147483649,error (invalid=true),2147483649,"expected an error (invalid=true), got a value"
+firely-elm,ValueLiteralsAndSelectors/Integer/IntegerPos2Pow31ToInf1,fail,core,True,,+2147483649,error (invalid=true),null,"expected an error (invalid=true), got a value"
+cql-execution,ValueLiteralsAndSelectors/Integer/IntegerNeg2Pow31ToInf1,fail,core,True,disputed-expected,-2147483649,error (invalid=true),-2147483649,"expected an error (invalid=true), got a value"
+cql-execution,ValueLiteralsAndSelectors/Decimal/Decimal2Pow31,fail,core,True,,"Power(2.0,30.0)+Power(2.0,30.0)",2147483648.0,null,
+cql-execution,ValueLiteralsAndSelectors/Decimal/DecimalPos2Pow31,fail,core,True,,"+Power(2.0,30.0)+Power(2.0,30.0)",2147483648.0,null,
+cql-execution,ValueLiteralsAndSelectors/Decimal/Decimal2Pow31ToInf1,fail,core,True,,"Power(2.0,30.0)+1.0+Power(2.0,30.0)",2147483649.0,null,
+cql-execution,ValueLiteralsAndSelectors/Decimal/DecimalPos2Pow31ToInf1,fail,core,True,,"+Power(2.0,30.0)+1.0+Power(2.0,30.0)",2147483649.0,null,
+cql-execution,ValueLiteralsAndSelectors/Decimal/DecimalNeg2Pow31ToInf1,fail,core,True,,"-Power(2.0,30.0)-1.0-Power(2.0,30.0)",-2147483649.0,null,
+firely-elm,ValueLiteralsAndSelectors/Decimal/DecimalNegOneStep,error,core,True,,"-Power(10,-8)",-0.00000001,,"compile: CqlException`1: Cannot convert System.Nullable`1[System.Decimal] to System.Nullable`1[System.Int32].
+	Expression Path #EjYQiGSZ:
+	* LibrarySet
+	* Library named 'T2203-1.0.0'"
+firely-elm,ValueLiteralsAndSelectors/Decimal/DecimalNegTenStep,error,core,True,,"-Power(10,-7)",-0.0000001,,"compile: CqlException`1: Cannot convert System.Nullable`1[System.Decimal] to System.Nullable`1[System.Int32].
+	Expression Path #MAYZZRJU:
+	* LibrarySet
+	* Library named 'T2209-1.0.0'"
+cqf-java-exec,ValueLiteralsAndSelectors/Decimal/DecimalTenthStep,fail,core,True,disputed-expected;engine-skip,0.000000001,error (invalid=true),0.000000001,"expected an error (invalid=true), got a value"
+cqf-java-harness,ValueLiteralsAndSelectors/Decimal/DecimalTenthStep,fail,core,True,disputed-expected;engine-skip,0.000000001,error (invalid=true),0.000000001,"expected an error (invalid=true), got a value"
+cql-execution,ValueLiteralsAndSelectors/Decimal/DecimalTenthStep,fail,core,True,disputed-expected;engine-skip,0.000000001,error (invalid=true),0.000000001,"expected an error (invalid=true), got a value"
+firely-elm,ValueLiteralsAndSelectors/Decimal/DecimalTenthStep,fail,core,True,disputed-expected;engine-skip,0.000000001,error (invalid=true),0.000000001,"expected an error (invalid=true), got a value"
+cqf-java-exec,ValueLiteralsAndSelectors/Decimal/DecimalPosTenthStep,fail,core,True,disputed-expected;engine-skip,+0.000000001,error (invalid=true),0.000000001,"expected an error (invalid=true), got a value"
+cqf-java-harness,ValueLiteralsAndSelectors/Decimal/DecimalPosTenthStep,fail,core,True,disputed-expected;engine-skip,+0.000000001,error (invalid=true),0.000000001,"expected an error (invalid=true), got a value"
+cql-execution,ValueLiteralsAndSelectors/Decimal/DecimalPosTenthStep,fail,core,True,disputed-expected;engine-skip,+0.000000001,error (invalid=true),0.000000001,"expected an error (invalid=true), got a value"
+firely-elm,ValueLiteralsAndSelectors/Decimal/DecimalPosTenthStep,fail,core,True,disputed-expected;engine-skip,+0.000000001,error (invalid=true),0.000000001,"expected an error (invalid=true), got a value"
+cqf-java-exec,ValueLiteralsAndSelectors/Decimal/DecimalNegTenthStep,fail,core,True,disputed-expected;engine-skip,-0.000000001,error (invalid=true),-0.000000001,"expected an error (invalid=true), got a value"
+cqf-java-harness,ValueLiteralsAndSelectors/Decimal/DecimalNegTenthStep,fail,core,True,disputed-expected;engine-skip,-0.000000001,error (invalid=true),-0.000000001,"expected an error (invalid=true), got a value"
+cql-execution,ValueLiteralsAndSelectors/Decimal/DecimalNegTenthStep,fail,core,True,disputed-expected;engine-skip,-0.000000001,error (invalid=true),-0.000000001,"expected an error (invalid=true), got a value"
+firely-elm,ValueLiteralsAndSelectors/Decimal/DecimalNegTenthStep,fail,core,True,disputed-expected;engine-skip,-0.000000001,error (invalid=true),-0.000000001,"expected an error (invalid=true), got a value"
+cql-execution,ValueLiteralsAndSelectors/Decimal/Decimal10Pow28ToZeroOneStepDecimalMaxValue,fail,core,True,,10*1000000000000000000000000000.00000000-0.00000001,9999999999999999999999999999.99999999,null,
+firely-cql,ValueLiteralsAndSelectors/Decimal/Decimal10Pow28ToZeroOneStepDecimalMaxValue,error,core,True,,10*1000000000000000000000000000.00000000-0.00000001,9999999999999999999999999999.99999999,,translate: Decimal literals cannot be longer than 28 digits.
+firely-elm,ValueLiteralsAndSelectors/Decimal/Decimal10Pow28ToZeroOneStepDecimalMaxValue,fail,core,True,,10*1000000000000000000000000000.00000000-0.00000001,9999999999999999999999999999.99999999,10000000000000000000000000000.0,
+cql-execution,ValueLiteralsAndSelectors/Decimal/DecimalPos10Pow28ToZeroOneStepDecimalMaxValue,fail,core,True,,+10*1000000000000000000000000000.00000000-0.00000001,9999999999999999999999999999.99999999,null,
+firely-cql,ValueLiteralsAndSelectors/Decimal/DecimalPos10Pow28ToZeroOneStepDecimalMaxValue,error,core,True,,+10*1000000000000000000000000000.00000000-0.00000001,9999999999999999999999999999.99999999,,translate: Decimal literals cannot be longer than 28 digits.
+firely-elm,ValueLiteralsAndSelectors/Decimal/DecimalPos10Pow28ToZeroOneStepDecimalMaxValue,fail,core,True,,+10*1000000000000000000000000000.00000000-0.00000001,9999999999999999999999999999.99999999,10000000000000000000000000000.0,
+cql-execution,ValueLiteralsAndSelectors/Decimal/DecimalNeg10Pow28ToZeroOneStepDecimalMinValue,fail,core,True,,-10*1000000000000000000000000000.00000000+0.00000001,-9999999999999999999999999999.99999999,null,
+firely-cql,ValueLiteralsAndSelectors/Decimal/DecimalNeg10Pow28ToZeroOneStepDecimalMinValue,error,core,True,,-10*1000000000000000000000000000.00000000+0.00000001,-9999999999999999999999999999.99999999,,translate: Decimal literals cannot be longer than 28 digits.
+firely-elm,ValueLiteralsAndSelectors/Decimal/DecimalNeg10Pow28ToZeroOneStepDecimalMinValue,fail,core,True,,-10*1000000000000000000000000000.00000000+0.00000001,-9999999999999999999999999999.99999999,-10000000000000000000000000000.0,
+cqf-java-exec,ValueLiteralsAndSelectors/Decimal/Decimal10Pow28,fail,core,True,,10000000000000000000000000000.00000000,error (invalid=true),10000000000000000000000000000.00000000,"expected an error (invalid=true), got a value"
+cqf-java-harness,ValueLiteralsAndSelectors/Decimal/Decimal10Pow28,fail,core,True,,10000000000000000000000000000.00000000,error (invalid=true),10000000000000000000000000000.00000000,"expected an error (invalid=true), got a value"
+cql-execution,ValueLiteralsAndSelectors/Decimal/Decimal10Pow28,fail,core,True,,10000000000000000000000000000.00000000,error (invalid=true),10000000000000000000000000000.0,"expected an error (invalid=true), got a value"
+firely-elm,ValueLiteralsAndSelectors/Decimal/Decimal10Pow28,fail,core,True,,10000000000000000000000000000.00000000,error (invalid=true),10000000000000000000000000000.0,"expected an error (invalid=true), got a value"
+cqf-java-exec,ValueLiteralsAndSelectors/Decimal/DecimalPos10Pow28,fail,core,True,,+10000000000000000000000000000.00000000,error (invalid=true),10000000000000000000000000000.00000000,"expected an error (invalid=true), got a value"
+cqf-java-harness,ValueLiteralsAndSelectors/Decimal/DecimalPos10Pow28,fail,core,True,,+10000000000000000000000000000.00000000,error (invalid=true),10000000000000000000000000000.00000000,"expected an error (invalid=true), got a value"
+cql-execution,ValueLiteralsAndSelectors/Decimal/DecimalPos10Pow28,fail,core,True,,+10000000000000000000000000000.00000000,error (invalid=true),10000000000000000000000000000.0,"expected an error (invalid=true), got a value"
+firely-elm,ValueLiteralsAndSelectors/Decimal/DecimalPos10Pow28,fail,core,True,,+10000000000000000000000000000.00000000,error (invalid=true),10000000000000000000000000000.0,"expected an error (invalid=true), got a value"
+cqf-java-exec,ValueLiteralsAndSelectors/Decimal/DecimalNeg10Pow28,fail,core,True,,-10000000000000000000000000000.00000000,error (invalid=true),-10000000000000000000000000000.00000000,"expected an error (invalid=true), got a value"
+cqf-java-harness,ValueLiteralsAndSelectors/Decimal/DecimalNeg10Pow28,fail,core,True,,-10000000000000000000000000000.00000000,error (invalid=true),-10000000000000000000000000000.00000000,"expected an error (invalid=true), got a value"
+cql-execution,ValueLiteralsAndSelectors/Decimal/DecimalNeg10Pow28,fail,core,True,,-10000000000000000000000000000.00000000,error (invalid=true),-10000000000000000000000000000.0,"expected an error (invalid=true), got a value"
+firely-elm,ValueLiteralsAndSelectors/Decimal/DecimalNeg10Pow28,fail,core,True,,-10000000000000000000000000000.00000000,error (invalid=true),-10000000000000000000000000000.0,"expected an error (invalid=true), got a value"
