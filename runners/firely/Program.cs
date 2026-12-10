@@ -217,7 +217,11 @@ static class P
     static string Msg(Exception ex)
     {
         while ((ex is System.Reflection.TargetInvocationException || ex is AggregateException) && ex.InnerException is not null) ex = ex.InnerException;
-        return ex.GetType().Name + ": " + ex.Message;
+        var m = ex.GetType().Name + ": " + ex.Message;
+        // a type initializer's own error is only in the inner exception
+        for (var inner = ex.InnerException; inner is not null && ex is TypeInitializationException; inner = inner.InnerException)
+            m += " <- " + inner.GetType().Name + ": " + inner.Message;
+        return m;
     }
 
     // ------------------------------------------------------------------------------------------- value -> CQL literal
