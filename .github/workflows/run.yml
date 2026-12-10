@@ -1,0 +1,112 @@
+name: run
+# Jobs per toolchain. At most 2 jobs run at a time (shared-account rule): java and rust start together; node starts
+# when java is done (it needs java's ELM); dotnet starts when java and rust are both done; score runs last, alone.
+# Every job is under 25 minutes. Engine versions are pinned in the runner manifests (pom.xml, package-lock.json,
+# *.csproj, Cargo.lock); resolved versions are uploaded as out/versions-*.json and out/deps-*.txt.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: run
+  cancel-in-progress: false
+jobs:
+  java:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: runners/cqf-java/pom.xml
+      - run: bash ci/run.sh java
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results-java
+          path: out/
+          retention-days: 30
+  rust:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            runners/octofhir/target
+          key: rust-${{ hashFiles('runners/octofhir/Cargo.lock') }}
+      - run: bash ci/run.sh rust
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results-rust
+          path: out/
+          retention-days: 30
+  node:
+    needs: java
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: results-java
+          path: elm
+      - run: bash ci/run.sh node
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results-node
+          path: out/
+          retention-days: 30
+  dotnet:
+    needs: [java, rust]
+    if: always() && needs.java.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/download-artifact@v4
+        with:
+          name: results-java
+          path: elm
+      - run: bash ci/run.sh dotnet
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results-dotnet
+          path: out/
+          retention-days: 30
+  score:
+    needs: [java, rust, node, dotnet]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: results-*
+          path: raw
+          merge-multiple: true
+      - run: python -I score.py raw scored
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scored
+          path: scored/
+          retention-days: 30

@@ -1,0 +1,11 @@
+<settings>
+  <!-- Maven Central answers GitHub-hosted runners with HTTP 429 at times: use Google's public mirror of Central -->
+  <mirrors>
+    <mirror>
+      <id>google-maven-central</id>
+      <name>GCS Maven Central mirror</name>
+      <url>https://maven-central.storage-download.googleapis.com/maven2/</url>
+      <mirrorOf>central</mirrorOf>
+    </mirror>
+  </mirrors>
+</settings>

@@ -1,0 +1,16 @@
+# Runner for octofhir-cql (pure-Rust CQL parser, ELM translator and evaluator; crates.io 0.2.5 = latest release,
+# 2026-11-06, checked 2026-12-10). Built on GitHub Actions only.
+[package]
+name = "octofhir-runner"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+octofhir-cql = { version = "=0.2.5", default-features = false }
+bigdecimal = "0.4.7"
+chrono = "0.4"
+serde_json = "1"
+
+[profile.release]
+debug = false

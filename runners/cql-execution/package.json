@@ -1,0 +1,9 @@
+{
+  "name": "cql-execution-runner",
+  "private": true,
+  "description": "Runs cql-execution on the ELM made by the reference translator (cqf-java exec profile)",
+  "type": "module",
+  "dependencies": {
+    "cql-execution": "3.3.2"
+  }
+}

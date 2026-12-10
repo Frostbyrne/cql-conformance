@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Firely CQL SDK runner. Hl7.Cql.Invocation / Hl7.Cql.Fhir 2.19.0 = latest release on NuGet (2026-11-24, checked
+       2026-12-10); Hl7.Cql.Invocation brings the SDK's own CQL-to-ELM translator (Hl7.Cql.CqlToElm), the ELM-to-C#
+       compiler (Hl7.Cql.CodeGeneration.NET) and the runtime. Built on GitHub Actions only. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>firely-runner</AssemblyName>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Hl7.Cql.Invocation" Version="2.19.0" />
+    <PackageReference Include="Hl7.Cql.Fhir" Version="2.19.0" />
+  </ItemGroup>
+</Project>
