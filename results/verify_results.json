@@ -1,0 +1,469 @@
+[
+ {
+  "key": "java",
+  "repo": "cqframework/clinical_quality_language",
+  "findings": [
+   {
+    "id": "F1-log-exact-power-floor",
+    "verdict": "ENGINE_BUG",
+    "in_stable_subset": false,
+    "test_ids": "none in cql-tests (same root cause as CqlArithmeticFunctionsTest/Ln/Ln1000, Ln1000D)",
+    "repro": "Standalone Java against org.cqframework engine-jvm + cql-to-elm-jvm 5.8.0 (pinned = latest release; main unchanged in LogEvaluator.kt / DecimalHelper.verifyPrecision), CqlCompilerOptions.defaultOptions(), CqlEngine(Environment(lm)).evaluate, TZ=UTC: Log(1000, 10) => 2.99999999; Log(1000000, 10) => 5.99999999; Log(1000, 10) = 3.0 => false; Floor(Log(1000, 10)) => 2. Cause: LogEvaluator computes ln(a)/ln(b) in double (2.9999999999999996), then verifyPrecision does setScale(8, RoundingMode.FLOOR).",
+    "spec_quote": "1.5.3 Log: 'The Log operator computes the logarithm of its first argument, using the second argument as the base.' Examples: Log(16, 2) // 4.0, Log(100.0, 10.0) // 2.0. Decimal: 'implementations must support at least the 28 digits of precision and 8 digits of scale' (step size 10^-8). Unchanged in 2.0.",
+    "clinical_impact": "A log10 viral-load or titre threshold such as Log(1000, 10) >= 3 is false for exactly 1000 copies/mL.",
+    "existing": "Not reported: searched all 2006 engine issues/PRs and 209 cql-tests issues/PRs (titles and bodies) for Log/FLOOR/RoundingMode/2.9999/Ln1000. Ln1000/Ln1000D are in the engine's CQLOperationsR4Test SKIP set with no reason and no linked issue."
+   },
+   {
+    "id": "F2-floor-scale-reduction-sign-asymmetry",
+    "verdict": "ENGINE_BUG",
+    "in_stable_subset": true,
+    "test_ids": "CqlArithmeticFunctionsTest/Ln/Ln1000, Ln1000D (stable; in engine SKIP; every other engine in the matrix passes)",
+    "repro": "Same setup: 2.0 / 3.0 => 0.66666666 but -2.0 / 3.0 => -0.66666667, so (-2.0 / 3.0) = -(2.0 / 3.0) => false. Avg({1.0, 2.0, 2.0}) => 1.66666666 and Avg({-1.0, -2.0, -2.0}) => -1.66666667. -10 'mg' / 3 => -3.33333334 'mg'. 0.12345679 * 0.5 => 0.06172839 but -0.12345679 * 0.5 => -0.06172840. Ln(1000) => 6.90775527, so Round(Ln(1000), 8) => 6.90775527 while the suite expects 6.90775528. Cause: DecimalHelper.verifyPrecision uses setScale(8, RoundingMode.FLOOR), and the DivideEvaluator fallback is divide(\u2026, 8, RoundingMode.FLOOR).",
+    "spec_quote": "1.5.3 Decimal: 'decimal values in the range \u2026 with a step size of 10^-8'. The spec gives no rounding mode for reducing a result to 8 places, so FLOOR is a conformance gray area. But the suite's Ln1000 expectation assumes the nearest step, and Round is defined as 'traditional round \u2026 nearest'. Negate: 'returns the negative of its argument', so -(x/y) should equal (-x)/y.",
+    "clinical_impact": "Results depend on sign: a mean change from baseline of -5/3 and one of +5/3 differ in magnitude at the 8th decimal, so an equality test between them fails.",
+    "existing": "Not reported (same searches as F1). Ln1000/Ln1000D are skipped in the engine's own test harness without an issue. #1963 (open) is a different defect: Quantity/Quantity divide keeps the operands' significant figures."
+   },
+   {
+    "id": "F3-exp-unbounded-scale",
+    "verdict": "SPEC_AMBIGUITY",
+    "in_stable_subset": false,
+    "test_ids": "none (Exp1 uses Round(Exp(1),8) and passes)",
+    "repro": "Exp(1) => 2.718281828459045090795598298427648842334747314453125 (the exact binary expansion of a double; 51 decimal places). Exp(1) = 2.71828183 => false. ExpEvaluator skips verifyPrecision, which Ln, Log and Divide apply.",
+    "spec_quote": "1.5.3 Decimal: 'implementations must support at least the 28 digits of precision and 8 digits of scale, but may support more precise values.'",
+    "clinical_impact": "Equality with Exp() results depends on double-to-decimal noise digits.",
+    "existing": "Not reported. Weak: the spec allows extra precision. Mention only as an inconsistency."
+   },
+   {
+    "id": "F4-quantity-literal-scale9-floored",
+    "verdict": "SPEC_AMBIGUITY",
+    "in_stable_subset": true,
+    "test_ids": "CqlTypesTest/Quantity/QuantityFractionalTooBig",
+    "repro": "5.999999999 'g' => 5.99999999 'g', but the Decimal literal 5.999999999 keeps all 9 digits. 5.999999999 'g' = 5.99999999 'g' => true while 5.999999999 = 5.99999999 => false. 0.123456789 'mg' => 0.12345678 'mg'.",
+    "spec_quote": "Decimal scale 8 (see above). The expected output is disputed.",
+    "clinical_impact": "Minor: dose quantities rarely carry 9 decimals.",
+    "existing": "cql-tests#192 (open) disputes this fixture against DecimalTenthStep. #192 says Java accepts scale-9 literals, but Java actually floors Quantity values to scale 8. Context only; do not file."
+   },
+   {
+    "id": "L1-integer-long-overflow-wraps",
+    "verdict": "DUPLICATE",
+    "in_stable_subset": false,
+    "test_ids": "Abs/AbsMinIntegerOverflow, AbsMinLongOverflow, Add/AddIntegerOverflow, Multiply/MultiplyIntegerOverflow, Negate/*Overflow, Subtract/SubtractIntegerOverflow",
+    "repro": "Reproduced in the matrix: Abs(minimum Integer) => -2147483648; (maximum Integer)*2 => -2",
+    "existing": "engine #1912 (closed as completed 2026-12-07; fix on main, after 5.8.0)"
+   },
+   {
+    "id": "L2-calendar-vs-ucum-unit-comparison",
+    "verdict": "DUPLICATE",
+    "in_stable_subset": true,
+    "test_ids": "CqlComparisonOperatorsTest/Unit Comparison/* (TestWeekEqualDays, TestSecondEqualMilliseconds, TestYearEquivalentMonths, \u2026)",
+    "repro": "1 week = 7 days => null; 1 second = 1000 milliseconds => null; 1 year ~ 12 months => false",
+    "existing": "engine #1763 (closed as completed 2026-12-08), #1760/#1761/#1762 (closed as duplicates)"
+   },
+   {
+    "id": "L3-max-interval-null-null",
+    "verdict": "DUPLICATE",
+    "in_stable_subset": false,
+    "test_ids": "Overlaps/TestMaxIntervalOverlapsTrue, Starts/TestMaxIntervalStartsFalse, Ends/TestMaxIntervalEndsFalse, Union/TestUnionMaxInterval, In/TestIntegerInMaxIntervalTrue, ProperlyIncludes/NullBoundariesProperlyIncludesIntegerInterval, PointFrom/TestPointFromMaxIntervalError",
+    "repro": "Interval[null,null] evaluates to null",
+    "existing": "engine #1850 (closed 2026-12-09, PR #1960 merged), #1794 (point from), #1856 open (typing); MeetsAfterNull disputed in cql-tests #180/#181/#188"
+   },
+   {
+    "id": "L4-uncertainty-intervals",
+    "verdict": "DUPLICATE",
+    "in_stable_subset": true,
+    "test_ids": "Uncertainty tests/DateTimeDurationBetweenUncertainInterval2, Add, Subtract, Multiply, Div; CqlTypesTest/DateTime/DateTimeUncertain",
+    "repro": "months between DateTime(2005) and DateTime(2006, 5) => Interval[5, 16] (expected [4, 16])",
+    "existing": "KNOWN_SKIPPED in the engine SKIP set; engine #1938 and #1930 (closed, fixed on main)"
+   },
+   {
+    "id": "L5-decimal-literal-limits",
+    "verdict": "DUPLICATE",
+    "in_stable_subset": true,
+    "test_ids": "ValueLiteralsAndSelectors/Decimal/Decimal10Pow28, DecimalPos/Neg10Pow28, DecimalTenthStep family",
+    "repro": "Accepts 10000000000000000000000000000.00000000 and 0.000000001",
+    "existing": "engine #1956 (open, translator diagnostic); cql-tests #145/#153/#192 (disputed)"
+   },
+   {
+    "id": "L6-untyped-null-equal-ambiguous",
+    "verdict": "DUPLICATE",
+    "in_stable_subset": false,
+    "test_ids": "Equal/SimpleEqUntypedNullNull, Not Equal/SimpleNotEqUntypedNullNull, Equivalent/EquivUntypedNullNull, NotEquivalent/NotEquivalentNullNull",
+    "repro": "Translator: Call to operator Equal(System.Any, System.Any) is ambiguous (same translator gives the same error for cql-execution and Firely-ELM)",
+    "existing": "engine #435 (open, by brynrhodes)"
+   },
+   {
+    "id": "L7-empty-list-equality",
+    "verdict": "DUPLICATE",
+    "in_stable_subset": true,
+    "test_ids": "CqlListOperatorsTest/Equal/EqualEmptyListAndEmptyList, NotEqual/NotEqualEmptyAndEmpty",
+    "repro": "{} = {} => null; List<Integer>{} = List<Integer>{} => null (Java only; other engines return true)",
+    "existing": "engine #1721 (closed: 'test is in error'), PR #1793 closed unmerged; cql-tests #129 / PR #130 open. Suite dispute, not new."
+   },
+   {
+    "id": "L8-other-matrix-failures",
+    "verdict": "DUPLICATE",
+    "in_stable_subset": false,
+    "test_ids": "Tuple*MixedNull*, Skip*, Combine*, LastPositionOf*, ToDateIgnoresTime, Length null, TimeProperContainsStart/TimeProperInStart, ProperContains/ProperIn list cases, DateDifferenceWeeksAcrossSunday, Multiply1CMBy2CM, TruncatedDivide Quantity, ToTime2-4",
+    "repro": "See results/2026-12-10/details.csv",
+    "existing": "engine #1937, #1915, #1916, #1917, #1918, #2010/#1976, #1854, #1851/PR #1944, #1788, #1773, #1860/#871; ToTime2-4 in the engine SKIP set plus cql-tests #115/#164"
+   }
+  ],
+  "ai_policy": "cqframework/clinical_quality_language has no written AI-contribution policy. CONTRIBUTING, CHANGE_MANAGEMENT.md, code_of_conduct.md and README contain no AI, LLM or generated-content text. The repo does ship AGENTS.md, with CLAUDE.md pointing to it: \"This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.\" So AI-assisted work is expected, with no disclosure rule. The bug template asks for: What happened / What did you expect / How can we reproduce it / Environment / Anything else. The required AI disclosure footer is included anyway.",
+  "action": "new_issue",
+  "existing_issue_url": "",
+  "issue_title": "Decimal results are cut to 8 places with RoundingMode.FLOOR: Log(1000, 10) is 2.99999999, and -(2.0/3.0) differs from -2.0/3.0",
+  "issue_body": "## What happened?\n\n`DecimalHelper.verifyPrecision` reduces every Decimal result with more than 8 decimal places using `setScale(8, RoundingMode.FLOOR)`, which rounds toward negative infinity. `DivideEvaluator`'s fallback does the same (`divide(..., 8, RoundingMode.FLOOR)`). `LogEvaluator` and `LnEvaluator` first compute in `double`, so a result that should be exact (or lie just above a 10^-8 step) comes back one step low. Because FLOOR rounds toward negative infinity, the result also depends on the sign.\n\nEngine 5.8.0 (the latest release). `LogEvaluator.kt` and `DecimalHelper.verifyPrecision` are unchanged on `main`.\n\n**1. Log of an exact power returns one step below the exact value**\n\n```cql\nlibrary Probe version '1.0.0'\ncontext Unfiltered\ndefine \"A\": Log(1000, 10)          // actual 2.99999999   expected 3.0\ndefine \"B\": Log(1000000, 10)       // actual 5.99999999   expected 6.0\ndefine \"C\": Log(1000, 10) = 3.0    // actual false        expected true\ndefine \"D\": Floor(Log(1000, 10))   // actual 2            expected 3\n```\n\n`ln(1000)/ln(10)` in `double` is `2.9999999999999996`. Reducing it to 8 places with FLOOR gives `2.99999999`. The nearest 10^-8 step is `3.00000000`.\n\n**2. The result depends on the operands' sign**\n\n```cql\ndefine \"E\": 2.0 / 3.0                          // 0.66666666\ndefine \"F\": -2.0 / 3.0                         // -0.66666667\ndefine \"G\": (-2.0 / 3.0) = -(2.0 / 3.0)        // false (expected true)\ndefine \"H\": Avg({1.0, 2.0, 2.0})               // 1.66666666\ndefine \"I\": Avg({-1.0, -2.0, -2.0})            // -1.66666667\ndefine \"J\": -10 'mg' / 3                       // -3.33333334 'mg'\ndefine \"K\": 0.12345679 * 0.5                   // 0.06172839\ndefine \"L\": -0.12345679 * 0.5                  // -0.06172840\ndefine \"M\": Ln(1000)                           // 6.90775527 (ln 1000 = 6.907755278982\u2026)\n```\n\n`Ln(1000)` being floored is why `CqlArithmeticFunctionsTest/Ln/Ln1000` and `Ln1000D` (`Round(Ln(1000), 8)`, expected `6.90775528`) fail. Both tests are in the `SKIP` set of `CQLOperationsR4Test.kt`. I could not find an issue that tracks them.\n\n## What did you expect to happen?\n\nCQL 1.5.3, [Log](https://cql.hl7.org/N1A/09-b-cqlreference.html#log): \"The Log operator computes the logarithm of its first argument, using the second argument as the base.\" The examples include `Log(16, 2) // 4.0` and `Log(100.0, 10.0) // 2.0`.\n\nCQL 1.5.3, [Decimal](https://cql.hl7.org/N1A/09-b-cqlreference.html#decimal): \"implementations must support at least the 28 digits of precision and 8 digits of scale \u2026 decimal values in the range (-10^28 + 1)/10^8 to (10^28 - 1)/10^8 with a step size of 10^-8.\" The 2.0 text is the same.\n\nThe spec does not name a rounding mode for cutting a result to 8 places. Still, a result that is exactly representable, such as 3, should be returned as is. Reducing to the nearest step (for example `HALF_UP` or `HALF_EVEN`) would keep negation symmetric: `-(x / y)` = `(-x) / y`. The suite's `Ln1000` expectation also assumes the nearest step. All other engines in the run below return `6.90775528` for it.\n\nA related but separate observation: `Exp` does not go through `verifyPrecision`. `Exp(1)` returns the full binary expansion of the `double`, `2.718281828459045090795598298427648842334747314453125`, so `Exp(1) = 2.71828183` is false, while `Ln` and `Log` are cut to 8 places.\n\n## How can we reproduce it?\n\nI ran the snippets above with a standalone program that uses the public API: `org.cqframework:engine-jvm` and `cql-to-elm-jvm` 5.8.0, `CqlCompilerOptions.defaultOptions()`, `LibraryManager` with a `StringLibrarySourceProvider`, `CqlEngine(Environment(libraryManager)).evaluate { library(id) {} }`, a fixed evaluation date/time, `TZ=UTC`. None of the expressions depend on the evaluation date/time or the translator options. The engine's own harness options give the same values.\n\nRelevant code at `v5.8.0`:\n- `engine/src/commonMain/kotlin/org/opencds/cqf/cql/engine/runtime/DecimalHelper.kt`, `verifyPrecision`: `value.setScale(8, RoundingMode.FLOOR)`\n- `engine/.../elm/executing/LogEvaluator.kt`: `ln(argument) / ln(base)` on `toDouble()` values\n- `engine/.../elm/executing/DivideEvaluator.kt`: fallback `divide(right, 8, RoundingMode.FLOOR)`\n\n## Environment\n\n- Version / commit: org.cqframework engine 5.8.0 (the latest release); code unchanged on `main`\n- OS / runtime: Linux, OpenJDK 26\n\n## Anything else?\n\n- Clinical consequence: a log10 viral-load or titre rule such as `Log(1000, 10) >= 3` is false for exactly 1000 copies/mL. Results also differ by sign, so a change of -5/3 and a change of +5/3 do not have the same magnitude.\n- Not the same as #1963, which is about Quantity \u00f7 Quantity keeping the operands' significant figures.\n- Context: Quantity literals are floored the same way (`5.999999999 'g'` gives `5.99999999 'g'`), while the plain Decimal literal `5.999999999` keeps 9 places. The `QuantityFractionalTooBig` fixture is already disputed in cqframework/cql-tests#192.\n\nFound with an independent cross-engine run of the official CQL tests (https://github.com/Frostbyrne/cql-conformance); prepared by an AI system (Claude, Anthropic) and verified by running the snippets above."
+ },
+ {
+  "key": "cqlexec",
+  "repo": "cqframework/cql-execution",
+  "findings": [
+   {
+    "id": "F1-median-mode-null-crash",
+    "verdict": "ENGINE_BUG",
+    "in_stable_subset": false,
+    "test_ids": "CqlAggregateFunctionsTest/Median/MedianAllNull; CqlAggregateFunctionsTest/Mode/ModeAllNull (the same as the spec's own MedianIsNull/ModeIsNull examples)",
+    "repro": "I evaluated reference-translator ELM (cql-to-elm 5.8.0) through new Library(elm), new Executor(lib, new CodeService({})).exec(new PatientSource([]), execDT), with offset 0 and offset -5. The same results came from 3.3.2, 4.0.0-beta.1 and master e87e3fa. Median({null as Quantity x3}) throws 'Cannot read properties of undefined (reading add)'. Median({null as Decimal, null as Decimal}) throws. Mode({null as Quantity x3}) throws 'Cannot read properties of null (reading unit)'. Mode({null as Decimal, null as Decimal}) throws. Mode({null as Quantity, 5 'mg', 5 'mg', 7 'mg'}) throws even though it has data, while Mode({5 'mg', 5 'mg', 7 'mg', null as Quantity}) returns 5.0 'mg'. Variance, StdDev, Avg, Sum, Min, GeometricMean and Product on all-null lists correctly return null. Cause in src/elm/aggregate.ts: hasOnlyQuantities([]) is true, so the all-null list sorts to an empty array and sorted[middle-1].add fails. Mode builds new Quantity(mode[0], items[0].unit) from the unfiltered list, so it fails when items[0] is null.",
+    "spec_quote": "CQL 1.5.3 Appendix B, Median: 'If the source contains no non-null elements, null is returned. If the source is null, the result is null.' Mode uses identical wording. The examples are define \"MedianIsNull\": Median({ null as Quantity, null as Quantity, null as Quantity }) and define \"ModeIsNull\": Mode({ null as Quantity, ... }). The 2.0 text is unchanged.",
+    "clinical_impact": "A Median or Mode over a patient's lab Quantities stops the whole library evaluation with a TypeError when every value is missing, and for Mode also when only the first value is missing. The spec result is null.",
+    "existing": "Not found in cql-execution issues or PRs (open or closed, searched Median/Mode/aggregate), in skip-list.txt (the vendored suite predates these tests), or in cql-tests issues. cql-tests #170, which asks for null-ignore aggregate tests, is related but is not an engine report."
+   },
+   {
+    "id": "F2-integer-literal-range",
+    "verdict": "ENGINE_BUG",
+    "in_stable_subset": true,
+    "test_ids": "ValueLiteralsAndSelectors/Integer/Integer2Pow31, IntegerPos2Pow31, Integer2Pow31ToInf1, IntegerPos2Pow31ToInf1 (all stable); related: CqlTypesTest/Long/LongUpperBoundExcept",
+    "repro": "Reference ELM is Literal valueType Integer value '2147483648'. On 3.3.2, 4.0.0-beta.1 and master it returns the number 2147483648. Hand ELM Greater(2147483648, maximum Integer) returns true. By contrast, 2147483647 + 1 returns null, 2147483648 + 0 returns null, and -(2147483649) returns null on 4.x. 9223372036854775808L returns bigint 9223372036854775808 on 4.x. IntegerLiteral.exec runs parseInt with no range check.",
+    "spec_quote": "1.5.3 section 'Integer': 'CQL supports integer values in the range -2^31 to 2^31-1 with a step size of 1.' Arithmetic: 'If the result of the addition cannot be represented (i.e. arithmetic overflow), the result is null.' cql-tests marks these literals invalid=\"true\" (error). cql-execution's runner config holds that the negative twin IntegerNeg2Pow31ToInf1 should be null. The 2.0 text on the range is unchanged.",
+    "clinical_impact": "An out-of-range Integer constant gets through 'X <= maximum Integer' style guards and behaves differently from the arithmetic that yields the same value. Clinical impact is low.",
+    "existing": "No engine issue or PR found. #351 covers only the test framework ignoring invalid cases. cql-tests #145 and #153 dispute the Decimal literal-limit tests, not the Integer ones, so Decimal10Pow28 and DecimalTenthStep are excluded here."
+   },
+   {
+    "id": "L1-abs-min-integer",
+    "verdict": "DUPLICATE",
+    "in_stable_subset": false,
+    "test_ids": "CqlArithmeticFunctionsTest/Abs/AbsMinIntegerOverflow (also NegateMinIntegerOverflow, Ceiling/Floor/Truncate range tests)",
+    "repro": "3.3.2 returns 2147483648. 4.0.0-beta.1 and master return null, which is correct.",
+    "existing": "Fixed between v3.3.2 and v4.0.0-beta.1. Specific only to the pinned 3.3.2."
+   },
+   {
+    "id": "L2-proper-includes-list",
+    "verdict": "DUPLICATE",
+    "in_stable_subset": true,
+    "test_ids": "CqlListOperatorsTest/ProperContains/* and ProperIn/* (28) plus interval Time ProperContains/ProperIn",
+    "repro": "3.3.2 returns null for all of them. 4.0.0-beta.1 and master return the expected values, except TimeProperContainsPrecisionFalse and TimeProperInPrecisionFalse, which the engine skip-list disputes.",
+    "existing": "Implemented in PR #369 (ProperContains/ProperIn), released in 4.0.0-beta.1."
+   },
+   {
+    "id": "L3-max-decimal-stddev",
+    "verdict": "DUPLICATE",
+    "in_stable_subset": true,
+    "test_ids": "MaxValue/DecimalMaxValue, MinValue/DecimalMinValue, StdDev/StdDevTest1, PopulationStdDev/PopStdDevTest1, Round/RoundNeg0D5, Subtract2And11D, Long tests",
+    "repro": "3.3.2 gives 1e20 and 1.5811388300841898. 4.0.0-beta.1 gives 99999999999999999999.99999999 and 1.58113883.",
+    "existing": "Fixed by PR #376 (CQL Decimal class) and #363 (CQL Long) in 4.0.0-beta.1."
+   },
+   {
+    "id": "L4-year-vs-a",
+    "verdict": "KNOWN_SKIPPED",
+    "in_stable_subset": true,
+    "test_ids": "CqlComparisonOperatorsTest/Unit Comparison/TestQuantityYearEqualA and 12 siblings",
+    "repro": "1 year = 1 'a' returns false on all versions.",
+    "existing": "In engine skip-list.txt under 'Incorrect answer' (calendar-unit semantics); also issue #405 and #408."
+   },
+   {
+    "id": "L5-datetime-null",
+    "verdict": "KNOWN_SKIPPED",
+    "in_stable_subset": true,
+    "test_ids": "CqlTypesTest/DateTime/DateTimeNull; CqlComparisonOperatorsTest/Equal/DateTimeEqNull",
+    "repro": "DateTime(null) returns an empty DateTime object on all versions. DateTimeEqNull returns null on 4.0.0-beta.1 but true on 3.3.2 and on master e87e3fa, so it looks like a regression on master after beta.1.",
+    "existing": "Both are in skip-list.txt. Issue #429 covers the DateTime selectors with null components."
+   },
+   {
+    "id": "O1-other-matrix-splits",
+    "verdict": "DUPLICATE",
+    "in_stable_subset": true,
+    "test_ids": "TestMessageError; InvalidIntegerInterval(A); DateTimeUpper/LowerBoundExcept; DateTimeAdd/SubtractInvalidYears; CombineNullSeparator; LengthNullFromSubstring; EquivQuantityDimensionMismatch; RatioNotEqual2; Flatten*; IsAny*; ToChars; EqualNullNull",
+    "repro": "All still fail on master.",
+    "existing": "Covered by #415 (Message), #411 (invalid interval), #413/#414 (date range, year 0), #405 (Combine/Matches/ToDate), #412 (Length), #410/#422 (equivalent units), #406/#420 (Ratio), #424/#427 (Flatten), #417/#418/#423 (is), #419 (ToChars), #407/#421 and skip-list (list equal)."
+   },
+   {
+    "id": "O2-max-interval-starts",
+    "verdict": "SPEC_AMBIGUITY",
+    "in_stable_subset": false,
+    "test_ids": "CqlIntervalOperatorsTest/Starts/TestMaxIntervalStartsFalse",
+    "repro": "Returns null on all 5 engine lanes. The reference ELM types Interval[null, null] as Interval<Any>, so the engine cannot know the point type's minimum value.",
+    "existing": "This is a translator typing or test issue (from cql-tests PR #116), not specific to cql-execution."
+   },
+   {
+    "id": "O3-runner-artifacts",
+    "verdict": "HARNESS_ARTIFACT",
+    "in_stable_subset": true,
+    "test_ids": "Except/ExceptDateTimeInterval, ExceptDateTime2, ExceptTimeInterval, ExceptTime2, IntegerIntervalExcept1to3, Except12, DateTimeToString2, Expand*IntervalOverload on 3.3.2",
+    "repro": "These are open/closed-boundary forms of equal intervals or offset representation. Expand overloads are fixed on 4.0.0-beta.1.",
+    "existing": "Covered by the runner-limitation entries in the cql-tests-runner SkipList."
+   }
+  ],
+  "ai_policy": "I found no AI-contribution policy for cqframework/cql-execution. I checked README.md, OVERVIEW.md, .github/pull_request_template.md and .github/workflows at master e87e3fa. The repo has no CONTRIBUTING file and no issue templates. The org's cqframework/.github repo contains only LICENSE, README.md and profile. The draft discloses AI preparation anyway.",
+  "action": "new_issue",
+  "existing_issue_url": "",
+  "issue_title": "Median and Mode throw a TypeError on lists with no non-null elements (and Mode on a Quantity list whose first element is null); Integer literals outside the Integer range are not checked",
+  "issue_body": "Two items came up in a cross-engine run of the official CQL tests (cqframework/cql-tests @ 79139fc). Both reproduce on cql-execution 3.3.2, 4.0.0-beta.1 and master (e87e3fa). The results are the same with execution offsets 0 and -5. I did not find either one in `test/spec-tests/skip-list.txt` or in the open or closed issues and PRs here.\n\nHow they were run: through the public API (`new Library(elm)`, `new Executor(lib, new CodeService({}))`, `exec(new PatientSource([]), executionDateTime)`), on ELM from the reference translator (cql-to-elm 5.8.0). Variant 1c was made by editing that ELM.\n\n## 1. Median / Mode on lists with no non-null elements\n\n```cql\ndefine \"MedianAllNull\": Median({ null as Quantity, null as Quantity, null as Quantity })\ndefine \"MedianAllNullDec\": Median({ null as Decimal, null as Decimal })\ndefine \"ModeAllNull\": Mode({ null as Quantity, null as Quantity, null as Quantity })\ndefine \"ModeAllNullDec\": Mode({ null as Decimal, null as Decimal })\ndefine \"ModeNullFirst\": Mode({ null as Quantity, 5 'mg', 5 'mg', 7 'mg' })\ndefine \"ModeNullLast\": Mode({ 5 'mg', 5 'mg', 7 'mg', null as Quantity })\n```\n\n| define | expected | actual (3.3.2 / 4.0.0-beta.1 / master) |\n|---|---|---|\n| MedianAllNull | null | throws `Cannot read properties of undefined (reading 'add')` (3.3.2: `'unit'`) |\n| MedianAllNullDec | null | throws (same) |\n| ModeAllNull | null | throws `Cannot read properties of null (reading 'unit')` |\n| ModeAllNullDec | null | throws (same) |\n| ModeNullFirst | 5.0 'mg' | throws (same) |\n| ModeNullLast | 5.0 'mg' | 5.0 'mg' (correct) |\n\nVariance, StdDev, PopulationVariance, PopulationStdDev, Avg, Sum, Min, GeometricMean and Product all return null for the same all-null inputs. Only Median and Mode are affected.\n\nSpec (CQL 1.5.3 Appendix B; the 2.0 text is unchanged), [Median](https://cql.hl7.org/09-b-cqlreference.html#median) and [Mode](https://cql.hl7.org/09-b-cqlreference.html#mode):\n> If the source contains no non-null elements, null is returned. If the source is null, the result is null.\n\nThe spec's own examples are `define \"MedianIsNull\": Median({ null as Quantity, null as Quantity, null as Quantity })` and `define \"ModeIsNull\": Mode({ null as Quantity, null as Quantity, null as Quantity })`.\n\nLikely cause (`src/elm/aggregate.ts`):\n- After `processQuantities` removes the nulls, the list is empty. `hasOnlyQuantities([])` is `true` (`every` on an empty array), so Median sorts an empty array and calls `sorted[middle - 1].add(...)`.\n- Mode builds its result as `new Quantity(mode[0], items[0].unit)`. `items` is the unfiltered list, so the call fails whenever the first element is null, even when there are values.\n\nClinical consequence: a Median or Mode over a patient's lab values stops the whole library evaluation when every value is missing. For Mode this also happens when only the first value is missing. The spec result is null.\n\nThe suite tests are `CqlAggregateFunctionsTest/Median/MedianAllNull` and `CqlAggregateFunctionsTest/Mode/ModeAllNull`. They were added to cql-tests after the copy vendored here.\n\n## 2. Integer literals outside the Integer range are returned as Integer values\n\n```cql\ndefine \"IntLit\": 2147483648\ndefine \"IntLitAboveMax\": 2147483648 > maximum Integer\ndefine \"IntOverflow\": 2147483647 + 1\ndefine \"IntLitPlusZero\": 2147483648 + 0\ndefine \"NegLit\": -2147483649\n```\n\n| define | actual (3.3.2 / 4.0.0-beta.1 / master) |\n|---|---|\n| IntLit | 2147483648 / 2147483648 / 2147483648 |\n| IntLitAboveMax | true / true / true |\n| IntOverflow | null / null / null |\n| IntLitPlusZero | null / null / null |\n| NegLit | -2147483649 / null / null |\n\nThe reference translator emits `{\"type\":\"Literal\",\"valueType\":\"{urn:hl7-org:elm-types:r1}Integer\",\"value\":\"2147483648\"}`, and `IntegerLiteral` parses it with no range check. The result is an Integer that is greater than `maximum Integer`. The negated literal and the arithmetic forms of the same value give null. On 4.x, `9223372036854775808L` likewise comes back as a Long above `maximum Long` (`CqlTypesTest/Long/LongUpperBoundExcept`).\n\nSpec (1.5.3 section 'Integer'; the 2.0 text is unchanged):\n> CQL supports integer values in the range -2^31 to 2^31-1 with a step size of 1.\n\nArithmetic operators say: \"If the result of the addition cannot be represented (i.e. arithmetic overflow), the result is null.\"\n\ncql-tests marks `Integer2Pow31`, `IntegerPos2Pow31`, `Integer2Pow31ToInf1` and `IntegerPos2Pow31ToInf1` as `invalid=\"true\"` (an error is expected). The cql-tests-runner config for cql-execution treats the negative twin (`IntegerNeg2Pow31ToInf1`) as \"should be null\". Either an error or null would be consistent with that. A value outside the type's range does not seem to be. I have left the Decimal literal-limit tests out on purpose, because cql-tests #145 and #153 dispute them.\n\nClinical consequence (low): an out-of-range Integer constant gets through `<= maximum Integer` guards and behaves differently from arithmetic that produces the same value.\n\nThe other cql-execution splits in the matrix are already tracked here (#405, #407, #410\u2013#415, #417\u2013#419, #424, #429) or are in skip-list.txt. Several 3.3.2-only failures (ProperContains/ProperIn, Abs/Negate overflow, Decimal min/max, StdDev scale, Long) are fixed in 4.0.0-beta.1. A side note: `DateTime(null) = DateTime(null)`, which is skip-listed, returns null on 4.0.0-beta.1 but true again on master e87e3fa.\n\nFound with an independent cross-engine run of the official CQL tests (https://github.com/Frostbyrne/cql-conformance); prepared by an AI system (Claude, Anthropic) and verified by running the snippets above."
+ },
+ {
+  "key": "firely",
+  "repo": "FirelyTeam/firely-cql-sdk",
+  "findings": [
+   {
+    "id": "F1-message-error-does-not-stop",
+    "verdict": "ENGINE_BUG",
+    "in_stable_subset": true,
+    "test_ids": "CqlErrorsAndMessagingOperatorsTest/Messaging/TestMessageError",
+    "repro": "Hl7.Cql.Invocation/Hl7.Cql.Fhir 2.19.0 (pinned = latest on NuGet), CqlToolkit->ElmToolkit->InvokeLibraryDefinition with FhirCqlContext.WithDataSource(now: 2026-01-01T12:00Z). `define X: Message(3 + 1, true, '400', 'Error', 'This is an error!')` returns 4 (Int32), and `... + 1` returns 5. No exception. Source at v2.19.0 and at develop f0bb43f (Cql/Cql.Runtime/Operators/CqlOperators.cs, Message<T>) only raises the MessageReceived event and returns the source for every severity. The ELM path does the same. The Java engine raises an error.",
+    "spec_quote": "CQL 1.5.3 Appendix B, Message: \"Error \u2013 The operation produces a run-time error and return the message to the calling environment. This is the only severity that stops evaluation. All other severities continue evaluation of the expression.\" The text is unchanged in v2.0-ballot.",
+    "clinical_impact": "Guard logic that uses Message(..., 'Error', ...) to stop a measure on bad data does not stop, so the measure still produces a result.",
+    "existing": "None found. Firely XmlTest skips every test that has an invalid attribute (DQIC README: \"Tests that expect an error ... are not run\"), so its CI never runs this test. Not in SkippedTests.cs. #2017/#2018 synced this file and say \"all 7 runnable cases pass\" because this case is not runnable there. #1528 (Message dedup) is a different problem. Not disputed in cql-tests."
+   },
+   {
+    "id": "F2-invalid-interval-accepted",
+    "verdict": "ENGINE_BUG",
+    "in_stable_subset": true,
+    "test_ids": "CqlIntervalOperatorsTest/Interval/InvalidIntegerInterval, InvalidIntegerIntervalA",
+    "repro": "2.19.0, own translator. `Interval[5, 3]` gives [5, 3]. `Interval[5, 5)` gives [5, 4]. `width of Interval[5, 3]` gives -2. `Interval[5, 3] contains 4` gives false. `Interval[@2024-03-01, @2024-01-01]` is accepted, and `@2024-02-01 in` it gives false. DateTime and Quantity intervals behave the same way. There is no error at translation or at run time. Source at v2.19.0 and develop (CqlOperators.IntervalOperators.cs, Interval(...)): it builds `new CqlInterval(...)` / `ToClosed(...)` and never checks low <= high. The Java engine raises an error on both tests.",
+    "spec_quote": "CQL 1.5.3 Author's Guide, Interval Values: \"Note that the ending boundary must be greater than or equal to the starting boundary to construct a valid interval. Attempting to specify an invalid Interval will result in a run-time error. For example: Interval[1, -1] // Invalid interval, this will result in an error ... Interval[1, 1) // Invalid interval, conflicting to say it both includes and excludes 1\". The text is unchanged in v2.0-ballot.",
+    "clinical_impact": "An inverted period (for example a misconfigured measurement period) is accepted silently and acts as an empty period. Patients drop out of populations with no error, and width can be negative.",
+    "existing": "None found in Firely issues/PRs (all 2027 checked) or in cql-tests issues. Not in SkippedTests.cs, which cannot cover it because XmlTest does not run expected-error tests. Not disputed."
+   },
+   {
+    "id": "F3-elm-typed-null-loses-type",
+    "verdict": "ENGINE_BUG",
+    "in_stable_subset": true,
+    "test_ids": "CqlLogicalOperatorsTest/And/TrueAndNull,FalseAndNull,NullAndTrue,NullAndFalse,NullAndNull; Implies/NullImpliesNull; Or/NullOrNull; Xor/NullXorNull; CqlIntervalOperatorsTest/Equal/TestEqualNull (+ non-stable Ends/In/ProperlyIncludedIn MaxInterval cases, Concatenate/ConcatenateAndNull, ConcatenateAndWithNull)",
+    "repro": "2.19.0 public API: Hl7.Cql.Elm.Library.ParseFromJson(reference ELM) -> ElmToolkit.AddElmLibraries -> CompileToAssemblies. The ELM is from org.cqframework cql-to-elm 5.8.0. (1) `true and null` translates to And(Literal true, As{asType Boolean}(Null)) and fails with C# error CS0121, ambiguous between ICqlOperators.And(bool?, bool?) and And(bool?, Lazy<bool?>). (2) `Interval[1, 10] = Interval(null, null)` has an inner Interval with As{Integer}(Null) bounds and fails with CS0121, ambiguous between Interval(CqlDate?, ...) and Interval(CqlDateTime?, ...). (3) `'a' & null` translates to Concatenate(Coalesce('a',''), Coalesce(As{String}(Null),'')) and fails with CS8716, no target type for the default literal. The emitted C# drops the As type and passes a bare null/default. The same expressions compile and pass through Firely's own translator. The ELM is not a harness artifact: the translator options were DisableListDemotion,DisableListPromotion,EnableResultTypes, and the As(Null,T) wrapper is emitted under default options too.",
+    "spec_quote": "CQL 1.5.3 Appendix B, Logical Operators, And: \"If either argument is null, the result is null\" (true and null = null; false and null = false). Interval Equal: \"If either argument is null, the result is null.\" Concatenate (&): \"null arguments are treated as empty strings\". ELM As: \"The As operator allows the result of an expression to be cast as a given target type\".",
+    "clinical_impact": "Libraries translated with the reference (Java) translator, which the README calls the production path because the SDK's own CqlToElm is \"not production-ready\", fail to compile when a typed null literal is an operand. The whole library fails, not a single definition.",
+    "existing": "Related but not the same: #387 (open, 'Replace null as <some-type> with only null in generated C#'; this looks like the change that removes the type), #1985 (open, Coalesce typed Any over operands of different types gives uncompilable C#, CS0019). No issue covers CS0121 And/Lazy, Interval Date/DateTime ambiguity, or CS8716 on reference ELM. Not in SkippedTests.cs because Firely's XmlTest uses its own translator."
+   },
+   {
+    "id": "X1-coalesce-reference-elm",
+    "verdict": "DUPLICATE",
+    "in_stable_subset": true,
+    "test_ids": "CqlNullologicalOperatorsTest/Coalesce/CoalesceNullA,CoalesceLastList,DateTimeCoalesce,TimeCoalesce; CqlAggregateTest Sum* (Coalesce(Result,0))",
+    "repro": "Reference ELM Coalesce(Null, Literal 'a') typed Any fails to compile on 2.19.0 with 'All operand types should match when using Coalesce'. Reproduced.",
+    "existing": "Very close to open #1985 (Coalesce typed Any over operands of different types) and to open #1982. Left out to avoid refiling."
+   },
+   {
+    "id": "X2-decimal-max",
+    "verdict": "KNOWN_SKIPPED",
+    "in_stable_subset": true,
+    "test_ids": "CqlArithmeticFunctionsTest/MaxValue/DecimalMaxValue, MinValue/DecimalMinValue",
+    "repro": "Returns System.Decimal.MaxValue 79228162514264337593543950335.",
+    "existing": "SkippedTests.cs DoesNotMatchExpectation, with a spec-cited reason (Appendix B, Maximum: 'maximum representable decimal for the implementation'); cql-tests #145/#153."
+   },
+   {
+    "id": "X3-year-eq-a",
+    "verdict": "KNOWN_SKIPPED",
+    "in_stable_subset": true,
+    "test_ids": "CqlComparisonOperatorsTest/Unit Comparison/TestQuantityYearEqualA etc., TestYearEquivalentDays, TestMonthEquivalentDays",
+    "repro": "1 year = 1 'a' gives true (expected null).",
+    "existing": "SkippedTests.cs, Firely #1650."
+   },
+   {
+    "id": "X4-uncertainty",
+    "verdict": "KNOWN_SKIPPED",
+    "in_stable_subset": true,
+    "test_ids": "CqlDateTimeOperatorsTest/Uncertainty tests/*, Duration/DateTimeDurationBetweenYear, CqlTypesTest/DateTime/DateTimeUncertain",
+    "repro": "months between DateTime(2005) and DateTime(2006, 5) gives 16 instead of Interval[4, 16].",
+    "existing": "SkippedTests.cs: 'We don't support uncertainty'."
+   },
+   {
+    "id": "X5-splitonmatches-tochars",
+    "verdict": "DUPLICATE",
+    "in_stable_subset": false,
+    "test_ids": "CqlStringOperatorsTest/SplitOnMatches/*, CqlTypeOperatorsTest/ToChars/*",
+    "repro": "The own translator cannot resolve these operators in 2.19.0.",
+    "existing": "SplitOnMatches: SkippedTests.cs v2.19.0 (#1737). ToChars: fixed on develop by merged #2036/#2049, after the release."
+   },
+   {
+    "id": "X6-power-type",
+    "verdict": "DUPLICATE",
+    "in_stable_subset": true,
+    "test_ids": "CqlArithmeticFunctionsTest/Power/*, ValueLiteralsAndSelectors/Integer/*Pow*",
+    "repro": "`Power(2, 2) is Integer` gives false (the runtime returns Decimal 4.0).",
+    "existing": "Firely #1757 (open), #1738."
+   },
+   {
+    "id": "X7-is-interval-any",
+    "verdict": "DUPLICATE",
+    "in_stable_subset": false,
+    "test_ids": "CqlTypeOperatorsTest/Is/IsIntervalTrue2",
+    "repro": "Interval[1,2] is Interval<Any> gives false.",
+    "existing": "Firely #2040/#2046/#2059."
+   },
+   {
+    "id": "X8-int-literal-overflow-elm",
+    "verdict": "SPEC_AMBIGUITY",
+    "in_stable_subset": true,
+    "test_ids": "ValueLiteralsAndSelectors/Integer/Integer2Pow31 etc. (firely-elm)",
+    "repro": "The reference translator 5.8.0 emits Literal Integer '2147483648' with no error. Firely evaluates it to null; the Java engine raises 'Bad format for Integer literal'. The input ELM is itself invalid and Firely's own translator rejects the literal.",
+    "existing": "Not filed. The cause is mainly a reference-translator acceptance problem, so it is left out."
+   },
+   {
+    "id": "X9-tuple-eq-elm",
+    "verdict": "SPEC_AMBIGUITY",
+    "in_stable_subset": true,
+    "test_ids": "CqlComparisonOperatorsTest/Equal/TupleEqJohn1John2WithNullName (firely-elm only)",
+    "repro": "On reference ELM (Name: untyped Null, signature Name: Any), Tuple{Id:1,Name:'John'} = Tuple{Id:2,Name:null} gives null; Firely's own translator gives false.",
+    "existing": "Depends on the spec phrase 'tuples are of the same type'. Left out."
+   }
+  ],
+  "ai_policy": "FirelyTeam/firely-cql-sdk has no AI-contribution policy and no CONTRIBUTING file in the tree (develop, checked 2026-12-10). The only template is .github/ISSUE_TEMPLATE/bug_report.md (Describe the bug / To Reproduce / Expected behavior / Version used), and it says nothing about AI. The maintainers use AI tools heavily: CLAUDE.md, .github/copilot-instructions/*, .claude/skills/file-github-issue, and PRs ending 'Generated with [Claude Code]'. So nothing quotable prohibits or regulates AI-prepared issues. Disclose AI use anyway, as the closing line does.",
+  "action": "new_issue",
+  "existing_issue_url": "",
+  "issue_title": "Message with severity 'Error' does not stop evaluation; invalid interval selectors are accepted; typed nulls in reference-translator ELM do not compile (2.19.0)",
+  "issue_body": "We found three spec divergences in Hl7.Cql.* 2.19.0, the current release on NuGet, while running the official cql-tests suite (pinned at `79139fc`) across several engines. All the tests involved are in the suite's stable subset (unchanged for 3+ months). None of them appears in `SkippedTests.cs` or in an existing issue that we could find.\n\nItems 1 and 2 are expected-error tests. `XmlTest` skips every test with an `invalid` attribute (DQIC README: \"Tests that expect an error ... are not run\"), so the SDK's own CI does not exercise them.\n\nHow we reproduced them: the public Invocation Toolkit path (`CqlToolkit` \u2192 `ElmToolkit.CompileToAssemblies` \u2192 `CreateLibrarySetInvoker` \u2192 `InvokeLibraryDefinition(FhirCqlContext.WithDataSource(...), ...)`), in a standalone console app. For item 3 we used `Hl7.Cql.Elm.Library.ParseFromJson` \u2192 `ElmToolkit` on ELM from the reference translator (org.cqframework cql-to-elm 5.8.0).\n\n## 1. `Message(..., 'Error', ...)` returns its source instead of raising an error\n\n```cql\nlibrary R version '1.0.0'\ncontext Unfiltered\ndefine A: Message(3 + 1, true, '400', 'Error', 'This is an error!')\ndefine B: Message(3 + 1, true, '400', 'Error', 'This is an error!') + 1\n```\n\n- **Expected:** a run-time error (cql-tests `TestMessageError`, `invalid=\"true\"`). The Java engine raises one.\n- **Actual:** `A` = `4`, `B` = `5`. No exception.\n\nIn `CqlOperators.Message<T>` (v2.19.0 and current `develop`), the code raises `MessageReceived` and returns `source` for every severity.\n\n**Spec (1.5.3 Appendix B, Message; unchanged in the 2.0 ballot):** \"Error \u2013 The operation produces a run-time error and return the message to the calling environment. This is the only severity that stops evaluation. All other severities continue evaluation of the expression.\"\n\n**Clinical consequence:** guard logic that uses an `'Error'` message to stop a measure on bad data does not stop it, so a result is still produced.\n\n## 2. Interval selectors with low > high, or `[x, x)`, are accepted\n\n```cql\nlibrary R version '1.0.0'\ncontext Unfiltered\ndefine I1: Interval[5, 3]\ndefine I2: Interval[5, 5)\ndefine W:  width of Interval[5, 3]\ndefine C:  Interval[5, 3] contains 4\ndefine D:  @2024-02-01 in Interval[@2024-03-01, @2024-01-01]\n```\n\n- **Expected:** a run-time error for each selector (cql-tests `InvalidIntegerInterval`, `InvalidIntegerIntervalA`, both `invalid=\"true\"`). The Java engine raises one.\n- **Actual:**\n  - `I1` = `[5, 3]`\n  - `I2` = `[5, 4]`\n  - `W` = `-2`\n  - `C` = `false`\n  - `D` = `false`\n\nDateTime and Quantity intervals behave the same way. The `Interval(...)` overloads in `CqlOperators.IntervalOperators.cs` build the interval without checking the bounds.\n\n**Spec (1.5.3 Author's Guide, Interval Values; unchanged in the 2.0 ballot):** \"Note that the ending boundary must be greater than or equal to the starting boundary to construct a valid interval. Attempting to specify an invalid Interval will result in a run-time error. For example: `Interval[1, -1] // Invalid interval, this will result in an error` \u2026 `Interval[1, 1) // Invalid interval, conflicting to say it both includes and excludes 1`\"\n\n**Clinical consequence:** an inverted period, such as a misconfigured measurement period, is accepted silently and acts as empty, so patients drop out of populations with no error.\n\n## 3. ELM from the reference translator: `As(Null, T)` loses its type in the generated C#, and the library fails to compile\n\nThese expressions compile and evaluate correctly through the SDK's own translator. They fail on the ELM that cql-to-elm 5.8.0 produces for them (default options; the `As` wrapper does not depend on the options):\n\n| CQL | reference ELM (relevant part) | result on 2.19.0 |\n|---|---|---|\n| `true and null` | `And(Literal true, As{Boolean}(Null))` | CS0121: ambiguous between `ICqlOperators.And(bool?, bool?)` and `And(bool?, Lazy<bool?>)` |\n| `Interval[1, 10] = Interval(null, null)` | inner `Interval(As{Integer}(Null), As{Integer}(Null))` | CS0121: ambiguous between `Interval(CqlDate?, \u2026)` and `Interval(CqlDateTime?, \u2026)` |\n| `'a' & null` | `Concatenate(Coalesce('a',''), Coalesce(As{String}(Null),''))` | CS8716: no target type for the default literal |\n\n**Expected:** `null`, `null` and `'a'` respectively. Appendix B: And, \"If either argument is null, the result is null\"; Interval Equal, \"If either argument is null, the result is null\"; Concatenate, \"null arguments are treated as empty strings\".\n\nAll the `null and/or/xor/implies` tests in CqlLogicalOperatorsTest fail the same way, and so do the `Interval[null, null]` / `Interval(null, null)` cases in Ends, In and ProperlyIncludedIn.\n\nRelated open issues: #387 (emitting bare `null` instead of `null as T`) and #1985 (Coalesce typed Any). We left the Coalesce failures on reference ELM out of this issue because #1985 appears to cover them.\n\n**Clinical consequence:** a library compiled from reference-translator ELM, which the README describes as the production path, fails to compile as a whole when a typed null literal is an operand.\n\nEnvironment: Hl7.Cql.Invocation / Hl7.Cql.Fhir 2.19.0, .NET 10, evaluation \"now\" 2026-01-01T12:00:00Z (none of the cases depends on it).\n\nThe full cross-engine matrix (Java reference engine, cql-execution, Firely with its own translator and with reference ELM, octofhir) and the per-test details are in the repository below.\n\nFound with an independent cross-engine run of the official CQL tests (https://github.com/Frostbyrne/cql-conformance); prepared by an AI system (Claude, Anthropic) and verified by running the snippets above."
+ },
+ {
+  "key": "octofhir",
+  "repo": "octofhir/cql-rs",
+  "findings": [
+   {
+    "id": "F1-ceiling-floor-truncate-out-of-range",
+    "verdict": "ENGINE_BUG",
+    "in_stable_subset": true,
+    "test_ids": "CqlArithmeticFunctionsTest/Ceiling/{CeilingDecimalGreaterThanMaxInteger,CeilingDecimalLessThanMinInteger,CeilingMaxIntegerAsDecimalWhereDecimalIsNonZero}, Floor/{FloorDecimalGreaterThanMaxInteger,FloorDecimalLessThanMinInteger,FloorMinIntegerAsDecimalWhereDecimalIsNonZero} (stable); Truncate/{TruncateDecimalGreaterThanMaxInteger,TruncateDecimalLessThanMinInteger} (newer, not stable)",
+    "repro": "Ran locally on octofhir-cql 0.2.5 (crates.io; pinned = latest release; main HEAD 848156b = tag) via CompiledLibrary::compile + evaluate_definition: Ceiling(2147483648.2) -> 2147483647; Ceiling(-2147483649.2) -> 2147483647 (positive, wrong sign); Ceiling(2147483647.2) -> 2147483647; Floor(2147483648.2) -> -2147483648 (wrong sign); Floor(-2147483649.2) -> -2147483648; Truncate(2147483648.2) -> 0; Truncate(-2147483649.2) -> 0. Expected null. Root cause at tag: crates/octofhir-cql-eval/src/operators/arithmetic.rs eval_ceiling/eval_floor/eval_truncate use .to_i32().unwrap_or(i32::MAX / i32::MIN / 0). Reference Java and Firely pass these tests; cql-execution returns the unbounded integer.",
+    "spec_quote": "CQL 1.5.3 Appendix B, Arithmetic Operators: \"In general, operations that cause arithmetic overflow or underflow, or otherwise cannot be performed (such as division by 0) will result in null, rather than a run-time error.\" CQL 2.0 Ceiling/Floor add: \"If the result of the operation cannot be represented as an Integer, the result is null.\"",
+    "clinical_impact": "A silent wrong-sign or zero value (not null/error) flows into downstream logic, e.g. a threshold or count computed from a large decimal.",
+    "existing": "No issues or PRs of any kind in octofhir/cql-rs (0 open/closed). Tests come from cql-tests PR #87 / #186; no dispute open."
+   },
+   {
+    "id": "F2-calendar-vs-ucum-duration-compare",
+    "verdict": "ENGINE_BUG",
+    "in_stable_subset": true,
+    "test_ids": "CqlComparisonOperatorsTest/Unit Comparison/* (30 stable tests, e.g. TestQuantityDayEqualD, TestQuantityWeekEqualWk, TestQuantityHourEqualH, TestWeekEqualDays, TestDayEqualHours, TestMinuteEqualSeconds, TestQuantityYearEquivalentA)",
+    "repro": "Local run 0.2.5: `1 day = 1 'd'`, `3 days ~ 3 'd'`, `1 week = 1 'wk'`, `1 hour = 1 'h'`, `1 day < 2 'd'`, `14 days > 10 'd'` -> ERROR IncompatibleUnits{unit1:\"day\",unit2:\"d\"} etc.; even calendar-calendar `1 week = 7 days` and `1 day = 24 hours` -> IncompatibleUnits. `1 'd' = 24 'h'` -> true and `@2020-01-01 + 1 'd'` -> @2020-01-02 work. Root cause: comparison.rs quantity_values_in_unit_of_a passes the calendar keyword ('day') straight to octofhir_ucum::is_comparable, which does not know it.",
+    "spec_quote": "CQL 1.5.3 Author's Guide, Quantities: table 'day/days ... = 1 'd'', 'week/weeks ... = 1 'wk'', 'year/years ... ~ 1 'a''; \"For all but years and months, calendar durations are both equal and equivalent to the corresponding UCUM definite-time duration unit.\" Appendix B Equal: \"calendar-time duration unit conversions shall be performed according to calendar duration semantics: 1 year = 12 months, 1 week = 7 days, 1 day = 24 hours, ...\" (2.0 adds 1 year = 365 days, 1 month = 30 days and says incomparable cases return null).",
+    "clinical_impact": "Any comparison between a FHIR Duration/Quantity in UCUM 'd' (e.g. boundsDuration, daysSupply) and a CQL literal like `30 days` aborts evaluation with an error instead of returning true/false.",
+    "existing": "No octofhir/cql-rs issues. Analogous Firely issue #1650 exists for a different engine. Tests from cql-tests PR #78, undisputed."
+   },
+   {
+    "id": "F3-round-negative-half",
+    "verdict": "ENGINE_BUG",
+    "in_stable_subset": true,
+    "test_ids": "CqlArithmeticFunctionsTest/Round/RoundNeg0D5, RoundNeg1D5",
+    "repro": "Local run 0.2.5: Round(-0.5) -> 0.0, Round(-1.5) -> -1.0, Round(-2.5) -> -2.0 (expected -1.0, -2.0, -3.0); Round(0.5) -> 1.0. Source comment in eval_round: \"For negative numbers: -0.5 -> 0, -1.5 -> -1\". The engine's vendored copy has the old expectations (0.0 / -1.0) that cql-tests PR #110 corrected.",
+    "spec_quote": "CQL 1.5.3 Appendix B Round: \"a decimal value less than or equal to -0.5 and greater than -1.0 will round to -1\" ... define \"RoundNegativePointFive\": Round(-0.5) // -1",
+    "clinical_impact": "Negative values at .5 (e.g. a change score or a temperature delta) round toward zero, off by one from every other engine.",
+    "existing": "Suite fixed by cql-tests PR #110 (merged); nothing filed with the engine."
+   },
+   {
+    "id": "F4-overflow-error-not-null",
+    "verdict": "ENGINE_BUG",
+    "in_stable_subset": false,
+    "test_ids": "CqlArithmeticFunctionsTest/Add/AddIntegerOverflow, Subtract/SubtractIntegerOverflow, Multiply/MultiplyIntegerOverflow, Negate/NegateMinIntegerOverflow, NegateMinLongOverflow, Abs/AbsMinIntegerOverflow, AbsMinLongOverflow, Exp/Exp1000(D), Successor/Predecessor overflow (some disputed-expected in cql-tests-runner, which points in the same null direction)",
+    "repro": "Local run 0.2.5: `2147483647 + 1` -> ERROR Overflow { operation: \"Add\" }. Matrix raw: Abs/Negate/Multiply/Subtract give Overflow errors; Exp(1000) gives Overflow. Expected null.",
+    "spec_quote": "CQL 1.5.3 Add: \"If the result of the addition cannot be represented (i.e. arithmetic overflow), the result is null.\"; Arithmetic Operators intro: \"... will result in null, rather than a run-time error.\" Same text in 2.0.",
+    "clinical_impact": "An overflow in one expression aborts the whole library evaluation instead of making that one value null.",
+    "existing": "Suite expectations moved to null via cql-tests PR #120 and later; the vendored copy had invalid=true for Exp1000 etc. Not filed with the engine. Not in the stable subset (tests are recent)."
+   },
+   {
+    "id": "F5-years-between-leap-day",
+    "verdict": "SPEC_AMBIGUITY",
+    "in_stable_subset": true,
+    "test_ids": "CqlDateTimeOperatorsTest/Duration/YearsBetweenLeapYearDatesEquals2, YearsBetweenLeapYearDateTimesEquals2",
+    "repro": "Matrix raw (octofhir-cql.jsonl): `years between @2012-02-29 and @2014-02-28` -> 1 (expected 2); all other engines return 2. Not re-run locally (the /tmp quota was exhausted during the rebuild); source at tag datetime.rs duration_between_dates subtracts 1 when day2 < day1, and clinical.rs calculate_age_between uses the same anniversary rule.",
+    "spec_quote": "CQL 1.5.3 Appendix H, Example 4.b: `years between @2012-02-29 and @2014-02-28` returns 2 (cited by cql-tests #105). Open cql-tests #200 notes that the Appendix H scenario formulas (which give 1) disagree with the definition.",
+    "clinical_impact": "A patient born on 29 Feb is one year younger on 28 Feb of non-leap years than in other engines.",
+    "existing": "cql-tests #105 / PR #114 (test added); open #200 discusses the spec inconsistency. Left out of the draft because of #200."
+   },
+   {
+    "id": "F6-min-integer-literal",
+    "verdict": "SPEC_AMBIGUITY",
+    "in_stable_subset": true,
+    "test_ids": "CqlArithmeticFunctionsTest/Ceiling/CeilingMinInteger, Floor/FloorMinInteger",
+    "repro": "Local 0.2.5: `define X: -2147483648` and `-9223372036854775808L` -> COMPILE ERROR CQL0012 for the whole library; `-2147483647 - 1` works.",
+    "spec_quote": "The spec gives minimum Integer = -2147483648 but does not say whether the literal `-2147483648` must parse; the reference translator accepts it.",
+    "clinical_impact": "Low.",
+    "existing": "Not filed. Left out of the draft (weak spec basis)."
+   },
+   {
+    "id": "F7-list-includes-typed-null",
+    "verdict": "DUPLICATE",
+    "in_stable_subset": true,
+    "test_ids": "CqlListOperatorsTest/Includes/IncludesNullLeft, IncludesNullRight, IncludedIn*, ProperlyIncludes*",
+    "repro": "Matrix: `null as List<Integer> includes {2}` -> false (expected null).",
+    "existing": "Expectations disputed in cql-tests #65 and #112 (open); ProperlyIncludesNullLeft is skipped by the reference engine. Not filed."
+   },
+   {
+    "id": "F8-empty-list-for-null-set-ops",
+    "verdict": "SPEC_AMBIGUITY",
+    "in_stable_subset": false,
+    "test_ids": "Distinct/DistinctNull, Except/ExceptNullLeft, Intersect/IntersectNull, Flatten/FlattenNull",
+    "repro": "Matrix raw: {} where null is expected.",
+    "existing": "Flatten null disputed in cql-tests #103/#205; not stable. Not filed."
+   },
+   {
+    "id": "F9-substring-empty",
+    "verdict": "DUPLICATE",
+    "in_stable_subset": true,
+    "test_ids": "CqlStringOperatorsTest/Substring/SubstringEmptyAnd0",
+    "repro": "Matrix: null vs expected ''.",
+    "existing": "cql-tests-runner skip list marks it 'Invalid Test: likely wrong answer'."
+   },
+   {
+    "id": "D1-vendored-drift",
+    "verdict": "HARNESS_ARTIFACT",
+    "in_stable_subset": false,
+    "test_ids": "all",
+    "repro": "The engine's vendored suite (crates/octofhir-cql/tests/spec_tests/cqframework, 14 files, 1693 tests) compared with cql-tests 79139fc (16 files, 2230 tests): 1679 tests in common, of which 62 have a changed expression, invalid flag or output; 551 added (including 2 new files); 14 removed or renamed. All 177 non-passes in the matrix are on added (153) or changed (24) tests; the engine passes every one of the 1617 tests that are unchanged from its vendored copy. So the README's 1693/1693 claim holds for its snapshot. Matrix at the pin: 2049 pass, 68 wrong value, 84 error; strict 93.1%, stable subset 96.2%.",
+    "existing": "Factual context only; it is not a defect."
+   }
+  ],
+  "ai_policy": "octofhir/cql-rs (checked at tag octofhir-cql-v0.2.5 = main HEAD 848156b on 2026-12-10): no CONTRIBUTING, CODE_OF_CONDUCT, AGENTS/CLAUDE, PR/issue templates or any AI-contribution statement in the tree; README has no contribution section. No policy to quote, so AI use is not prohibited. Disclose AI use per the standing rule (the closing line does this). The repo has zero issues and zero PRs (open or closed), so there is nothing to dedupe against on the engine side and no visible triage history.",
+  "action": "new_issue",
+  "existing_issue_url": "",
+  "issue_title": "Spec deviations vs current cql-tests: out-of-range Ceiling/Floor/Truncate, calendar vs UCUM duration comparison, Round(-0.5), overflow errors",
+  "issue_body": "Hi, thanks for octofhir-cql. We ran the current official CQL tests (cqframework/cql-tests at `79139fc`, 2230 tests) against six engines, octofhir-cql 0.2.5 among them, and re-checked the cases below with small standalone libraries through the public API (`CompiledLibrary::compile` then `evaluate_definition`) on 0.2.5. 0.2.5 is the latest release, and `main` (848156b) is the same commit as the tag.\n\nContext, not a criticism: the vendored suite in `crates/octofhir-cql/tests/spec_tests/cqframework` (14 files, 1693 tests) predates the current upstream suite (16 files, 2230 tests). Since that snapshot, 551 tests were added, 62 changed and 14 removed or renamed. Every non-pass we see is on an added or changed test. The engine passes all 1617 tests that are unchanged from its vendored copy, so the README's 1693/1693 holds for that snapshot.\n\nRepro library (each `define` evaluated on its own):\n\n```cql\nlibrary Repro version '1.0.0'\n\ndefine \"CeilBig\":    Ceiling(2147483648.2)\ndefine \"CeilNegBig\": Ceiling(-2147483649.2)\ndefine \"FloorBig\":   Floor(2147483648.2)\ndefine \"TruncBig\":   Truncate(2147483648.2)\ndefine \"DayD\":       1 day = 1 'd'\ndefine \"WeekWk\":     1 week = 1 'wk'\ndefine \"DaysGtD\":    14 days > 10 'd'\ndefine \"WeekDays\":   1 week = 7 days\ndefine \"RoundNeg05\": Round(-0.5)\ndefine \"RoundNeg15\": Round(-1.5)\ndefine \"AddOvf\":     2147483647 + 1\n```\n\n### 1. Ceiling / Floor / Truncate outside the Integer range return a wrong value instead of null\n\n| expression | expected | actual |\n|---|---|---|\n| `Ceiling(2147483648.2)` | null | `2147483647` |\n| `Ceiling(-2147483649.2)` | null | `2147483647` (positive) |\n| `Floor(2147483648.2)` | null | `-2147483648` (negative) |\n| `Truncate(2147483648.2)` | null | `0` |\n| `Truncate(-2147483649.2)` | null | `0` |\n\nThe cause is `.to_i32().unwrap_or(i32::MAX)`, `unwrap_or(i32::MIN)` and `unwrap_or(0)` in `eval_ceiling`, `eval_floor` and `eval_truncate` (`octofhir-cql-eval/src/operators/arithmetic.rs`). The upstream tests are `CeilingDecimalGreaterThanMaxInteger`, `CeilingDecimalLessThanMinInteger`, `FloorDecimalGreaterThanMaxInteger`, `FloorDecimalLessThanMinInteger`, `TruncateDecimal{Greater,Less}Than{Max,Min}Integer`, and the `...AsDecimalWhereDecimalIsNonZero` variants.\n\nSpec (1.5.3, Appendix B, Arithmetic Operators): \"In general, operations that cause arithmetic overflow or underflow, or otherwise cannot be performed (such as division by 0) will result in null, rather than a run-time error.\" CQL 2.0 adds to Ceiling/Floor: \"If the result of the operation cannot be represented as an Integer, the result is null.\"\n\nClinical consequence: a large decimal silently becomes a value with the wrong sign, or 0, instead of null.\n\n### 2. Calendar durations vs UCUM time units raise `IncompatibleUnits`\n\n`1 day = 1 'd'`, `1 week = 1 'wk'`, `14 days > 10 'd'`, and even `1 week = 7 days` all fail with errors such as `IncompatibleUnits { unit1: \"day\", unit2: \"d\" }`. Expected results: `true`, `true`, `true`, `true`. `1 'd' = 24 'h'` and `@2020-01-01 + 1 'd'` work. The calendar keyword seems to be passed unchanged to `octofhir_ucum::is_comparable` (`quantity_values_in_unit_of_a` in `comparison.rs`). This accounts for all 30 tests in `CqlComparisonOperatorsTest` / `Unit Comparison`.\n\nSpec (1.5.3, Author's Guide, Quantities): the table gives `day/days 'day' = 1 'd'`, `week/weeks = 1 'wk'`, `year/years ~ 1 'a'`, and the text says \"For all but years and months, calendar durations are both equal and equivalent to the corresponding UCUM definite-time duration unit.\" Appendix B, Equal: \"calendar-time duration unit conversions shall be performed according to calendar duration semantics: 1 year = 12 months, 1 week = 7 days, 1 day = 24 hours, ...\". CQL 2.0 keeps this, adds `1 year = 365 days` and `1 month = 30 days`, and says that comparisons which are not possible return null.\n\nClinical consequence: comparing a FHIR Duration in UCUM `'d'` (for example `boundsDuration` or `daysSupply`) with a literal such as `30 days` stops evaluation with an error.\n\n### 3. `Round` rounds negative halves toward zero\n\n`Round(-0.5)` returns `0.0` and `Round(-1.5)` returns `-1.0`. Expected `-1.0` and `-2.0`. The comment in `eval_round` documents the current rule (\"-0.5 -> 0\"), which matches the old expectations in the vendored suite. cql-tests PR #110 corrected those to follow the spec.\n\nSpec (1.5.3, Round): \"a decimal value less than or equal to -0.5 and greater than -1.0 will round to -1\", with the example `Round(-0.5) // -1`.\n\nClinical consequence: negative values at exactly .5 (a change score, a temperature difference) round one unit away from what other engines return.\n\n### 4. Arithmetic overflow raises an error instead of returning null\n\n`2147483647 + 1` raises `Overflow { operation: \"Add\" }`. The same happens for `(minimum Integer) - 1`, `(maximum Integer) * 2`, `-(minimum Integer)`, `Abs(minimum Integer)`, the Long variants, and `Exp(1000)`. Expected: null.\n\nSpec (1.5.3, Add): \"If the result of the addition cannot be represented (i.e. arithmetic overflow), the result is null.\" The same sentence is in Subtract, Multiply, Negate, Abs and Exp, and it is unchanged in 2.0. The upstream tests (`AddIntegerOverflow`, `NegateMinIntegerOverflow`, ...) were recently changed from expecting an error to expecting null.\n\nClinical consequence: one overflowing expression aborts evaluation of the whole library instead of making that one value null.\n\nThe full per-test results, raw engine outputs and comparison rules are in the matrix: https://github.com/Frostbyrne/cql-conformance (`results/2026-12-10/`).\n\nFound with an independent cross-engine run of the official CQL tests (https://github.com/Frostbyrne/cql-conformance); prepared by an AI system (Claude, Anthropic) and verified by running the snippets above."
+ },
+ {
+  "key": "suite",
+  "repo": "cqframework/cql-tests",
+  "action": "none",
+  "ai_policy": "cqframework/cql-tests has no AI-contribution policy. I checked README.md and CHANGE_MANAGEMENT.md for AI, LLM, Copilot, Claude, 'artificial' and 'generat' and found nothing; the repo root has only .github (python and workflows), CHANGE_MANAGEMENT.md, LICENSE, README.md and tests. The only contribution rules in CHANGE_MANAGEMENT.md are: \"All changes to the main branch must be made using a pull request and must be reviewed by at least two committers\" and \"changes must always align with the CQL specification.\" AI-assisted contributions already appear there: bryantaustin13's 'claude*' PRs were merged in October 2026. If anything is ever posted, it should still carry the AI disclosure.",
+  "existing_issue_url": "https://github.com/cqframework/cql-tests/issues/181",
+  "issue_title": "(none: all three leads are already covered upstream or are allowed by the spec)",
+  "issue_body": "No issue drafted. Summary of the verification:\n\n1. TestMeetsAfterNull (`Interval(null, 5] meets after Interval[11, null)`; suite expects null; all 6 engine configurations in the matrix return false). This is already covered by cql-tests #181 (open). In that issue, cmoesel answered on 2026-11-17: \"It's false. According to the spec, the start of an interval must be <= the end... a start <= 5 cannot meet after an end >= 11\", and pointed to 1.5.3 Logical Spec 1.4.19.1 and the 2.0 Start/End uncertainty text. PR #188 (open, bryantaustin13) changes the expected value to false. The test is not in the stable subset. Our data adds only that six configurations agree, from four independent engine families (Java, cql-execution, Firely, octofhir), up from the two in #181. A comment on #188 is optional and low value, because the maintainer has already ruled.\n\n2. TestYearEquivalentDays / TestMonthEquivalentDays (`1 year ~ 365 days`, `1 month ~ 30 days`; suite expects true; Java 5.8.0, cql-execution 3.3.2 and Firely 2.19.0 (both configurations) return false; octofhir 0.2.5 raises IncompatibleUnits). These are stable-subset tests. The expected value is correct under the spec and was deliberately reviewed: PR #107 flipped month~30 days to false, and that was reverted to true after ewoutkramer's review (\"We think 1 month ~ 30 days\"). CQL 1.5.3 Equivalent lists \"1 year ~ 365 days / 1 month ~ 30 days\", but the same section also says \"implementations are not required to support unit conversion and so are allowed to return false for equivalence of quantities with different units\". So false is allowed by the spec, not an engine bug. Status upstream: Java is fixed on main by clinical_quality_language PR #1949 (merged 2026-12-08, after the latest release 5.8.0, so no release has it yet; issues #1761 and #1763 are closed). cql-execution has open issue #405. Firely's issue tracker has no entry, but returning false is allowed. octofhir's error is arguably non-conformant (Equivalent should return true or false), but that belongs to the octofhir repo, not cql-tests, and it is weak. The only possible suite-side point is that these tests lack a unit-conversion capability tag. That is minor and overlaps the capability work in PR #174.\n\nNothing new and solid remains to file against cqframework/cql-tests.",
+  "findings": [
+   {
+    "id": "TestMeetsAfterNull",
+    "verdict": "DUPLICATE",
+    "in_stable_subset": false,
+    "test_ids": "CqlIntervalOperatorsTest/MeetsAfter/TestMeetsAfterNull",
+    "repro": "Not re-run separately. Taken from results/2026-12-10/raw: `define X: Interval(null, 5] meets after Interval[11, null)` returns false on cqf-java-exec and cqf-java-harness 5.8.0, cql-execution 3.3.2, firely-cql and firely-elm 2.19.0, and octofhir-cql 0.2.5. The suite expects null. Harness effects ruled out: no date/time, timezone or translator option affects an Integer interval literal.",
+    "spec_quote": "From the Meets entry in the CQL Reference: Meets \"uses the semantics described in the Start and End operators to determine interval boundaries\". In 2.0, Start says: \"If the low boundary of the interval is open and null, this operator returns an uncertainty from the minimum value for the point type of the interval to the high boundary\". For 1.5.3, Logical Spec 1.4.19.1 (Intervals) supports the same reading, as cmoesel noted in #181.",
+    "existing": "cqframework/cql-tests #181 (open; cmoesel: 'It's false'); PR #188 (open, sets the expected value to false); #180 is a sibling of the same kind.",
+    "clinical_impact": "None: every engine already returns the answer the maintainer endorses; only the expected value in the suite is stale."
+   },
+   {
+    "id": "TestYearEquivalentDays/TestMonthEquivalentDays",
+    "verdict": "SPEC_AMBIGUITY",
+    "in_stable_subset": true,
+    "test_ids": "CqlComparisonOperatorsTest/Unit Comparison/TestYearEquivalentDays; CqlComparisonOperatorsTest/Unit Comparison/TestMonthEquivalentDays",
+    "repro": "From raw artifacts: `1 year ~ 365 days` and `1 month ~ 30 days` return false on Java 5.8.0 (the pinned version, which is also the latest release), cql-execution 3.3.2 (latest stable) and Firely 2.19.0 (latest), in both the own-translator and the ELM configuration. octofhir 0.2.5 (latest) raises eval error IncompatibleUnits. Harness effects ruled out: these are pure literal comparisons and the results are plain booleans.",
+    "spec_quote": "CQL 1.5.3, Equivalent (HL7/cql tag v1.5.3, 09-b-cqlreference.md): \"Note that implementations are not required to support unit conversion and so are allowed to return false for equivalence of quantities with different units.\" The same entry continues: \"...calendar-time duration unit conversions shall be performed according to calendar duration semantics...: 1 year ~ 12 months, 1 year ~ 365 days, 1 month ~ 30 days\". The 2.0.0 text is the same for Equivalent.",
+    "existing": "cql-tests #51 and PR #78 added the tests, and #51 says 'Expect true if the engine supports unit conversion'. In PR #107, month~30 days was flipped to false and then restored to true after ewoutkramer's review. Java: clinical_quality_language #1761 and #1763 are closed, and PR #1949 fixed it on main (merged 2026-12-08, not yet released). cql-execution #405 is open. Firely has no issue, but returning false is allowed by the spec.",
+    "clinical_impact": "Low: authors who compare calendar durations of different units with ~ get false on every released engine. The spec allows this, so it is not a conformance defect."
+   },
+   {
+    "id": "octofhir-equivalent-error",
+    "verdict": "ENGINE_BUG",
+    "in_stable_subset": true,
+    "test_ids": "CqlComparisonOperatorsTest/Unit Comparison/TestYearEquivalentDays, TestMonthEquivalentDays, TestYearEquivalentMonths, TestQuantity*EquivalentA/Mo",
+    "repro": "octofhir-cql 0.2.5 (the latest release, which is also the pinned version): `1 year ~ 365 days` gives the error IncompatibleUnits { unit1: \"year\", unit2: \"day\" } (from raw/octofhir-cql.jsonl), where the spec requires true or false.",
+    "spec_quote": "CQL 1.5.3, Equivalent: the operator returns true or false and never null, and implementations \"are allowed to return false for equivalence of quantities with different units\". The spec gives no basis for raising an error.",
+    "existing": "No issues found on octofhir/cql-rs; the repo appears to have no issues. This is out of scope for a cql-tests issue.",
+    "clinical_impact": "A CQL measure that compares durations with ~ aborts evaluation instead of yielding a boolean."
+   }
+  ]
+ }
+]

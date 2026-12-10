@@ -1,9 +1,27 @@
 # cql-conformance
 
-**Work in progress.** A cross-engine conformance matrix for the official Clinical Quality Language test suite,
+A cross-engine conformance matrix for the official Clinical Quality Language test suite,
 [cqframework/cql-tests](https://github.com/cqframework/cql-tests) (pinned at commit `79139fcc`, 2026-12-09, 2230 tests).
 Every engine runs the same expressions in the same one-definition library, with the evaluation time fixed, and every
 result is written as a CQL literal and compared with the expected output by the same rules (`COMPARE.md`).
+
+Results page: https://frostbyrne.github.io/cql-conformance/ · Pass rates: [`results/SUMMARY.md`](results/SUMMARY.md) · Reports filed: [`OUTREACH.md`](OUTREACH.md)
+
+## Verified findings (2026-12-10)
+
+Each new finding was reproduced in a standalone CQL library against the engine's latest release and checked against skip lists and
+existing issues before filing:
+
+- **Java reference engine 5.8.0**: Decimal results are cut to 8 places with `RoundingMode.FLOOR`, so `Log(1000, 10)` is `2.99999999`
+  and `-(2.0/3.0)` differs from `-2.0/3.0` ([clinical_quality_language#2014](https://github.com/cqframework/clinical_quality_language/issues/2014)).
+- **cql-execution**: `Median`/`Mode` throw on lists with no non-null elements; out-of-range Integer literals are not checked
+  ([cql-execution#430](https://github.com/cqframework/cql-execution/issues/430)).
+- **Firely CQL SDK 2.19.0**: `Message` with severity `Error` does not stop evaluation; invalid interval selectors are accepted;
+  typed nulls in reference-translator ELM do not compile ([firely-cql-sdk#2070](https://github.com/FirelyTeam/firely-cql-sdk/issues/2070)).
+- **octofhir cql-rs**: out-of-range Ceiling/Floor/Truncate, calendar vs UCUM duration comparison, `Round(-0.5)`, overflow
+  raised as an error instead of null ([cql-rs#1](https://github.com/octofhir/cql-rs/issues/1)).
+
+Most other divergences already have upstream reports; the ledger is in `results/verify_results.json`.
 
 > This repository was built by an AI agent (Claude, by Anthropic) working for the repository owner. The runners, the
 > comparison rules and the analysis are machine-written and may contain mistakes. Every number links back to raw

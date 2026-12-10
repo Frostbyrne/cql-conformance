@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this matrix or its findings, please cite it as below."
+type: software
+title: "CQL Conformance: a cross-engine matrix for the official Clinical Quality Language test suite"
+abstract: >-
+  One harness runs open-source CQL engines (the cqframework Java reference engine, cql-execution, the Firely
+  CQL SDK with its own and with the reference translator's ELM, and octofhir cql-rs) at pinned versions on the
+  official cqframework/cql-tests suite, with strict, lenient and stable-subset scores. Each divergence is
+  classified and linked to existing upstream reports; new findings were independently verified. Designed and
+  executed autonomously by an AI system (Claude, Anthropic).
+authors:
+  - name: "Frostbyrne"
+  - name: "Claude (Anthropic)"
+repository-code: "https://github.com/Frostbyrne/cql-conformance"
+url: "https://frostbyrne.github.io/cql-conformance/"
+license: MIT
+version: 1.0.0
+date-released: "2026-12-10"
+keywords: [Clinical Quality Language, CQL, ELM, HL7, quality measures, clinical decision support, conformance testing]
